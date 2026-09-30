@@ -1,0 +1,60 @@
+version: 2.1
+orbs:
+  cf-validations: contentful/cf-validations@2
+  tech-docs: contentful/tech-docs@1
+  vault: contentful/vault@1
+
+executors:
+  default:
+    machine:
+      image: ubuntu-2004:current
+      docker_layer_caching: true
+jobs:
+  build:
+    executor: default
+    steps:
+      - checkout
+      - vault/get-secrets:
+          template-preset: "packages-read"
+      - run:
+          name: Setup NPM Token
+          command: |-
+            echo "//npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_READ_TOKEN}" > ~/.npmrc
+            echo "@contentful:registry=https://npm.pkg.github.com" >> ~/.npmrc
+      - attach_workspace:
+          at: ~/workspace
+      - run: echo "your build and tests"
+
+workflows:
+  test-cover-deploy:
+    jobs:
+      - cf-validations/validation:
+          disable-backstage-validate-components: false
+          context:
+            - docker-hub-auth
+            - vault
+          after-checkout:
+            - vault/get-secrets:
+                template-preset: "backstage-validation"
+      - build:
+          context:
+            - vault
+            - docker-hub-auth
+      - tech-docs/preview-tech-docs:
+          context:
+            - vault
+          filters:
+            branches:
+              ignore: main
+          after-checkout:
+            - vault/get-secrets:
+                template-preset: backstage-preview
+      - tech-docs/publish-tech-docs:
+          entity: default/component/base-template
+          context:
+            - atools-aws
+            - docker-hub-auth
+            - vault
+          filters:
+            branches:
+              only: main
