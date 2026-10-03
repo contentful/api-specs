@@ -1,6 +1,6 @@
 version: 2.1
 orbs:
-  cf-validations: contentful/cf-validations@2
+  cf-validations: contentful/cf-validations@3
   tech-docs: contentful/tech-docs@1
   vault: contentful/vault@1
 
