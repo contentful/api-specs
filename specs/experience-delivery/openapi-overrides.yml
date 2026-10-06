@@ -2998,8 +2998,7 @@ components:
               type: string
             type:
               type: string
-              enum:
-                - Experience
+              const: Experience
             space:
               type: object
               properties:
@@ -3008,12 +3007,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - Space
+                      const: Space
                     id:
                       type: string
                   required:
@@ -3036,12 +3033,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - Environment
+                      const: Environment
                     id:
                       type: string
                   required:
@@ -3064,12 +3059,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - ResourceLink
+                      const: ResourceLink
                     linkType:
                       type: string
-                      enum:
-                        - Contentful:Template
+                      const: Contentful:Template
                     urn:
                       type: string
                   required:
@@ -3098,12 +3091,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -3128,12 +3119,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -3156,12 +3145,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -3198,16 +3185,13 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       anyOf:
                         - type: string
-                          enum:
-                            - User
+                          const: User
                         - type: string
-                          enum:
-                            - AppDefinition
+                          const: AppDefinition
                       x-fern-type-name: UserOrAppDefinitionLinkType
                       description: Link target type -- either a `User` or an `AppDefinition`.
                     id:
@@ -3225,6 +3209,8 @@ components:
               description: Link to a Contentful User (or AppDefinition) responsible for the action.
             localeStatus:
               type: object
+              propertyNames:
+                type: string
               additionalProperties:
                 type: string
                 enum:
@@ -3312,6 +3298,8 @@ components:
                         type: string
                     traits:
                       type: object
+                      propertyNames:
+                        type: string
                       additionalProperties: {}
                     location:
                       type: object
@@ -3358,6 +3346,8 @@ components:
                               type: string
                             query:
                               type: object
+                              propertyNames:
+                                type: string
                               additionalProperties:
                                 anyOf:
                                   - type: string
@@ -3410,6 +3400,8 @@ components:
                         type: number
                       variants:
                         type: object
+                        propertyNames:
+                          type: string
                         additionalProperties:
                           type: string
                     required:
@@ -3425,8 +3417,7 @@ components:
                         properties:
                           type:
                             type: string
-                            enum:
-                              - Experience
+                            const: Experience
                           id:
                             type: string
                           variantId:
@@ -3452,8 +3443,7 @@ components:
                         properties:
                           type:
                             type: string
-                            enum:
-                              - Fragment
+                            const: Fragment
                           id:
                             type: string
                           variantId:
@@ -3485,8 +3475,7 @@ components:
               properties:
                 version:
                   type: number
-                  enum:
-                    - 1
+                  const: 1
                 variants:
                   type: array
                   items:
@@ -3494,8 +3483,7 @@ components:
                     properties:
                       type:
                         type: string
-                        enum:
-                          - personalization
+                        const: personalization
                       id:
                         type: string
                       experienceId:
@@ -3562,8 +3550,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ComponentType
+                            const: ComponentType
                           id:
                             type: string
                         required:
@@ -3574,8 +3561,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Template
+                            const: Template
                           id:
                             type: string
                         required:
@@ -3586,8 +3572,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Slot
+                            const: Slot
                           id:
                             type: string
                         required:
@@ -3598,8 +3583,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Experience
+                            const: Experience
                           id:
                             type: string
                           variants:
@@ -3617,8 +3601,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Fragment
+                            const: Fragment
                           id:
                             type: string
                           variants:
@@ -3636,8 +3619,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - InlineFragment
+                            const: InlineFragment
                           id:
                             type: string
                           dataAssembly:
@@ -3650,8 +3632,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Component
+                            const: Component
                           id:
                             type: string
                         required:
@@ -3662,8 +3643,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ExperienceTemplate
+                            const: ExperienceTemplate
                           id:
                             type: string
                         required:
@@ -3674,8 +3654,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ExperienceFragment
+                            const: ExperienceFragment
                           id:
                             type: string
                           variants:
@@ -3693,8 +3672,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - InlineExperienceFragment
+                            const: InlineExperienceFragment
                           id:
                             type: string
                           dataAssembly:
@@ -3712,6 +3690,8 @@ components:
                         type: string
                       parameters:
                         type: object
+                        propertyNames:
+                          type: string
                         additionalProperties:
                           $ref: '#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema1'
                       return:
@@ -3723,6 +3703,8 @@ components:
                     additionalProperties: false
                 nodes:
                   type: object
+                  propertyNames:
+                    type: string
                   additionalProperties:
                     type: object
                     properties:
@@ -3739,12 +3721,13 @@ components:
                           properties:
                             type:
                               type: string
-                              enum:
-                                - dataAssembly
+                              const: dataAssembly
                             dataAssembly:
                               type: number
                             bindings:
                               type: object
+                              propertyNames:
+                                type: string
                               additionalProperties:
                                 type: array
                                 items:
@@ -3793,8 +3776,7 @@ components:
               type: string
             type:
               type: string
-              enum:
-                - Experience
+              const: Experience
             space:
               type: object
               properties:
@@ -3803,12 +3785,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - Space
+                      const: Space
                     id:
                       type: string
                   required:
@@ -3831,12 +3811,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - Environment
+                      const: Environment
                     id:
                       type: string
                   required:
@@ -3865,12 +3843,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -3895,12 +3871,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -3923,12 +3897,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -3965,16 +3937,13 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       anyOf:
                         - type: string
-                          enum:
-                            - User
+                          const: User
                         - type: string
-                          enum:
-                            - AppDefinition
+                          const: AppDefinition
                       x-fern-type-name: UserOrAppDefinitionLinkType
                       description: Link target type -- either a `User` or an `AppDefinition`.
                     id:
@@ -3992,6 +3961,8 @@ components:
               description: Link to a Contentful User (or AppDefinition) responsible for the action.
             localeStatus:
               type: object
+              propertyNames:
+                type: string
               additionalProperties:
                 type: string
                 enum:
@@ -4009,12 +3980,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - ResourceLink
+                      const: ResourceLink
                     linkType:
                       type: string
-                      enum:
-                        - Contentful:ExperienceTemplate
+                      const: Contentful:ExperienceTemplate
                     urn:
                       type: string
                   required:
@@ -4107,6 +4076,8 @@ components:
                         type: string
                     traits:
                       type: object
+                      propertyNames:
+                        type: string
                       additionalProperties: {}
                     location:
                       type: object
@@ -4153,6 +4124,8 @@ components:
                               type: string
                             query:
                               type: object
+                              propertyNames:
+                                type: string
                               additionalProperties:
                                 anyOf:
                                   - type: string
@@ -4205,6 +4178,8 @@ components:
                         type: number
                       variants:
                         type: object
+                        propertyNames:
+                          type: string
                         additionalProperties:
                           type: string
                     required:
@@ -4220,8 +4195,7 @@ components:
                         properties:
                           type:
                             type: string
-                            enum:
-                              - Experience
+                            const: Experience
                           id:
                             type: string
                           variantId:
@@ -4247,8 +4221,7 @@ components:
                         properties:
                           type:
                             type: string
-                            enum:
-                              - Fragment
+                            const: Fragment
                           id:
                             type: string
                           variantId:
@@ -4280,8 +4253,7 @@ components:
               properties:
                 version:
                   type: number
-                  enum:
-                    - 1
+                  const: 1
                 variants:
                   type: array
                   items:
@@ -4289,8 +4261,7 @@ components:
                     properties:
                       type:
                         type: string
-                        enum:
-                          - personalization
+                        const: personalization
                       id:
                         type: string
                       experienceId:
@@ -4357,8 +4328,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ComponentType
+                            const: ComponentType
                           id:
                             type: string
                         required:
@@ -4369,8 +4339,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Template
+                            const: Template
                           id:
                             type: string
                         required:
@@ -4381,8 +4350,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Slot
+                            const: Slot
                           id:
                             type: string
                         required:
@@ -4393,8 +4361,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Experience
+                            const: Experience
                           id:
                             type: string
                           variants:
@@ -4412,8 +4379,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Fragment
+                            const: Fragment
                           id:
                             type: string
                           variants:
@@ -4431,8 +4397,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - InlineFragment
+                            const: InlineFragment
                           id:
                             type: string
                           dataAssembly:
@@ -4445,8 +4410,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Component
+                            const: Component
                           id:
                             type: string
                         required:
@@ -4457,8 +4421,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ExperienceTemplate
+                            const: ExperienceTemplate
                           id:
                             type: string
                         required:
@@ -4469,8 +4432,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ExperienceFragment
+                            const: ExperienceFragment
                           id:
                             type: string
                           variants:
@@ -4488,8 +4450,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - InlineExperienceFragment
+                            const: InlineExperienceFragment
                           id:
                             type: string
                           dataAssembly:
@@ -4507,6 +4468,8 @@ components:
                         type: string
                       parameters:
                         type: object
+                        propertyNames:
+                          type: string
                         additionalProperties:
                           $ref: '#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema1'
                       return:
@@ -4518,6 +4481,8 @@ components:
                     additionalProperties: false
                 nodes:
                   type: object
+                  propertyNames:
+                    type: string
                   additionalProperties:
                     type: object
                     properties:
@@ -4534,12 +4499,13 @@ components:
                           properties:
                             type:
                               type: string
-                              enum:
-                                - dataAssembly
+                              const: dataAssembly
                             dataAssembly:
                               type: number
                             bindings:
                               type: object
+                              propertyNames:
+                                type: string
                               additionalProperties:
                                 type: array
                                 items:
@@ -4588,8 +4554,7 @@ components:
               type: string
             type:
               type: string
-              enum:
-                - Fragment
+              const: Fragment
             space:
               type: object
               properties:
@@ -4598,12 +4563,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - Space
+                      const: Space
                     id:
                       type: string
                   required:
@@ -4626,12 +4589,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - Environment
+                      const: Environment
                     id:
                       type: string
                   required:
@@ -4654,12 +4615,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - ResourceLink
+                      const: ResourceLink
                     linkType:
                       type: string
-                      enum:
-                        - Contentful:ComponentType
+                      const: Contentful:ComponentType
                     urn:
                       type: string
                   required:
@@ -4684,12 +4643,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -4718,12 +4675,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -4746,12 +4701,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -4788,16 +4741,13 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       anyOf:
                         - type: string
-                          enum:
-                            - User
+                          const: User
                         - type: string
-                          enum:
-                            - AppDefinition
+                          const: AppDefinition
                       x-fern-type-name: UserOrAppDefinitionLinkType
                       description: Link target type -- either a `User` or an `AppDefinition`.
                     id:
@@ -4892,6 +4842,8 @@ components:
                         type: string
                     traits:
                       type: object
+                      propertyNames:
+                        type: string
                       additionalProperties: {}
                     location:
                       type: object
@@ -4938,6 +4890,8 @@ components:
                               type: string
                             query:
                               type: object
+                              propertyNames:
+                                type: string
                               additionalProperties:
                                 anyOf:
                                   - type: string
@@ -4990,6 +4944,8 @@ components:
                         type: number
                       variants:
                         type: object
+                        propertyNames:
+                          type: string
                         additionalProperties:
                           type: string
                     required:
@@ -5005,8 +4961,7 @@ components:
                         properties:
                           type:
                             type: string
-                            enum:
-                              - Experience
+                            const: Experience
                           id:
                             type: string
                           variantId:
@@ -5032,8 +4987,7 @@ components:
                         properties:
                           type:
                             type: string
-                            enum:
-                              - Fragment
+                            const: Fragment
                           id:
                             type: string
                           variantId:
@@ -5065,8 +5019,7 @@ components:
               properties:
                 version:
                   type: number
-                  enum:
-                    - 1
+                  const: 1
                 variants:
                   type: array
                   items:
@@ -5074,8 +5027,7 @@ components:
                     properties:
                       type:
                         type: string
-                        enum:
-                          - personalization
+                        const: personalization
                       id:
                         type: string
                       experienceId:
@@ -5142,8 +5094,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ComponentType
+                            const: ComponentType
                           id:
                             type: string
                         required:
@@ -5154,8 +5105,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Template
+                            const: Template
                           id:
                             type: string
                         required:
@@ -5166,8 +5116,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Slot
+                            const: Slot
                           id:
                             type: string
                         required:
@@ -5178,8 +5127,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Experience
+                            const: Experience
                           id:
                             type: string
                           variants:
@@ -5197,8 +5145,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Fragment
+                            const: Fragment
                           id:
                             type: string
                           variants:
@@ -5216,8 +5163,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - InlineFragment
+                            const: InlineFragment
                           id:
                             type: string
                           dataAssembly:
@@ -5230,8 +5176,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Component
+                            const: Component
                           id:
                             type: string
                         required:
@@ -5242,8 +5187,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ExperienceTemplate
+                            const: ExperienceTemplate
                           id:
                             type: string
                         required:
@@ -5254,8 +5198,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ExperienceFragment
+                            const: ExperienceFragment
                           id:
                             type: string
                           variants:
@@ -5273,8 +5216,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - InlineExperienceFragment
+                            const: InlineExperienceFragment
                           id:
                             type: string
                           dataAssembly:
@@ -5292,6 +5234,8 @@ components:
                         type: string
                       parameters:
                         type: object
+                        propertyNames:
+                          type: string
                         additionalProperties:
                           $ref: '#/components/schemas/get__spaces__spaceId__environments__environmentId__components__id__3_200___schema1'
                       return:
@@ -5303,6 +5247,8 @@ components:
                     additionalProperties: false
                 nodes:
                   type: object
+                  propertyNames:
+                    type: string
                   additionalProperties:
                     type: object
                     properties:
@@ -5319,12 +5265,13 @@ components:
                           properties:
                             type:
                               type: string
-                              enum:
-                                - dataAssembly
+                              const: dataAssembly
                             dataAssembly:
                               type: number
                             bindings:
                               type: object
+                              propertyNames:
+                                type: string
                               additionalProperties:
                                 type: array
                                 items:
@@ -5372,8 +5319,7 @@ components:
               type: string
             type:
               type: string
-              enum:
-                - ExperienceFragment
+              const: ExperienceFragment
             space:
               type: object
               properties:
@@ -5382,12 +5328,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - Space
+                      const: Space
                     id:
                       type: string
                   required:
@@ -5410,12 +5354,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - Environment
+                      const: Environment
                     id:
                       type: string
                   required:
@@ -5440,12 +5382,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -5474,12 +5414,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -5502,12 +5440,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -5544,16 +5480,13 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       anyOf:
                         - type: string
-                          enum:
-                            - User
+                          const: User
                         - type: string
-                          enum:
-                            - AppDefinition
+                          const: AppDefinition
                       x-fern-type-name: UserOrAppDefinitionLinkType
                       description: Link target type -- either a `User` or an `AppDefinition`.
                     id:
@@ -5577,12 +5510,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - ResourceLink
+                      const: ResourceLink
                     linkType:
                       type: string
-                      enum:
-                        - Contentful:Component
+                      const: Contentful:Component
                     urn:
                       type: string
                   required:
@@ -5676,6 +5607,8 @@ components:
                         type: string
                     traits:
                       type: object
+                      propertyNames:
+                        type: string
                       additionalProperties: {}
                     location:
                       type: object
@@ -5722,6 +5655,8 @@ components:
                               type: string
                             query:
                               type: object
+                              propertyNames:
+                                type: string
                               additionalProperties:
                                 anyOf:
                                   - type: string
@@ -5774,6 +5709,8 @@ components:
                         type: number
                       variants:
                         type: object
+                        propertyNames:
+                          type: string
                         additionalProperties:
                           type: string
                     required:
@@ -5789,8 +5726,7 @@ components:
                         properties:
                           type:
                             type: string
-                            enum:
-                              - Experience
+                            const: Experience
                           id:
                             type: string
                           variantId:
@@ -5816,8 +5752,7 @@ components:
                         properties:
                           type:
                             type: string
-                            enum:
-                              - Fragment
+                            const: Fragment
                           id:
                             type: string
                           variantId:
@@ -5849,8 +5784,7 @@ components:
               properties:
                 version:
                   type: number
-                  enum:
-                    - 1
+                  const: 1
                 variants:
                   type: array
                   items:
@@ -5858,8 +5792,7 @@ components:
                     properties:
                       type:
                         type: string
-                        enum:
-                          - personalization
+                        const: personalization
                       id:
                         type: string
                       experienceId:
@@ -5926,8 +5859,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ComponentType
+                            const: ComponentType
                           id:
                             type: string
                         required:
@@ -5938,8 +5870,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Template
+                            const: Template
                           id:
                             type: string
                         required:
@@ -5950,8 +5881,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Slot
+                            const: Slot
                           id:
                             type: string
                         required:
@@ -5962,8 +5892,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Experience
+                            const: Experience
                           id:
                             type: string
                           variants:
@@ -5981,8 +5910,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Fragment
+                            const: Fragment
                           id:
                             type: string
                           variants:
@@ -6000,8 +5928,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - InlineFragment
+                            const: InlineFragment
                           id:
                             type: string
                           dataAssembly:
@@ -6014,8 +5941,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Component
+                            const: Component
                           id:
                             type: string
                         required:
@@ -6026,8 +5952,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ExperienceTemplate
+                            const: ExperienceTemplate
                           id:
                             type: string
                         required:
@@ -6038,8 +5963,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ExperienceFragment
+                            const: ExperienceFragment
                           id:
                             type: string
                           variants:
@@ -6057,8 +5981,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - InlineExperienceFragment
+                            const: InlineExperienceFragment
                           id:
                             type: string
                           dataAssembly:
@@ -6076,6 +5999,8 @@ components:
                         type: string
                       parameters:
                         type: object
+                        propertyNames:
+                          type: string
                         additionalProperties:
                           $ref: '#/components/schemas/get__spaces__spaceId__environments__environmentId__experience_fragments__id__5_200___schema1'
                       return:
@@ -6087,6 +6012,8 @@ components:
                     additionalProperties: false
                 nodes:
                   type: object
+                  propertyNames:
+                    type: string
                   additionalProperties:
                     type: object
                     properties:
@@ -6103,12 +6030,13 @@ components:
                           properties:
                             type:
                               type: string
-                              enum:
-                                - dataAssembly
+                              const: dataAssembly
                             dataAssembly:
                               type: number
                             bindings:
                               type: object
+                              propertyNames:
+                                type: string
                               additionalProperties:
                                 type: array
                                 items:
