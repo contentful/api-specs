@@ -2340,654 +2340,6 @@ components:
                       - type
                       - values
                     additionalProperties: false
-    get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema0:
-      x-fern-type-name: RenamedHydratedTreeNode
-      description: A single node within a hydrated View's tree (renamed ExO entity shape, SPA-4822). Either a Component instance
-        (`component` link) or a nested Experience Template reference (`experienceTemplate` link), with content/design properties
-        and any child slots.
-      anyOf:
-        - x-fern-type-name: RenamedComponentTreeNode
-          description: A `RenamedHydratedTreeNode` variant that renders a Component instance (renamed ExO entity shape, SPA-4822).
-          properties:
-            component:
-              x-fern-type-name: ComponentLink
-              description: Link to the Component this node is an instance of (renamed ExO entity shape, SPA-4822).
-              properties:
-                sys:
-                  x-fern-type-name: ComponentLinkSys
-                  description: Sys metadata block for a ComponentLink.
-            designProperties:
-              additionalProperties:
-                x-fern-type-name: TreeNodeDesignProperty
-                description: A design property attached to a tree node -- either a single DesignPropertyValue or per-viewport
-                  ValuesByViewport.
-                anyOf:
-                  - x-fern-type-name: DesignPropertyValue
-                    description: A design property value -- either a `DesignToken` reference or a `ManualDesignValue` with
-                      an explicit value.
-                    oneOf:
-                      - x-fern-type-name: DesignToken
-                        description: A reference to a design token defined elsewhere in the design system. The value is resolved
-                          at render time.
-                        type: object
-                        properties:
-                          type:
-                            type: string
-                            const: DesignToken
-                          value:
-                            type: string
-                            minLength: 1
-                        required:
-                          - type
-                          - value
-                        additionalProperties: false
-                      - x-fern-type-name: ManualDesignValue
-                        description: An explicit, non-tokenised design value (e.g. a CSS color, dimension, or number).
-                        type: object
-                        properties:
-                          type:
-                            type: string
-                            const: ManualDesignValue
-                          value:
-                            x-fern-type-name: ManualDesignValuePrimitive
-                            description: A primitive value (string, number, or boolean) used as the explicit design value.
-                            anyOf:
-                              - type: string
-                              - type: number
-                              - type: boolean
-                        required:
-                          - type
-                          - value
-                        additionalProperties: false
-                  - x-fern-type-name: ValuesByViewport
-                    description: Per-viewport overrides for a design property.
-                    type: object
-                    properties:
-                      type:
-                        type: string
-                        const: ValuesByViewport
-                      values:
-                        type: object
-                        additionalProperties:
-                          x-fern-type-name: DesignPropertyValue
-                          description: A design property value -- either a `DesignToken` reference or a `ManualDesignValue`
-                            with an explicit value.
-                          oneOf:
-                            - x-fern-type-name: DesignToken
-                              description: A reference to a design token defined elsewhere in the design system. The value
-                                is resolved at render time.
-                              type: object
-                              properties:
-                                type:
-                                  type: string
-                                  const: DesignToken
-                                value:
-                                  type: string
-                                  minLength: 1
-                              required:
-                                - type
-                                - value
-                              additionalProperties: false
-                            - x-fern-type-name: ManualDesignValue
-                              description: An explicit, non-tokenised design value (e.g. a CSS color, dimension, or number).
-                              type: object
-                              properties:
-                                type:
-                                  type: string
-                                  const: ManualDesignValue
-                                value:
-                                  x-fern-type-name: ManualDesignValuePrimitive
-                                  description: A primitive value (string, number, or boolean) used as the explicit design
-                                    value.
-                                  anyOf:
-                                    - type: string
-                                    - type: number
-                                    - type: boolean
-                              required:
-                                - type
-                                - value
-                              additionalProperties: false
-                    required:
-                      - type
-                      - values
-                    additionalProperties: false
-        - x-fern-type-name: RenamedTemplateTreeNode
-          description: A `RenamedHydratedTreeNode` variant that embeds an Experience Template (renamed ExO entity shape, SPA-4822).
-          properties:
-            experienceTemplate:
-              x-fern-type-name: ExperienceTemplateLink
-              description: Link to the Experience Template this node embeds (renamed ExO entity shape, SPA-4822).
-              properties:
-                sys:
-                  x-fern-type-name: ExperienceTemplateLinkSys
-                  description: Sys metadata block for a ExperienceTemplateLink.
-            designProperties:
-              additionalProperties:
-                x-fern-type-name: TreeNodeDesignProperty
-                description: A design property attached to a tree node -- either a single DesignPropertyValue or per-viewport
-                  ValuesByViewport.
-                anyOf:
-                  - x-fern-type-name: DesignPropertyValue
-                    description: A design property value -- either a `DesignToken` reference or a `ManualDesignValue` with
-                      an explicit value.
-                    oneOf:
-                      - x-fern-type-name: DesignToken
-                        description: A reference to a design token defined elsewhere in the design system. The value is resolved
-                          at render time.
-                        type: object
-                        properties:
-                          type:
-                            type: string
-                            const: DesignToken
-                          value:
-                            type: string
-                            minLength: 1
-                        required:
-                          - type
-                          - value
-                        additionalProperties: false
-                      - x-fern-type-name: ManualDesignValue
-                        description: An explicit, non-tokenised design value (e.g. a CSS color, dimension, or number).
-                        type: object
-                        properties:
-                          type:
-                            type: string
-                            const: ManualDesignValue
-                          value:
-                            x-fern-type-name: ManualDesignValuePrimitive
-                            description: A primitive value (string, number, or boolean) used as the explicit design value.
-                            anyOf:
-                              - type: string
-                              - type: number
-                              - type: boolean
-                        required:
-                          - type
-                          - value
-                        additionalProperties: false
-                  - x-fern-type-name: ValuesByViewport
-                    description: Per-viewport overrides for a design property.
-                    type: object
-                    properties:
-                      type:
-                        type: string
-                        const: ValuesByViewport
-                      values:
-                        type: object
-                        additionalProperties:
-                          x-fern-type-name: DesignPropertyValue
-                          description: A design property value -- either a `DesignToken` reference or a `ManualDesignValue`
-                            with an explicit value.
-                          oneOf:
-                            - x-fern-type-name: DesignToken
-                              description: A reference to a design token defined elsewhere in the design system. The value
-                                is resolved at render time.
-                              type: object
-                              properties:
-                                type:
-                                  type: string
-                                  const: DesignToken
-                                value:
-                                  type: string
-                                  minLength: 1
-                              required:
-                                - type
-                                - value
-                              additionalProperties: false
-                            - x-fern-type-name: ManualDesignValue
-                              description: An explicit, non-tokenised design value (e.g. a CSS color, dimension, or number).
-                              type: object
-                              properties:
-                                type:
-                                  type: string
-                                  const: ManualDesignValue
-                                value:
-                                  x-fern-type-name: ManualDesignValuePrimitive
-                                  description: A primitive value (string, number, or boolean) used as the explicit design
-                                    value.
-                                  anyOf:
-                                    - type: string
-                                    - type: number
-                                    - type: boolean
-                              required:
-                                - type
-                                - value
-                              additionalProperties: false
-                    required:
-                      - type
-                      - values
-                    additionalProperties: false
-    post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_200___schema0:
-      x-fern-type-name: RenamedHydratedTreeNode
-      description: A single node within a hydrated View's tree (renamed ExO entity shape, SPA-4822). Either a Component instance
-        (`component` link) or a nested Experience Template reference (`experienceTemplate` link), with content/design properties
-        and any child slots.
-      anyOf:
-        - x-fern-type-name: RenamedComponentTreeNode
-          description: A `RenamedHydratedTreeNode` variant that renders a Component instance (renamed ExO entity shape, SPA-4822).
-          properties:
-            component:
-              x-fern-type-name: ComponentLink
-              description: Link to the Component this node is an instance of (renamed ExO entity shape, SPA-4822).
-              properties:
-                sys:
-                  x-fern-type-name: ComponentLinkSys
-                  description: Sys metadata block for a ComponentLink.
-            designProperties:
-              additionalProperties:
-                x-fern-type-name: TreeNodeDesignProperty
-                description: A design property attached to a tree node -- either a single DesignPropertyValue or per-viewport
-                  ValuesByViewport.
-                anyOf:
-                  - x-fern-type-name: DesignPropertyValue
-                    description: A design property value -- either a `DesignToken` reference or a `ManualDesignValue` with
-                      an explicit value.
-                    oneOf:
-                      - x-fern-type-name: DesignToken
-                        description: A reference to a design token defined elsewhere in the design system. The value is resolved
-                          at render time.
-                        type: object
-                        properties:
-                          type:
-                            type: string
-                            const: DesignToken
-                          value:
-                            type: string
-                            minLength: 1
-                        required:
-                          - type
-                          - value
-                        additionalProperties: false
-                      - x-fern-type-name: ManualDesignValue
-                        description: An explicit, non-tokenised design value (e.g. a CSS color, dimension, or number).
-                        type: object
-                        properties:
-                          type:
-                            type: string
-                            const: ManualDesignValue
-                          value:
-                            x-fern-type-name: ManualDesignValuePrimitive
-                            description: A primitive value (string, number, or boolean) used as the explicit design value.
-                            anyOf:
-                              - type: string
-                              - type: number
-                              - type: boolean
-                        required:
-                          - type
-                          - value
-                        additionalProperties: false
-                  - x-fern-type-name: ValuesByViewport
-                    description: Per-viewport overrides for a design property.
-                    type: object
-                    properties:
-                      type:
-                        type: string
-                        const: ValuesByViewport
-                      values:
-                        type: object
-                        additionalProperties:
-                          x-fern-type-name: DesignPropertyValue
-                          description: A design property value -- either a `DesignToken` reference or a `ManualDesignValue`
-                            with an explicit value.
-                          oneOf:
-                            - x-fern-type-name: DesignToken
-                              description: A reference to a design token defined elsewhere in the design system. The value
-                                is resolved at render time.
-                              type: object
-                              properties:
-                                type:
-                                  type: string
-                                  const: DesignToken
-                                value:
-                                  type: string
-                                  minLength: 1
-                              required:
-                                - type
-                                - value
-                              additionalProperties: false
-                            - x-fern-type-name: ManualDesignValue
-                              description: An explicit, non-tokenised design value (e.g. a CSS color, dimension, or number).
-                              type: object
-                              properties:
-                                type:
-                                  type: string
-                                  const: ManualDesignValue
-                                value:
-                                  x-fern-type-name: ManualDesignValuePrimitive
-                                  description: A primitive value (string, number, or boolean) used as the explicit design
-                                    value.
-                                  anyOf:
-                                    - type: string
-                                    - type: number
-                                    - type: boolean
-                              required:
-                                - type
-                                - value
-                              additionalProperties: false
-                    required:
-                      - type
-                      - values
-                    additionalProperties: false
-        - x-fern-type-name: RenamedTemplateTreeNode
-          description: A `RenamedHydratedTreeNode` variant that embeds an Experience Template (renamed ExO entity shape, SPA-4822).
-          properties:
-            experienceTemplate:
-              x-fern-type-name: ExperienceTemplateLink
-              description: Link to the Experience Template this node embeds (renamed ExO entity shape, SPA-4822).
-              properties:
-                sys:
-                  x-fern-type-name: ExperienceTemplateLinkSys
-                  description: Sys metadata block for a ExperienceTemplateLink.
-            designProperties:
-              additionalProperties:
-                x-fern-type-name: TreeNodeDesignProperty
-                description: A design property attached to a tree node -- either a single DesignPropertyValue or per-viewport
-                  ValuesByViewport.
-                anyOf:
-                  - x-fern-type-name: DesignPropertyValue
-                    description: A design property value -- either a `DesignToken` reference or a `ManualDesignValue` with
-                      an explicit value.
-                    oneOf:
-                      - x-fern-type-name: DesignToken
-                        description: A reference to a design token defined elsewhere in the design system. The value is resolved
-                          at render time.
-                        type: object
-                        properties:
-                          type:
-                            type: string
-                            const: DesignToken
-                          value:
-                            type: string
-                            minLength: 1
-                        required:
-                          - type
-                          - value
-                        additionalProperties: false
-                      - x-fern-type-name: ManualDesignValue
-                        description: An explicit, non-tokenised design value (e.g. a CSS color, dimension, or number).
-                        type: object
-                        properties:
-                          type:
-                            type: string
-                            const: ManualDesignValue
-                          value:
-                            x-fern-type-name: ManualDesignValuePrimitive
-                            description: A primitive value (string, number, or boolean) used as the explicit design value.
-                            anyOf:
-                              - type: string
-                              - type: number
-                              - type: boolean
-                        required:
-                          - type
-                          - value
-                        additionalProperties: false
-                  - x-fern-type-name: ValuesByViewport
-                    description: Per-viewport overrides for a design property.
-                    type: object
-                    properties:
-                      type:
-                        type: string
-                        const: ValuesByViewport
-                      values:
-                        type: object
-                        additionalProperties:
-                          x-fern-type-name: DesignPropertyValue
-                          description: A design property value -- either a `DesignToken` reference or a `ManualDesignValue`
-                            with an explicit value.
-                          oneOf:
-                            - x-fern-type-name: DesignToken
-                              description: A reference to a design token defined elsewhere in the design system. The value
-                                is resolved at render time.
-                              type: object
-                              properties:
-                                type:
-                                  type: string
-                                  const: DesignToken
-                                value:
-                                  type: string
-                                  minLength: 1
-                              required:
-                                - type
-                                - value
-                              additionalProperties: false
-                            - x-fern-type-name: ManualDesignValue
-                              description: An explicit, non-tokenised design value (e.g. a CSS color, dimension, or number).
-                              type: object
-                              properties:
-                                type:
-                                  type: string
-                                  const: ManualDesignValue
-                                value:
-                                  x-fern-type-name: ManualDesignValuePrimitive
-                                  description: A primitive value (string, number, or boolean) used as the explicit design
-                                    value.
-                                  anyOf:
-                                    - type: string
-                                    - type: number
-                                    - type: boolean
-                              required:
-                                - type
-                                - value
-                              additionalProperties: false
-                    required:
-                      - type
-                      - values
-                    additionalProperties: false
-    post__spaces__spaceId__destinations__destinationId__experiences_4_200___schema0:
-      x-fern-type-name: RenamedHydratedTreeNode
-      description: A single node within a hydrated View's tree (renamed ExO entity shape, SPA-4822). Either a Component instance
-        (`component` link) or a nested Experience Template reference (`experienceTemplate` link), with content/design properties
-        and any child slots.
-      anyOf:
-        - x-fern-type-name: RenamedComponentTreeNode
-          description: A `RenamedHydratedTreeNode` variant that renders a Component instance (renamed ExO entity shape, SPA-4822).
-          properties:
-            component:
-              x-fern-type-name: ComponentLink
-              description: Link to the Component this node is an instance of (renamed ExO entity shape, SPA-4822).
-              properties:
-                sys:
-                  x-fern-type-name: ComponentLinkSys
-                  description: Sys metadata block for a ComponentLink.
-            designProperties:
-              additionalProperties:
-                x-fern-type-name: TreeNodeDesignProperty
-                description: A design property attached to a tree node -- either a single DesignPropertyValue or per-viewport
-                  ValuesByViewport.
-                anyOf:
-                  - x-fern-type-name: DesignPropertyValue
-                    description: A design property value -- either a `DesignToken` reference or a `ManualDesignValue` with
-                      an explicit value.
-                    oneOf:
-                      - x-fern-type-name: DesignToken
-                        description: A reference to a design token defined elsewhere in the design system. The value is resolved
-                          at render time.
-                        type: object
-                        properties:
-                          type:
-                            type: string
-                            const: DesignToken
-                          value:
-                            type: string
-                            minLength: 1
-                        required:
-                          - type
-                          - value
-                        additionalProperties: false
-                      - x-fern-type-name: ManualDesignValue
-                        description: An explicit, non-tokenised design value (e.g. a CSS color, dimension, or number).
-                        type: object
-                        properties:
-                          type:
-                            type: string
-                            const: ManualDesignValue
-                          value:
-                            x-fern-type-name: ManualDesignValuePrimitive
-                            description: A primitive value (string, number, or boolean) used as the explicit design value.
-                            anyOf:
-                              - type: string
-                              - type: number
-                              - type: boolean
-                        required:
-                          - type
-                          - value
-                        additionalProperties: false
-                  - x-fern-type-name: ValuesByViewport
-                    description: Per-viewport overrides for a design property.
-                    type: object
-                    properties:
-                      type:
-                        type: string
-                        const: ValuesByViewport
-                      values:
-                        type: object
-                        additionalProperties:
-                          x-fern-type-name: DesignPropertyValue
-                          description: A design property value -- either a `DesignToken` reference or a `ManualDesignValue`
-                            with an explicit value.
-                          oneOf:
-                            - x-fern-type-name: DesignToken
-                              description: A reference to a design token defined elsewhere in the design system. The value
-                                is resolved at render time.
-                              type: object
-                              properties:
-                                type:
-                                  type: string
-                                  const: DesignToken
-                                value:
-                                  type: string
-                                  minLength: 1
-                              required:
-                                - type
-                                - value
-                              additionalProperties: false
-                            - x-fern-type-name: ManualDesignValue
-                              description: An explicit, non-tokenised design value (e.g. a CSS color, dimension, or number).
-                              type: object
-                              properties:
-                                type:
-                                  type: string
-                                  const: ManualDesignValue
-                                value:
-                                  x-fern-type-name: ManualDesignValuePrimitive
-                                  description: A primitive value (string, number, or boolean) used as the explicit design
-                                    value.
-                                  anyOf:
-                                    - type: string
-                                    - type: number
-                                    - type: boolean
-                              required:
-                                - type
-                                - value
-                              additionalProperties: false
-                    required:
-                      - type
-                      - values
-                    additionalProperties: false
-        - x-fern-type-name: RenamedTemplateTreeNode
-          description: A `RenamedHydratedTreeNode` variant that embeds an Experience Template (renamed ExO entity shape, SPA-4822).
-          properties:
-            experienceTemplate:
-              x-fern-type-name: ExperienceTemplateLink
-              description: Link to the Experience Template this node embeds (renamed ExO entity shape, SPA-4822).
-              properties:
-                sys:
-                  x-fern-type-name: ExperienceTemplateLinkSys
-                  description: Sys metadata block for a ExperienceTemplateLink.
-            designProperties:
-              additionalProperties:
-                x-fern-type-name: TreeNodeDesignProperty
-                description: A design property attached to a tree node -- either a single DesignPropertyValue or per-viewport
-                  ValuesByViewport.
-                anyOf:
-                  - x-fern-type-name: DesignPropertyValue
-                    description: A design property value -- either a `DesignToken` reference or a `ManualDesignValue` with
-                      an explicit value.
-                    oneOf:
-                      - x-fern-type-name: DesignToken
-                        description: A reference to a design token defined elsewhere in the design system. The value is resolved
-                          at render time.
-                        type: object
-                        properties:
-                          type:
-                            type: string
-                            const: DesignToken
-                          value:
-                            type: string
-                            minLength: 1
-                        required:
-                          - type
-                          - value
-                        additionalProperties: false
-                      - x-fern-type-name: ManualDesignValue
-                        description: An explicit, non-tokenised design value (e.g. a CSS color, dimension, or number).
-                        type: object
-                        properties:
-                          type:
-                            type: string
-                            const: ManualDesignValue
-                          value:
-                            x-fern-type-name: ManualDesignValuePrimitive
-                            description: A primitive value (string, number, or boolean) used as the explicit design value.
-                            anyOf:
-                              - type: string
-                              - type: number
-                              - type: boolean
-                        required:
-                          - type
-                          - value
-                        additionalProperties: false
-                  - x-fern-type-name: ValuesByViewport
-                    description: Per-viewport overrides for a design property.
-                    type: object
-                    properties:
-                      type:
-                        type: string
-                        const: ValuesByViewport
-                      values:
-                        type: object
-                        additionalProperties:
-                          x-fern-type-name: DesignPropertyValue
-                          description: A design property value -- either a `DesignToken` reference or a `ManualDesignValue`
-                            with an explicit value.
-                          oneOf:
-                            - x-fern-type-name: DesignToken
-                              description: A reference to a design token defined elsewhere in the design system. The value
-                                is resolved at render time.
-                              type: object
-                              properties:
-                                type:
-                                  type: string
-                                  const: DesignToken
-                                value:
-                                  type: string
-                                  minLength: 1
-                              required:
-                                - type
-                                - value
-                              additionalProperties: false
-                            - x-fern-type-name: ManualDesignValue
-                              description: An explicit, non-tokenised design value (e.g. a CSS color, dimension, or number).
-                              type: object
-                              properties:
-                                type:
-                                  type: string
-                                  const: ManualDesignValue
-                                value:
-                                  x-fern-type-name: ManualDesignValuePrimitive
-                                  description: A primitive value (string, number, or boolean) used as the explicit design
-                                    value.
-                                  anyOf:
-                                    - type: string
-                                    - type: number
-                                    - type: boolean
-                              required:
-                                - type
-                                - value
-                              additionalProperties: false
-                    required:
-                      - type
-                      - values
-                    additionalProperties: false
     HydratedView:
       type: object
       properties:
@@ -2998,8 +2350,7 @@ components:
               type: string
             type:
               type: string
-              enum:
-                - Experience
+              const: Experience
             space:
               type: object
               properties:
@@ -3008,12 +2359,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - Space
+                      const: Space
                     id:
                       type: string
                   required:
@@ -3036,12 +2385,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - Environment
+                      const: Environment
                     id:
                       type: string
                   required:
@@ -3064,12 +2411,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - ResourceLink
+                      const: ResourceLink
                     linkType:
                       type: string
-                      enum:
-                        - Contentful:Template
+                      const: Contentful:Template
                     urn:
                       type: string
                   required:
@@ -3098,12 +2443,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -3128,12 +2471,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -3156,12 +2497,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -3198,16 +2537,13 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       anyOf:
                         - type: string
-                          enum:
-                            - User
+                          const: User
                         - type: string
-                          enum:
-                            - AppDefinition
+                          const: AppDefinition
                       x-fern-type-name: UserOrAppDefinitionLinkType
                       description: Link target type -- either a `User` or an `AppDefinition`.
                     id:
@@ -3225,6 +2561,8 @@ components:
               description: Link to a Contentful User (or AppDefinition) responsible for the action.
             localeStatus:
               type: object
+              propertyNames:
+                type: string
               additionalProperties:
                 type: string
                 enum:
@@ -3312,6 +2650,8 @@ components:
                         type: string
                     traits:
                       type: object
+                      propertyNames:
+                        type: string
                       additionalProperties: {}
                     location:
                       type: object
@@ -3358,6 +2698,8 @@ components:
                               type: string
                             query:
                               type: object
+                              propertyNames:
+                                type: string
                               additionalProperties:
                                 anyOf:
                                   - type: string
@@ -3410,6 +2752,8 @@ components:
                         type: number
                       variants:
                         type: object
+                        propertyNames:
+                          type: string
                         additionalProperties:
                           type: string
                     required:
@@ -3425,8 +2769,7 @@ components:
                         properties:
                           type:
                             type: string
-                            enum:
-                              - Experience
+                            const: Experience
                           id:
                             type: string
                           variantId:
@@ -3452,8 +2795,7 @@ components:
                         properties:
                           type:
                             type: string
-                            enum:
-                              - Fragment
+                            const: Fragment
                           id:
                             type: string
                           variantId:
@@ -3485,8 +2827,7 @@ components:
               properties:
                 version:
                   type: number
-                  enum:
-                    - 1
+                  const: 1
                 variants:
                   type: array
                   items:
@@ -3494,8 +2835,7 @@ components:
                     properties:
                       type:
                         type: string
-                        enum:
-                          - personalization
+                        const: personalization
                       id:
                         type: string
                       experienceId:
@@ -3562,8 +2902,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ComponentType
+                            const: ComponentType
                           id:
                             type: string
                         required:
@@ -3574,8 +2913,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Template
+                            const: Template
                           id:
                             type: string
                         required:
@@ -3586,8 +2924,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Slot
+                            const: Slot
                           id:
                             type: string
                         required:
@@ -3598,8 +2935,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Experience
+                            const: Experience
                           id:
                             type: string
                           variants:
@@ -3617,8 +2953,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Fragment
+                            const: Fragment
                           id:
                             type: string
                           variants:
@@ -3636,8 +2971,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - InlineFragment
+                            const: InlineFragment
                           id:
                             type: string
                           dataAssembly:
@@ -3650,8 +2984,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Component
+                            const: Component
                           id:
                             type: string
                         required:
@@ -3662,8 +2995,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ExperienceTemplate
+                            const: ExperienceTemplate
                           id:
                             type: string
                         required:
@@ -3674,8 +3006,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ExperienceFragment
+                            const: ExperienceFragment
                           id:
                             type: string
                           variants:
@@ -3693,8 +3024,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - InlineExperienceFragment
+                            const: InlineExperienceFragment
                           id:
                             type: string
                           dataAssembly:
@@ -3712,6 +3042,8 @@ components:
                         type: string
                       parameters:
                         type: object
+                        propertyNames:
+                          type: string
                         additionalProperties:
                           $ref: '#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema1'
                       return:
@@ -3723,6 +3055,8 @@ components:
                     additionalProperties: false
                 nodes:
                   type: object
+                  propertyNames:
+                    type: string
                   additionalProperties:
                     type: object
                     properties:
@@ -3739,12 +3073,13 @@ components:
                           properties:
                             type:
                               type: string
-                              enum:
-                                - dataAssembly
+                              const: dataAssembly
                             dataAssembly:
                               type: number
                             bindings:
                               type: object
+                              propertyNames:
+                                type: string
                               additionalProperties:
                                 type: array
                                 items:
@@ -3793,8 +3128,7 @@ components:
               type: string
             type:
               type: string
-              enum:
-                - Experience
+              const: Experience
             space:
               type: object
               properties:
@@ -3803,12 +3137,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - Space
+                      const: Space
                     id:
                       type: string
                   required:
@@ -3831,12 +3163,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - Environment
+                      const: Environment
                     id:
                       type: string
                   required:
@@ -3865,12 +3195,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -3895,12 +3223,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -3923,12 +3249,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -3965,16 +3289,13 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       anyOf:
                         - type: string
-                          enum:
-                            - User
+                          const: User
                         - type: string
-                          enum:
-                            - AppDefinition
+                          const: AppDefinition
                       x-fern-type-name: UserOrAppDefinitionLinkType
                       description: Link target type -- either a `User` or an `AppDefinition`.
                     id:
@@ -3992,6 +3313,8 @@ components:
               description: Link to a Contentful User (or AppDefinition) responsible for the action.
             localeStatus:
               type: object
+              propertyNames:
+                type: string
               additionalProperties:
                 type: string
                 enum:
@@ -4009,12 +3332,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - ResourceLink
+                      const: ResourceLink
                     linkType:
                       type: string
-                      enum:
-                        - Contentful:ExperienceTemplate
+                      const: Contentful:ExperienceTemplate
                     urn:
                       type: string
                   required:
@@ -4107,6 +3428,8 @@ components:
                         type: string
                     traits:
                       type: object
+                      propertyNames:
+                        type: string
                       additionalProperties: {}
                     location:
                       type: object
@@ -4153,6 +3476,8 @@ components:
                               type: string
                             query:
                               type: object
+                              propertyNames:
+                                type: string
                               additionalProperties:
                                 anyOf:
                                   - type: string
@@ -4205,6 +3530,8 @@ components:
                         type: number
                       variants:
                         type: object
+                        propertyNames:
+                          type: string
                         additionalProperties:
                           type: string
                     required:
@@ -4220,8 +3547,7 @@ components:
                         properties:
                           type:
                             type: string
-                            enum:
-                              - Experience
+                            const: Experience
                           id:
                             type: string
                           variantId:
@@ -4247,8 +3573,7 @@ components:
                         properties:
                           type:
                             type: string
-                            enum:
-                              - Fragment
+                            const: Fragment
                           id:
                             type: string
                           variantId:
@@ -4280,8 +3605,7 @@ components:
               properties:
                 version:
                   type: number
-                  enum:
-                    - 1
+                  const: 1
                 variants:
                   type: array
                   items:
@@ -4289,8 +3613,7 @@ components:
                     properties:
                       type:
                         type: string
-                        enum:
-                          - personalization
+                        const: personalization
                       id:
                         type: string
                       experienceId:
@@ -4357,8 +3680,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ComponentType
+                            const: ComponentType
                           id:
                             type: string
                         required:
@@ -4369,8 +3691,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Template
+                            const: Template
                           id:
                             type: string
                         required:
@@ -4381,8 +3702,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Slot
+                            const: Slot
                           id:
                             type: string
                         required:
@@ -4393,8 +3713,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Experience
+                            const: Experience
                           id:
                             type: string
                           variants:
@@ -4412,8 +3731,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Fragment
+                            const: Fragment
                           id:
                             type: string
                           variants:
@@ -4431,8 +3749,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - InlineFragment
+                            const: InlineFragment
                           id:
                             type: string
                           dataAssembly:
@@ -4445,8 +3762,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Component
+                            const: Component
                           id:
                             type: string
                         required:
@@ -4457,8 +3773,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ExperienceTemplate
+                            const: ExperienceTemplate
                           id:
                             type: string
                         required:
@@ -4469,8 +3784,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ExperienceFragment
+                            const: ExperienceFragment
                           id:
                             type: string
                           variants:
@@ -4488,8 +3802,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - InlineExperienceFragment
+                            const: InlineExperienceFragment
                           id:
                             type: string
                           dataAssembly:
@@ -4507,6 +3820,8 @@ components:
                         type: string
                       parameters:
                         type: object
+                        propertyNames:
+                          type: string
                         additionalProperties:
                           $ref: '#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema1'
                       return:
@@ -4518,6 +3833,8 @@ components:
                     additionalProperties: false
                 nodes:
                   type: object
+                  propertyNames:
+                    type: string
                   additionalProperties:
                     type: object
                     properties:
@@ -4534,12 +3851,13 @@ components:
                           properties:
                             type:
                               type: string
-                              enum:
-                                - dataAssembly
+                              const: dataAssembly
                             dataAssembly:
                               type: number
                             bindings:
                               type: object
+                              propertyNames:
+                                type: string
                               additionalProperties:
                                 type: array
                                 items:
@@ -4588,8 +3906,7 @@ components:
               type: string
             type:
               type: string
-              enum:
-                - Fragment
+              const: Fragment
             space:
               type: object
               properties:
@@ -4598,12 +3915,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - Space
+                      const: Space
                     id:
                       type: string
                   required:
@@ -4626,12 +3941,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - Environment
+                      const: Environment
                     id:
                       type: string
                   required:
@@ -4654,12 +3967,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - ResourceLink
+                      const: ResourceLink
                     linkType:
                       type: string
-                      enum:
-                        - Contentful:ComponentType
+                      const: Contentful:ComponentType
                     urn:
                       type: string
                   required:
@@ -4684,12 +3995,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -4718,12 +4027,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -4746,12 +4053,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -4788,16 +4093,13 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       anyOf:
                         - type: string
-                          enum:
-                            - User
+                          const: User
                         - type: string
-                          enum:
-                            - AppDefinition
+                          const: AppDefinition
                       x-fern-type-name: UserOrAppDefinitionLinkType
                       description: Link target type -- either a `User` or an `AppDefinition`.
                     id:
@@ -4892,6 +4194,8 @@ components:
                         type: string
                     traits:
                       type: object
+                      propertyNames:
+                        type: string
                       additionalProperties: {}
                     location:
                       type: object
@@ -4938,6 +4242,8 @@ components:
                               type: string
                             query:
                               type: object
+                              propertyNames:
+                                type: string
                               additionalProperties:
                                 anyOf:
                                   - type: string
@@ -4990,6 +4296,8 @@ components:
                         type: number
                       variants:
                         type: object
+                        propertyNames:
+                          type: string
                         additionalProperties:
                           type: string
                     required:
@@ -5005,8 +4313,7 @@ components:
                         properties:
                           type:
                             type: string
-                            enum:
-                              - Experience
+                            const: Experience
                           id:
                             type: string
                           variantId:
@@ -5032,8 +4339,7 @@ components:
                         properties:
                           type:
                             type: string
-                            enum:
-                              - Fragment
+                            const: Fragment
                           id:
                             type: string
                           variantId:
@@ -5065,8 +4371,7 @@ components:
               properties:
                 version:
                   type: number
-                  enum:
-                    - 1
+                  const: 1
                 variants:
                   type: array
                   items:
@@ -5074,8 +4379,7 @@ components:
                     properties:
                       type:
                         type: string
-                        enum:
-                          - personalization
+                        const: personalization
                       id:
                         type: string
                       experienceId:
@@ -5142,8 +4446,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ComponentType
+                            const: ComponentType
                           id:
                             type: string
                         required:
@@ -5154,8 +4457,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Template
+                            const: Template
                           id:
                             type: string
                         required:
@@ -5166,8 +4468,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Slot
+                            const: Slot
                           id:
                             type: string
                         required:
@@ -5178,8 +4479,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Experience
+                            const: Experience
                           id:
                             type: string
                           variants:
@@ -5197,8 +4497,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Fragment
+                            const: Fragment
                           id:
                             type: string
                           variants:
@@ -5216,8 +4515,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - InlineFragment
+                            const: InlineFragment
                           id:
                             type: string
                           dataAssembly:
@@ -5230,8 +4528,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Component
+                            const: Component
                           id:
                             type: string
                         required:
@@ -5242,8 +4539,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ExperienceTemplate
+                            const: ExperienceTemplate
                           id:
                             type: string
                         required:
@@ -5254,8 +4550,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ExperienceFragment
+                            const: ExperienceFragment
                           id:
                             type: string
                           variants:
@@ -5273,8 +4568,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - InlineExperienceFragment
+                            const: InlineExperienceFragment
                           id:
                             type: string
                           dataAssembly:
@@ -5292,6 +4586,8 @@ components:
                         type: string
                       parameters:
                         type: object
+                        propertyNames:
+                          type: string
                         additionalProperties:
                           $ref: '#/components/schemas/get__spaces__spaceId__environments__environmentId__components__id__3_200___schema1'
                       return:
@@ -5303,6 +4599,8 @@ components:
                     additionalProperties: false
                 nodes:
                   type: object
+                  propertyNames:
+                    type: string
                   additionalProperties:
                     type: object
                     properties:
@@ -5319,12 +4617,13 @@ components:
                           properties:
                             type:
                               type: string
-                              enum:
-                                - dataAssembly
+                              const: dataAssembly
                             dataAssembly:
                               type: number
                             bindings:
                               type: object
+                              propertyNames:
+                                type: string
                               additionalProperties:
                                 type: array
                                 items:
@@ -5372,8 +4671,7 @@ components:
               type: string
             type:
               type: string
-              enum:
-                - ExperienceFragment
+              const: ExperienceFragment
             space:
               type: object
               properties:
@@ -5382,12 +4680,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - Space
+                      const: Space
                     id:
                       type: string
                   required:
@@ -5410,12 +4706,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - Environment
+                      const: Environment
                     id:
                       type: string
                   required:
@@ -5440,12 +4734,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -5474,12 +4766,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -5502,12 +4792,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       type: string
-                      enum:
-                        - User
+                      const: User
                     id:
                       type: string
                   required:
@@ -5544,16 +4832,13 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - Link
+                      const: Link
                     linkType:
                       anyOf:
                         - type: string
-                          enum:
-                            - User
+                          const: User
                         - type: string
-                          enum:
-                            - AppDefinition
+                          const: AppDefinition
                       x-fern-type-name: UserOrAppDefinitionLinkType
                       description: Link target type -- either a `User` or an `AppDefinition`.
                     id:
@@ -5577,12 +4862,10 @@ components:
                   properties:
                     type:
                       type: string
-                      enum:
-                        - ResourceLink
+                      const: ResourceLink
                     linkType:
                       type: string
-                      enum:
-                        - Contentful:Component
+                      const: Contentful:Component
                     urn:
                       type: string
                   required:
@@ -5676,6 +4959,8 @@ components:
                         type: string
                     traits:
                       type: object
+                      propertyNames:
+                        type: string
                       additionalProperties: {}
                     location:
                       type: object
@@ -5722,6 +5007,8 @@ components:
                               type: string
                             query:
                               type: object
+                              propertyNames:
+                                type: string
                               additionalProperties:
                                 anyOf:
                                   - type: string
@@ -5774,6 +5061,8 @@ components:
                         type: number
                       variants:
                         type: object
+                        propertyNames:
+                          type: string
                         additionalProperties:
                           type: string
                     required:
@@ -5789,8 +5078,7 @@ components:
                         properties:
                           type:
                             type: string
-                            enum:
-                              - Experience
+                            const: Experience
                           id:
                             type: string
                           variantId:
@@ -5816,8 +5104,7 @@ components:
                         properties:
                           type:
                             type: string
-                            enum:
-                              - Fragment
+                            const: Fragment
                           id:
                             type: string
                           variantId:
@@ -5849,8 +5136,7 @@ components:
               properties:
                 version:
                   type: number
-                  enum:
-                    - 1
+                  const: 1
                 variants:
                   type: array
                   items:
@@ -5858,8 +5144,7 @@ components:
                     properties:
                       type:
                         type: string
-                        enum:
-                          - personalization
+                        const: personalization
                       id:
                         type: string
                       experienceId:
@@ -5926,8 +5211,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ComponentType
+                            const: ComponentType
                           id:
                             type: string
                         required:
@@ -5938,8 +5222,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Template
+                            const: Template
                           id:
                             type: string
                         required:
@@ -5950,8 +5233,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Slot
+                            const: Slot
                           id:
                             type: string
                         required:
@@ -5962,8 +5244,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Experience
+                            const: Experience
                           id:
                             type: string
                           variants:
@@ -5981,8 +5262,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Fragment
+                            const: Fragment
                           id:
                             type: string
                           variants:
@@ -6000,8 +5280,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - InlineFragment
+                            const: InlineFragment
                           id:
                             type: string
                           dataAssembly:
@@ -6014,8 +5293,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - Component
+                            const: Component
                           id:
                             type: string
                         required:
@@ -6026,8 +5304,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ExperienceTemplate
+                            const: ExperienceTemplate
                           id:
                             type: string
                         required:
@@ -6038,8 +5315,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - ExperienceFragment
+                            const: ExperienceFragment
                           id:
                             type: string
                           variants:
@@ -6057,8 +5333,7 @@ components:
                         properties:
                           kind:
                             type: string
-                            enum:
-                              - InlineExperienceFragment
+                            const: InlineExperienceFragment
                           id:
                             type: string
                           dataAssembly:
@@ -6076,6 +5351,8 @@ components:
                         type: string
                       parameters:
                         type: object
+                        propertyNames:
+                          type: string
                         additionalProperties:
                           $ref: '#/components/schemas/get__spaces__spaceId__environments__environmentId__experience_fragments__id__5_200___schema1'
                       return:
@@ -6087,6 +5364,8 @@ components:
                     additionalProperties: false
                 nodes:
                   type: object
+                  propertyNames:
+                    type: string
                   additionalProperties:
                     type: object
                     properties:
@@ -6103,12 +5382,13 @@ components:
                           properties:
                             type:
                               type: string
-                              enum:
-                                - dataAssembly
+                              const: dataAssembly
                             dataAssembly:
                               type: number
                             bindings:
                               type: object
+                              propertyNames:
+                                type: string
                               additionalProperties:
                                 type: array
                                 items:
