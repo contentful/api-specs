@@ -1798,10 +1798,6 @@
           "extensions": {
             "type": "object",
             "additionalProperties": true
-          },
-          "__source": {
-            "type": "object",
-            "additionalProperties": true
           }
         },
         "required": [
