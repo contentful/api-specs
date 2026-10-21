@@ -1414,6 +1414,13 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1534,6 +1541,13 @@
           },
           {
             "name": "access_token",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "locale",
             "in": "query",
             "schema": {
               "type": "string"
@@ -1662,6 +1676,13 @@
           },
           {
             "name": "access_token",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "locale",
             "in": "query",
             "schema": {
               "type": "string"
@@ -1796,10 +1817,6 @@
             }
           },
           "extensions": {
-            "type": "object",
-            "additionalProperties": true
-          },
-          "__source": {
             "type": "object",
             "additionalProperties": true
           }
