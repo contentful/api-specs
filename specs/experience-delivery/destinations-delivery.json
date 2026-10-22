@@ -1414,6 +1414,13 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1534,6 +1541,13 @@
           },
           {
             "name": "access_token",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "locale",
             "in": "query",
             "schema": {
               "type": "string"
@@ -1662,6 +1676,13 @@
           },
           {
             "name": "access_token",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "locale",
             "in": "query",
             "schema": {
               "type": "string"
@@ -1796,10 +1817,6 @@
             }
           },
           "extensions": {
-            "type": "object",
-            "additionalProperties": true
-          },
-          "__source": {
             "type": "object",
             "additionalProperties": true
           }
@@ -2141,162 +2158,7 @@
             ]
           },
           "context": {
-            "type": "object",
-            "properties": {
-              "app": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "version": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "name",
-                  "version"
-                ],
-                "additionalProperties": false
-              },
-              "campaign": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "source": {
-                    "type": "string"
-                  },
-                  "medium": {
-                    "type": "string"
-                  },
-                  "term": {
-                    "type": "string"
-                  },
-                  "content": {
-                    "type": "string"
-                  }
-                },
-                "additionalProperties": false
-              },
-              "library": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "version": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "name",
-                  "version"
-                ],
-                "additionalProperties": false
-              },
-              "locale": {
-                "type": "string"
-              },
-              "location": {
-                "type": "object",
-                "properties": {
-                  "coordinates": {
-                    "type": "object",
-                    "properties": {
-                      "latitude": {
-                        "type": "number"
-                      },
-                      "longitude": {
-                        "type": "number"
-                      }
-                    },
-                    "required": [
-                      "latitude",
-                      "longitude"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "city": {
-                    "type": "string"
-                  },
-                  "postalCode": {
-                    "type": "string"
-                  },
-                  "region": {
-                    "type": "string"
-                  },
-                  "regionCode": {
-                    "type": "string"
-                  },
-                  "country": {
-                    "type": "string"
-                  },
-                  "countryCode": {
-                    "type": "string"
-                  },
-                  "continent": {
-                    "type": "string"
-                  },
-                  "timezone": {
-                    "type": "string"
-                  }
-                },
-                "additionalProperties": false
-              },
-              "page": {
-                "type": "object",
-                "properties": {
-                  "path": {
-                    "type": "string"
-                  },
-                  "query": {
-                    "type": "object",
-                    "propertyNames": {
-                      "type": "string"
-                    },
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  "referrer": {
-                    "type": "string"
-                  },
-                  "search": {
-                    "type": "string"
-                  },
-                  "url": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "path",
-                  "query",
-                  "referrer",
-                  "search",
-                  "url"
-                ],
-                "additionalProperties": false
-              },
-              "userAgent": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "library"
-            ],
-            "additionalProperties": false
+            "$ref": "#/components/schemas/PersonalizationEventContext"
           },
           "messageId": {
             "type": "string"
@@ -2382,6 +2244,189 @@
         "additionalProperties": false,
         "x-fern-type-name": "PersonalizationPageEvent"
       },
+      "PersonalizationEventContext": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "$ref": "#/components/schemas/PersonalizationEventContextApp"
+          },
+          "campaign": {
+            "$ref": "#/components/schemas/PersonalizationEventContextCampaign"
+          },
+          "library": {
+            "$ref": "#/components/schemas/PersonalizationEventContextLibrary"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "location": {
+            "$ref": "#/components/schemas/PersonalizationEventContextLocation"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PersonalizationEventContextPage"
+          },
+          "userAgent": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "library"
+        ],
+        "additionalProperties": false,
+        "x-fern-type-name": "PersonalizationEventContext"
+      },
+      "PersonalizationEventContextApp": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "version"
+        ],
+        "additionalProperties": false,
+        "x-fern-type-name": "PersonalizationEventContextApp"
+      },
+      "PersonalizationEventContextCampaign": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "medium": {
+            "type": "string"
+          },
+          "term": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-fern-type-name": "PersonalizationEventContextCampaign"
+      },
+      "PersonalizationEventContextLibrary": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "version"
+        ],
+        "additionalProperties": false,
+        "x-fern-type-name": "PersonalizationEventContextLibrary"
+      },
+      "PersonalizationEventContextLocation": {
+        "type": "object",
+        "properties": {
+          "coordinates": {
+            "$ref": "#/components/schemas/PersonalizationEventContextLocationCoordinates"
+          },
+          "city": {
+            "type": "string"
+          },
+          "postalCode": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "regionCode": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "continent": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "x-fern-type-name": "PersonalizationEventContextLocation"
+      },
+      "PersonalizationEventContextLocationCoordinates": {
+        "type": "object",
+        "properties": {
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "additionalProperties": false,
+        "x-fern-type-name": "PersonalizationEventContextLocationCoordinates"
+      },
+      "PersonalizationEventContextPage": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "query": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            }
+          },
+          "referrer": {
+            "type": "string"
+          },
+          "search": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "query",
+          "referrer",
+          "search",
+          "url"
+        ],
+        "additionalProperties": false,
+        "x-fern-type-name": "PersonalizationEventContextPage"
+      },
       "PersonalizationTrackEvent": {
         "type": "object",
         "properties": {
@@ -2395,162 +2440,7 @@
             ]
           },
           "context": {
-            "type": "object",
-            "properties": {
-              "app": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "version": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "name",
-                  "version"
-                ],
-                "additionalProperties": false
-              },
-              "campaign": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "source": {
-                    "type": "string"
-                  },
-                  "medium": {
-                    "type": "string"
-                  },
-                  "term": {
-                    "type": "string"
-                  },
-                  "content": {
-                    "type": "string"
-                  }
-                },
-                "additionalProperties": false
-              },
-              "library": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "version": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "name",
-                  "version"
-                ],
-                "additionalProperties": false
-              },
-              "locale": {
-                "type": "string"
-              },
-              "location": {
-                "type": "object",
-                "properties": {
-                  "coordinates": {
-                    "type": "object",
-                    "properties": {
-                      "latitude": {
-                        "type": "number"
-                      },
-                      "longitude": {
-                        "type": "number"
-                      }
-                    },
-                    "required": [
-                      "latitude",
-                      "longitude"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "city": {
-                    "type": "string"
-                  },
-                  "postalCode": {
-                    "type": "string"
-                  },
-                  "region": {
-                    "type": "string"
-                  },
-                  "regionCode": {
-                    "type": "string"
-                  },
-                  "country": {
-                    "type": "string"
-                  },
-                  "countryCode": {
-                    "type": "string"
-                  },
-                  "continent": {
-                    "type": "string"
-                  },
-                  "timezone": {
-                    "type": "string"
-                  }
-                },
-                "additionalProperties": false
-              },
-              "page": {
-                "type": "object",
-                "properties": {
-                  "path": {
-                    "type": "string"
-                  },
-                  "query": {
-                    "type": "object",
-                    "propertyNames": {
-                      "type": "string"
-                    },
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  "referrer": {
-                    "type": "string"
-                  },
-                  "search": {
-                    "type": "string"
-                  },
-                  "url": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "path",
-                  "query",
-                  "referrer",
-                  "search",
-                  "url"
-                ],
-                "additionalProperties": false
-              },
-              "userAgent": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "library"
-            ],
-            "additionalProperties": false
+            "$ref": "#/components/schemas/PersonalizationEventContext"
           },
           "messageId": {
             "type": "string"
@@ -2606,162 +2496,7 @@
             ]
           },
           "context": {
-            "type": "object",
-            "properties": {
-              "app": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "version": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "name",
-                  "version"
-                ],
-                "additionalProperties": false
-              },
-              "campaign": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "source": {
-                    "type": "string"
-                  },
-                  "medium": {
-                    "type": "string"
-                  },
-                  "term": {
-                    "type": "string"
-                  },
-                  "content": {
-                    "type": "string"
-                  }
-                },
-                "additionalProperties": false
-              },
-              "library": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "version": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "name",
-                  "version"
-                ],
-                "additionalProperties": false
-              },
-              "locale": {
-                "type": "string"
-              },
-              "location": {
-                "type": "object",
-                "properties": {
-                  "coordinates": {
-                    "type": "object",
-                    "properties": {
-                      "latitude": {
-                        "type": "number"
-                      },
-                      "longitude": {
-                        "type": "number"
-                      }
-                    },
-                    "required": [
-                      "latitude",
-                      "longitude"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "city": {
-                    "type": "string"
-                  },
-                  "postalCode": {
-                    "type": "string"
-                  },
-                  "region": {
-                    "type": "string"
-                  },
-                  "regionCode": {
-                    "type": "string"
-                  },
-                  "country": {
-                    "type": "string"
-                  },
-                  "countryCode": {
-                    "type": "string"
-                  },
-                  "continent": {
-                    "type": "string"
-                  },
-                  "timezone": {
-                    "type": "string"
-                  }
-                },
-                "additionalProperties": false
-              },
-              "page": {
-                "type": "object",
-                "properties": {
-                  "path": {
-                    "type": "string"
-                  },
-                  "query": {
-                    "type": "object",
-                    "propertyNames": {
-                      "type": "string"
-                    },
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  "referrer": {
-                    "type": "string"
-                  },
-                  "search": {
-                    "type": "string"
-                  },
-                  "url": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "path",
-                  "query",
-                  "referrer",
-                  "search",
-                  "url"
-                ],
-                "additionalProperties": false
-              },
-              "userAgent": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "library"
-            ],
-            "additionalProperties": false
+            "$ref": "#/components/schemas/PersonalizationEventContext"
           },
           "messageId": {
             "type": "string"
@@ -2815,162 +2550,7 @@
             ]
           },
           "context": {
-            "type": "object",
-            "properties": {
-              "app": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "version": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "name",
-                  "version"
-                ],
-                "additionalProperties": false
-              },
-              "campaign": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "source": {
-                    "type": "string"
-                  },
-                  "medium": {
-                    "type": "string"
-                  },
-                  "term": {
-                    "type": "string"
-                  },
-                  "content": {
-                    "type": "string"
-                  }
-                },
-                "additionalProperties": false
-              },
-              "library": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "version": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "name",
-                  "version"
-                ],
-                "additionalProperties": false
-              },
-              "locale": {
-                "type": "string"
-              },
-              "location": {
-                "type": "object",
-                "properties": {
-                  "coordinates": {
-                    "type": "object",
-                    "properties": {
-                      "latitude": {
-                        "type": "number"
-                      },
-                      "longitude": {
-                        "type": "number"
-                      }
-                    },
-                    "required": [
-                      "latitude",
-                      "longitude"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "city": {
-                    "type": "string"
-                  },
-                  "postalCode": {
-                    "type": "string"
-                  },
-                  "region": {
-                    "type": "string"
-                  },
-                  "regionCode": {
-                    "type": "string"
-                  },
-                  "country": {
-                    "type": "string"
-                  },
-                  "countryCode": {
-                    "type": "string"
-                  },
-                  "continent": {
-                    "type": "string"
-                  },
-                  "timezone": {
-                    "type": "string"
-                  }
-                },
-                "additionalProperties": false
-              },
-              "page": {
-                "type": "object",
-                "properties": {
-                  "path": {
-                    "type": "string"
-                  },
-                  "query": {
-                    "type": "object",
-                    "propertyNames": {
-                      "type": "string"
-                    },
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  "referrer": {
-                    "type": "string"
-                  },
-                  "search": {
-                    "type": "string"
-                  },
-                  "url": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "path",
-                  "query",
-                  "referrer",
-                  "search",
-                  "url"
-                ],
-                "additionalProperties": false
-              },
-              "userAgent": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "library"
-            ],
-            "additionalProperties": false
+            "$ref": "#/components/schemas/PersonalizationEventContext"
           },
           "messageId": {
             "type": "string"
@@ -3028,162 +2608,7 @@
             ]
           },
           "context": {
-            "type": "object",
-            "properties": {
-              "app": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "version": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "name",
-                  "version"
-                ],
-                "additionalProperties": false
-              },
-              "campaign": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "source": {
-                    "type": "string"
-                  },
-                  "medium": {
-                    "type": "string"
-                  },
-                  "term": {
-                    "type": "string"
-                  },
-                  "content": {
-                    "type": "string"
-                  }
-                },
-                "additionalProperties": false
-              },
-              "library": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "version": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "name",
-                  "version"
-                ],
-                "additionalProperties": false
-              },
-              "locale": {
-                "type": "string"
-              },
-              "location": {
-                "type": "object",
-                "properties": {
-                  "coordinates": {
-                    "type": "object",
-                    "properties": {
-                      "latitude": {
-                        "type": "number"
-                      },
-                      "longitude": {
-                        "type": "number"
-                      }
-                    },
-                    "required": [
-                      "latitude",
-                      "longitude"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "city": {
-                    "type": "string"
-                  },
-                  "postalCode": {
-                    "type": "string"
-                  },
-                  "region": {
-                    "type": "string"
-                  },
-                  "regionCode": {
-                    "type": "string"
-                  },
-                  "country": {
-                    "type": "string"
-                  },
-                  "countryCode": {
-                    "type": "string"
-                  },
-                  "continent": {
-                    "type": "string"
-                  },
-                  "timezone": {
-                    "type": "string"
-                  }
-                },
-                "additionalProperties": false
-              },
-              "page": {
-                "type": "object",
-                "properties": {
-                  "path": {
-                    "type": "string"
-                  },
-                  "query": {
-                    "type": "object",
-                    "propertyNames": {
-                      "type": "string"
-                    },
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  "referrer": {
-                    "type": "string"
-                  },
-                  "search": {
-                    "type": "string"
-                  },
-                  "url": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "path",
-                  "query",
-                  "referrer",
-                  "search",
-                  "url"
-                ],
-                "additionalProperties": false
-              },
-              "userAgent": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "library"
-            ],
-            "additionalProperties": false
+            "$ref": "#/components/schemas/PersonalizationEventContext"
           },
           "messageId": {
             "type": "string"
