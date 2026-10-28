@@ -14,16 +14,13 @@ jobs:
     executor: default
     steps:
       - checkout
-      - vault/get-secrets:
-          template-preset: "packages-read"
       - run:
-          name: Setup NPM Token
+          name: Validate specs parse as JSON
           command: |-
-            echo "//npm.pkg.github.com/:_authToken=${GITHUB_PACKAGES_READ_TOKEN}" > ~/.npmrc
-            echo "@contentful:registry=https://npm.pkg.github.com" >> ~/.npmrc
-      - attach_workspace:
-          at: ~/workspace
-      - run: echo "your build and tests"
+            for f in specs/*/*.json; do
+              python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f"
+              echo "ok $f"
+            done
 
 workflows:
   test-cover-deploy:
@@ -50,7 +47,7 @@ workflows:
             - vault/get-secrets:
                 template-preset: backstage-preview
       - tech-docs/publish-tech-docs:
-          entity: default/component/base-template
+          entity: default/component/api-specs
           context:
             - atools-aws
             - docker-hub-auth

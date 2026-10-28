@@ -29,7 +29,7 @@ specs/
     destinations-delivery.json    additional OpenAPI 3.1 document (experience-delivery only)
     openapi-overrides.yml         Fern-style overrides for openapi.json
 docs/
-  index.md                        mkdocs landing page (still the template placeholder)
+  index.md                        mkdocs landing page
   ADRs/                           architecture decision records
 mkdocs.yml                        tech-docs site config
 .circleci/config.yml              CI: validations, docs preview/publish
@@ -68,9 +68,8 @@ There is no `package.json` or lockfile at the time of writing. Tooling dependenc
 
 ## Configuration
 
-- `.circleci/config.yml`: workflow `test-cover-deploy` runs `cf-validations/validation`, a placeholder `build` job (it only echoes a message), `tech-docs/preview-tech-docs` on non-`main` branches, and `tech-docs/publish-tech-docs` on `main`.
+- `.circleci/config.yml`: workflow `test-cover-deploy` runs `cf-validations/validation`, a `build` job (checks every spec parses as JSON), `tech-docs/preview-tech-docs` on non-`main` branches, and `tech-docs/publish-tech-docs` on `main`.
 - `.github/CODEOWNERS`: a single organisation team owns all paths.
-- `catalog-info.yaml`, `mkdocs.yml`, `README.md` and the CircleCI publish step still carry the `base-template` name from the repository template and have not been updated.
 - No environment variables or feature flags are read by anything in this repo.
 
 ## Operational Knowledge

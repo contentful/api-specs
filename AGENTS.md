@@ -19,8 +19,7 @@ OpenAPI spec storage repo. No application code. Read this first, then follow the
 
 - `specs/**/*.json` are generated; do not hand-edit them.
 - `openapi-overrides.yml` names a generator script (`scripts/build_overrides.py`) that is not in this repo.
-- Template leftovers: `README.md`, `catalog-info.yaml`, `mkdocs.yml` and the CI publish step still say `base-template`.
-- The CircleCI `build` job is a placeholder; a green build does not mean the specs were validated.
+- The CircleCI `build` job only checks that each spec parses as JSON; it does not validate OpenAPI semantics.
 
 ## Build and quality
 

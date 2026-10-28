@@ -29,7 +29,7 @@ Defined in `.circleci/config.yml` (workflow `test-cover-deploy`):
 | Job | When | Notes |
 |-----|------|-------|
 | `cf-validations/validation` | every push | org-standard repo validations, including catalog metadata validation |
-| `build` | every push | placeholder, only echoes a message |
+| `build` | every push | checks every `specs/*/*.json` parses as JSON |
 | `tech-docs/preview-tech-docs` | branches other than `main` | docs preview |
 | `tech-docs/publish-tech-docs` | `main` only | publishes docs |
 
