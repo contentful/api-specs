@@ -44,7 +44,6 @@ No ESLint, Prettier, or tsconfig files exist. Keep JSON specs formatted as the g
 | Path | Guidance |
 |------|----------|
 | `specs/**/*.json` | Generated. Do not hand-edit; regenerate and open a PR |
-| `specs/**/openapi-overrides.yml` | Generated per its header, though the generator script is not in this repo |
 | `.circleci/config.yml` | Changes affect CI and docs publishing; ask the code owners |
 | `.contentful/vault-secrets.yaml` | CI secret-access policy; do not add secret values anywhere in this repo |
 | `.github/CODEOWNERS` | Review ownership |

@@ -18,7 +18,6 @@ OpenAPI spec storage repo. No application code. Read this first, then follow the
 ## Sharp edges
 
 - `specs/**/*.json` are generated; do not hand-edit them.
-- `openapi-overrides.yml` names a generator script (`scripts/build_overrides.py`) that is not in this repo.
 - The CircleCI `build` job only checks that each spec parses as JSON; it does not validate OpenAPI semantics.
 
 ## Build and quality
