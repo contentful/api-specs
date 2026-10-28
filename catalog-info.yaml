@@ -1,16 +1,12 @@
 apiVersion: backstage.io/v1alpha1
-kind: Template
+kind: Component
 metadata:
-  name: base-template
-  description: The basic repository template
+  name: api-specs
+  description: OpenAPI specifications for Contentful APIs
   annotations:
-    backstage.io/techdocs-ref: url:s3://contentful-roadie-tech-docs/default/component/base-template
-    circleci.com/project-slug: github/contentful/base-template
-    github.com/project-slug: contentful/base-template
-  tags:
-    - template
+    circleci.com/project-slug: github/contentful/api-specs
+    github.com/project-slug: contentful/api-specs
 spec:
-  type: template
+  type: library
   lifecycle: production
-  system: documentation
-  owner: group:staff-engineer-circle
+  owner: group:group-applied-ai-solutions
