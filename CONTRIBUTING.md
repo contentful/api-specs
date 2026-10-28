@@ -8,13 +8,6 @@ This repository stores OpenAPI specs. There is no application code to build or t
 
 No runtime or package manager is required to edit specs. There is no `package.json`, `.nvmrc`, linter config, or test suite in the repository today.
 
-To preview the tech-docs site you need Docker and access to the docs tooling image used by the Makefile:
-
-```bash
-make preview-docs   # source: Makefile -> preview-docs
-make help           # source: Makefile -> help
-```
-
 ## Making Changes
 
 - **Spec files** (`specs/<api>/*.json`) are normally produced by automation and arrive via pull requests from `spec/<api>-<hash>` branches. Prefer regenerating over hand-editing; see `docs/ADRs/0001-specs-generated-by-automation.md`.
@@ -30,8 +23,6 @@ Defined in `.circleci/config.yml` (workflow `test-cover-deploy`):
 |-----|------|-------|
 | `cf-validations/validation` | every push | org-standard repo validations, including catalog metadata validation |
 | `build` | every push | checks every `specs/*/*.json` parses as JSON |
-| `tech-docs/preview-tech-docs` | branches other than `main` | docs preview |
-| `tech-docs/publish-tech-docs` | `main` only | publishes docs |
 
 A separate GitHub "Governance Controls" check verifies that AGENTS.md, ARCHITECTURE.md, CONTRIBUTING.md and an ADR exist.
 
@@ -44,7 +35,7 @@ No ESLint, Prettier, or tsconfig files exist. Keep JSON specs formatted as the g
 | Path | Guidance |
 |------|----------|
 | `specs/**/*.json` | Generated. Do not hand-edit; regenerate and open a PR |
-| `.circleci/config.yml` | Changes affect CI and docs publishing; ask the code owners |
+| `.circleci/config.yml` | Changes affect CI; ask the code owners |
 | `.contentful/vault-secrets.yaml` | CI secret-access policy; do not add secret values anywhere in this repo |
 | `.github/CODEOWNERS` | Review ownership |
 

@@ -1,8 +1,0 @@
-site_name: 'api-specs'
-repo_url: https://github.com/contentful/api-specs
-
-nav:
-  - Index: 'index.md'
-
-plugins:
-  - techdocs-core

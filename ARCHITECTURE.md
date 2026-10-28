@@ -28,14 +28,11 @@ specs/
     exo-delivery.json             Experience Delivery OpenAPI 3.1 document
     destinations-delivery.json    Destinations Delivery OpenAPI 3.1 document
 docs/
-  index.md                        mkdocs landing page
   ADRs/                           architecture decision records
-mkdocs.yml                        tech-docs site config
-.circleci/config.yml              CI: validations, docs preview/publish
+.circleci/config.yml              CI: validations, spec JSON check
 .github/                          CODEOWNERS, PR template
 catalog-info.yaml                 service catalog metadata
 renovate.json                     dependency update config
-Makefile                          `preview-docs` target
 ```
 
 Current contents of `specs/experience-delivery/`:
@@ -50,7 +47,7 @@ Current contents of `specs/experience-delivery/`:
 1. Automation generates or refreshes spec files for an API.
 2. It pushes a branch named `spec/<api>-<hash>` and opens a pull request titled `feat: add Contentful Experience Delivery API OpenAPI specs` (see merged PRs #5, #43, #45).
 3. A human reviews and merges to `main`.
-4. CircleCI validates the repo and publishes tech-docs on `main`.
+4. CircleCI validates the repo.
 
 Nothing in this repository executes or validates the specs themselves; validation happens in the generating pipeline and is summarised in each PR description.
 
@@ -61,14 +58,14 @@ Nothing in this repository executes or validates the specs themselves; validatio
 
 ## Key Dependencies
 
-There is no `package.json` or lockfile at the time of writing. Tooling dependencies are CircleCI orbs declared in `.circleci/config.yml`: `contentful/cf-validations@3`, `contentful/tech-docs@1`, `contentful/vault@1`. Renovate extends a shared organisation config (`renovate.json`).
+There is no `package.json` or lockfile at the time of writing. Tooling dependencies are CircleCI orbs declared in `.circleci/config.yml`: `contentful/cf-validations@3`, `contentful/vault@1`. Renovate extends a shared organisation config (`renovate.json`).
 
 ## Configuration
 
-- `.circleci/config.yml`: workflow `test-cover-deploy` runs `cf-validations/validation`, a `build` job (checks every spec parses as JSON), `tech-docs/preview-tech-docs` on non-`main` branches, and `tech-docs/publish-tech-docs` on `main`.
+- `.circleci/config.yml`: workflow `test-cover-deploy` runs `cf-validations/validation`, a `build` job (checks every spec parses as JSON).
 - `.github/CODEOWNERS`: `@contentful/group-applied-ai-solutions` owns all paths.
 - No environment variables or feature flags are read by anything in this repo.
 
 ## Operational Knowledge
 
-Not documented here. The repository has no deployable service; "deployment" is merging to `main`, which triggers the tech-docs publish job.
+Not documented here. The repository has no deployable service; "deployment" is merging to `main`.

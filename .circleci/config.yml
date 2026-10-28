@@ -1,7 +1,6 @@
 version: 2.1
 orbs:
   cf-validations: contentful/cf-validations@3
-  tech-docs: contentful/tech-docs@1
   vault: contentful/vault@1
 
 executors:
@@ -37,21 +36,3 @@ workflows:
           context:
             - vault
             - docker-hub-auth
-      - tech-docs/preview-tech-docs:
-          context:
-            - vault
-          filters:
-            branches:
-              ignore: main
-          after-checkout:
-            - vault/get-secrets:
-                template-preset: backstage-preview
-      - tech-docs/publish-tech-docs:
-          entity: default/component/api-specs
-          context:
-            - atools-aws
-            - docker-hub-auth
-            - vault
-          filters:
-            branches:
-              only: main
