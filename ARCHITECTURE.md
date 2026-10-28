@@ -69,7 +69,7 @@ There is no `package.json` or lockfile at the time of writing. Tooling dependenc
 ## Configuration
 
 - `.circleci/config.yml`: workflow `test-cover-deploy` runs `cf-validations/validation`, a `build` job (checks every spec parses as JSON), `tech-docs/preview-tech-docs` on non-`main` branches, and `tech-docs/publish-tech-docs` on `main`.
-- `.github/CODEOWNERS`: a single organisation team owns all paths.
+- `.github/CODEOWNERS`: `@contentful/group-applied-ai-solutions` owns all paths.
 - No environment variables or feature flags are read by anything in this repo.
 
 ## Operational Knowledge
