@@ -1414,6 +1414,13 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1538,6 +1545,13 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
@@ -1638,7 +1652,7 @@
       }
     },
     "/spaces/{spaceId}/destinations/{destinationId}/experiences": {
-      "post": {
+      "get": {
         "summary": "Resolve Destination experiences for an absolute path, with lazy-load child paths for the next depth level",
         "tags": [
           "Destination"
@@ -1662,6 +1676,145 @@
           },
           {
             "name": "access_token",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\/"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DestinationExperienceResolutionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "422",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "500",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "resolveDestinationExperiencesByPath",
+        "x-fern-sdk-group-name": "destination",
+        "x-fern-sdk-method-name": "resolveByPath"
+      },
+      "post": {
+        "summary": "Resolve Destination experiences for an absolute path with personalization input",
+        "tags": [
+          "Destination"
+        ],
+        "parameters": [
+          {
+            "name": "spaceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "destinationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "access_token",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "locale",
             "in": "query",
             "schema": {
               "type": "string"
@@ -1760,9 +1913,9 @@
             }
           }
         },
-        "operationId": "resolveDestinationExperiencesByPath",
+        "operationId": "resolveDestinationExperiencesByPathWithOverrides",
         "x-fern-sdk-group-name": "destination",
-        "x-fern-sdk-method-name": "resolveByPath"
+        "x-fern-sdk-method-name": "resolveByPathWithOverrides"
       }
     }
   },
@@ -1796,10 +1949,6 @@
             }
           },
           "extensions": {
-            "type": "object",
-            "additionalProperties": true
-          },
-          "__source": {
             "type": "object",
             "additionalProperties": true
           }
@@ -2180,6 +2329,18 @@
                 },
                 "additionalProperties": false
               },
+              "gdpr": {
+                "type": "object",
+                "properties": {
+                  "isConsentGiven": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "isConsentGiven"
+                ],
+                "additionalProperties": false
+              },
               "library": {
                 "type": "object",
                 "properties": {
@@ -2434,6 +2595,18 @@
                 },
                 "additionalProperties": false
               },
+              "gdpr": {
+                "type": "object",
+                "properties": {
+                  "isConsentGiven": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "isConsentGiven"
+                ],
+                "additionalProperties": false
+              },
               "library": {
                 "type": "object",
                 "properties": {
@@ -2645,6 +2818,18 @@
                 },
                 "additionalProperties": false
               },
+              "gdpr": {
+                "type": "object",
+                "properties": {
+                  "isConsentGiven": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "isConsentGiven"
+                ],
+                "additionalProperties": false
+              },
               "library": {
                 "type": "object",
                 "properties": {
@@ -2852,6 +3037,18 @@
                     "type": "string"
                   }
                 },
+                "additionalProperties": false
+              },
+              "gdpr": {
+                "type": "object",
+                "properties": {
+                  "isConsentGiven": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "isConsentGiven"
+                ],
                 "additionalProperties": false
               },
               "library": {
@@ -3065,6 +3262,18 @@
                     "type": "string"
                   }
                 },
+                "additionalProperties": false
+              },
+              "gdpr": {
+                "type": "object",
+                "properties": {
+                  "isConsentGiven": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "isConsentGiven"
+                ],
                 "additionalProperties": false
               },
               "library": {
