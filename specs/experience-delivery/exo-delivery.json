@@ -1343,9 +1343,7 @@
             }
           }
         },
-        "operationId": "getExperience",
-        "x-fern-sdk-group-name": "experience",
-        "x-fern-sdk-method-name": "get"
+        "operationId": "getExperience"
       },
       "post": {
         "summary": "Get Experience with personalization",
@@ -3943,9 +3941,7 @@
             }
           }
         },
-        "operationId": "getExperienceWithOverrides",
-        "x-fern-sdk-group-name": "experience",
-        "x-fern-sdk-method-name": "getWithOverrides"
+        "operationId": "getExperienceWithOverrides"
       }
     },
     "/spaces/{spaceId}/environments/{environmentId}/timeline/experiences/{id}": {
@@ -5114,12 +5110,7 @@
             }
           }
         },
-        "operationId": "getExperienceAtTime",
-        "x-fern-sdk-group-name": [
-          "release",
-          "experience"
-        ],
-        "x-fern-sdk-method-name": "get"
+        "operationId": "getExperienceAtTime"
       }
     },
     "/spaces/{spaceId}/environments/{environmentId}/timeline/fragments/{id}": {
@@ -6288,12 +6279,7 @@
             }
           }
         },
-        "operationId": "getFragmentAtTime",
-        "x-fern-sdk-group-name": [
-          "release",
-          "fragment"
-        ],
-        "x-fern-sdk-method-name": "get"
+        "operationId": "getFragmentAtTime"
       }
     }
   },
@@ -6573,6 +6559,129 @@
         ],
         "x-fern-type-name": "HydratedTreeNode",
         "description": "A single node within a hydrated View's tree (legacy shape). Either a Component instance (`componentType` link) or a nested Experience Template reference (`template` link), with content/design properties and any child slots."
+      },
+      "get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema1": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "entry"
+              },
+              "entry": {
+                "type": "number"
+              },
+              "field": {
+                "type": "string"
+              },
+              "locale": {
+                "type": "number"
+              },
+              "resolver": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "entry"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "asset"
+              },
+              "asset": {
+                "type": "number"
+              },
+              "field": {
+                "type": "string"
+              },
+              "locale": {
+                "type": "number"
+              },
+              "resolver": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "asset"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "literal"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "dataAssembly"
+              },
+              "dataAssembly": {
+                "type": "number"
+              },
+              "path": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "type",
+              "dataAssembly"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema1"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema1"
+            }
+          }
+        ]
       },
       "get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema11": {
         "anyOf": [
@@ -7105,6 +7214,129 @@
         ],
         "x-fern-type-name": "HydratedTreeNode",
         "description": "A single node within a hydrated View's tree (legacy shape). Either a Component instance (`componentType` link) or a nested Experience Template reference (`template` link), with content/design properties and any child slots."
+      },
+      "get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema1": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "entry"
+              },
+              "entry": {
+                "type": "number"
+              },
+              "field": {
+                "type": "string"
+              },
+              "locale": {
+                "type": "number"
+              },
+              "resolver": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "entry"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "asset"
+              },
+              "asset": {
+                "type": "number"
+              },
+              "field": {
+                "type": "string"
+              },
+              "locale": {
+                "type": "number"
+              },
+              "resolver": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "asset"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "literal"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "dataAssembly"
+              },
+              "dataAssembly": {
+                "type": "number"
+              },
+              "path": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "type",
+              "dataAssembly"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema1"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema1"
+            }
+          }
+        ]
       },
       "HydratedView": {
         "type": "object",
@@ -8085,11 +8317,15 @@
                         },
                         "parameters": {
                           "type": "object",
-                          "additionalProperties": true
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema1"
+                          }
                         },
                         "return": {
-                          "type": "object",
-                          "additionalProperties": true
+                          "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema1"
                         }
                       },
                       "required": [
@@ -9166,11 +9402,15 @@
                         },
                         "parameters": {
                           "type": "object",
-                          "additionalProperties": true
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema1"
+                          }
                         },
                         "return": {
-                          "type": "object",
-                          "additionalProperties": true
+                          "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema1"
                         }
                       },
                       "required": [
@@ -10230,11 +10470,15 @@
                         },
                         "parameters": {
                           "type": "object",
-                          "additionalProperties": true
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema1"
+                          }
                         },
                         "return": {
-                          "type": "object",
-                          "additionalProperties": true
+                          "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema1"
                         }
                       },
                       "required": [
