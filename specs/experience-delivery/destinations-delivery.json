@@ -14,7 +14,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "spaceId"
           },
           {
             "name": "destinationId",
@@ -1251,7 +1252,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "spaceId"
           },
           {
             "name": "destinationId",
@@ -1390,7 +1392,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "spaceId"
           },
           {
             "name": "destinationId",
@@ -1521,7 +1524,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "spaceId"
           },
           {
             "name": "destinationId",
@@ -1664,7 +1668,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "spaceId"
           },
           {
             "name": "destinationId",
@@ -1796,7 +1801,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "spaceId"
           },
           {
             "name": "destinationId",
@@ -3473,5 +3479,11 @@
     {
       "accessToken": []
     }
-  ]
+  ],
+  "x-fern-sdk-variables": {
+    "spaceId": {
+      "type": "string",
+      "description": "The ID of the Contentful space to query."
+    }
+  }
 }
