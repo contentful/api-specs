@@ -28,7 +28,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "spaceId"
           },
           {
             "name": "environmentId",
@@ -36,7 +37,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "environmentId"
           },
           {
             "name": "id",
@@ -1373,7 +1375,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "spaceId"
           },
           {
             "name": "environmentId",
@@ -1381,7 +1384,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "environmentId"
           },
           {
             "name": "id",
@@ -3961,7 +3965,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "spaceId"
           },
           {
             "name": "environmentId",
@@ -3969,7 +3974,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "environmentId"
           },
           {
             "name": "id",
@@ -5135,7 +5141,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "spaceId"
           },
           {
             "name": "environmentId",
@@ -5143,7 +5150,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "environmentId"
           },
           {
             "name": "id",
@@ -10365,6 +10373,16 @@
       "accessToken": []
     }
   ],
+  "x-fern-sdk-variables": {
+    "spaceId": {
+      "type": "string",
+      "description": "The ID of the Contentful space to query."
+    },
+    "environmentId": {
+      "type": "string",
+      "description": "The ID of the Contentful environment to query."
+    }
+  },
   "tags": [
     {
       "name": "Experience",
