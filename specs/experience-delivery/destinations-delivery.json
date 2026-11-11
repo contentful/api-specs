@@ -14,7 +14,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "spaceId"
           },
           {
             "name": "destinationId",
@@ -1251,7 +1252,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "spaceId"
           },
           {
             "name": "destinationId",
@@ -1390,7 +1392,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "spaceId"
           },
           {
             "name": "destinationId",
@@ -1521,7 +1524,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "spaceId"
           },
           {
             "name": "destinationId",
@@ -1664,7 +1668,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "spaceId"
           },
           {
             "name": "destinationId",
@@ -1796,7 +1801,8 @@
             "required": true,
             "schema": {
               "type": "string"
-            }
+            },
+            "x-fern-sdk-variable": "spaceId"
           },
           {
             "name": "destinationId",
@@ -1925,6 +1931,130 @@
   },
   "components": {
     "schemas": {
+      "post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema0": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema0"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema0"
+            }
+          }
+        ]
+      },
+      "post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema1": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema1"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema1"
+            }
+          }
+        ]
+      },
+      "post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema2": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema2"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema2"
+            }
+          }
+        ]
+      },
+      "post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema3": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema3"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema3"
+            }
+          }
+        ]
+      },
       "HydratedExperience": {
         "x-fern-type-name": "HydratedExperience",
         "type": "object",
@@ -2281,12 +2411,27 @@
         "type": "object",
         "properties": {
           "channel": {
-            "type": "string",
-            "enum": [
-              "web",
-              "mobile",
-              "server",
-              "client"
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "mobile"
+                  },
+                  {
+                    "type": "string",
+                    "const": "server"
+                  },
+                  {
+                    "type": "string",
+                    "const": "web"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "const": "client"
+              }
             ]
           },
           "context": {
@@ -2395,7 +2540,9 @@
                     "type": "string"
                   },
                   "countryCode": {
-                    "type": "string"
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 2
                   },
                   "continent": {
                     "type": "string"
@@ -2405,6 +2552,9 @@
                   }
                 },
                 "additionalProperties": false
+              },
+              "userAgent": {
+                "type": "string"
               },
               "page": {
                 "type": "object",
@@ -2437,6 +2587,9 @@
                   "search": {
                     "type": "string"
                   },
+                  "title": {
+                    "type": "string"
+                  },
                   "url": {
                     "type": "string"
                   }
@@ -2448,27 +2601,30 @@
                   "search",
                   "url"
                 ],
-                "additionalProperties": false
-              },
-              "userAgent": {
-                "type": "string"
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema0"
+                }
               }
             },
             "required": [
+              "campaign",
               "library"
             ],
             "additionalProperties": false
           },
-          "messageId": {
+          "anonymousId": {
             "type": "string"
           },
-          "timestamp": {
+          "messageId": {
             "type": "string"
           },
           "originalTimestamp": {
             "type": "string"
           },
           "sentAt": {
+            "type": "string"
+          },
+          "timestamp": {
             "type": "string"
           },
           "userId": {
@@ -2512,13 +2668,10 @@
               "search": {
                 "type": "string"
               },
-              "url": {
-                "type": "string"
-              },
               "title": {
                 "type": "string"
               },
-              "category": {
+              "url": {
                 "type": "string"
               }
             },
@@ -2527,15 +2680,20 @@
               "query",
               "referrer",
               "search",
+              "title",
               "url"
             ],
-            "additionalProperties": {}
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema0"
+            }
           }
         },
         "required": [
           "channel",
           "context",
           "messageId",
+          "originalTimestamp",
+          "sentAt",
           "timestamp",
           "type",
           "properties"
@@ -2547,12 +2705,27 @@
         "type": "object",
         "properties": {
           "channel": {
-            "type": "string",
-            "enum": [
-              "web",
-              "mobile",
-              "server",
-              "client"
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "mobile"
+                  },
+                  {
+                    "type": "string",
+                    "const": "server"
+                  },
+                  {
+                    "type": "string",
+                    "const": "web"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "const": "client"
+              }
             ]
           },
           "context": {
@@ -2661,7 +2834,9 @@
                     "type": "string"
                   },
                   "countryCode": {
-                    "type": "string"
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 2
                   },
                   "continent": {
                     "type": "string"
@@ -2671,6 +2846,9 @@
                   }
                 },
                 "additionalProperties": false
+              },
+              "userAgent": {
+                "type": "string"
               },
               "page": {
                 "type": "object",
@@ -2703,6 +2881,9 @@
                   "search": {
                     "type": "string"
                   },
+                  "title": {
+                    "type": "string"
+                  },
                   "url": {
                     "type": "string"
                   }
@@ -2714,27 +2895,44 @@
                   "search",
                   "url"
                 ],
-                "additionalProperties": false
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema0"
+                }
               },
-              "userAgent": {
-                "type": "string"
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema1"
+                }
               }
             },
             "required": [
+              "campaign",
               "library"
             ],
             "additionalProperties": false
           },
-          "messageId": {
+          "anonymousId": {
             "type": "string"
           },
-          "timestamp": {
+          "messageId": {
             "type": "string"
           },
           "originalTimestamp": {
             "type": "string"
           },
           "sentAt": {
+            "type": "string"
+          },
+          "timestamp": {
             "type": "string"
           },
           "userId": {
@@ -2752,16 +2950,21 @@
             "propertyNames": {
               "type": "string"
             },
-            "additionalProperties": {}
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema2"
+            }
           }
         },
         "required": [
           "channel",
           "context",
           "messageId",
+          "originalTimestamp",
+          "sentAt",
           "timestamp",
           "type",
-          "event"
+          "event",
+          "properties"
         ],
         "additionalProperties": false,
         "x-fern-type-name": "PersonalizationTrackEvent"
@@ -2770,12 +2973,27 @@
         "type": "object",
         "properties": {
           "channel": {
-            "type": "string",
-            "enum": [
-              "web",
-              "mobile",
-              "server",
-              "client"
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "mobile"
+                  },
+                  {
+                    "type": "string",
+                    "const": "server"
+                  },
+                  {
+                    "type": "string",
+                    "const": "web"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "const": "client"
+              }
             ]
           },
           "context": {
@@ -2884,7 +3102,9 @@
                     "type": "string"
                   },
                   "countryCode": {
-                    "type": "string"
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 2
                   },
                   "continent": {
                     "type": "string"
@@ -2894,6 +3114,9 @@
                   }
                 },
                 "additionalProperties": false
+              },
+              "userAgent": {
+                "type": "string"
               },
               "page": {
                 "type": "object",
@@ -2926,6 +3149,9 @@
                   "search": {
                     "type": "string"
                   },
+                  "title": {
+                    "type": "string"
+                  },
                   "url": {
                     "type": "string"
                   }
@@ -2937,27 +3163,44 @@
                   "search",
                   "url"
                 ],
-                "additionalProperties": false
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema0"
+                }
               },
-              "userAgent": {
-                "type": "string"
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema1"
+                }
               }
             },
             "required": [
+              "campaign",
               "library"
             ],
             "additionalProperties": false
           },
-          "messageId": {
+          "anonymousId": {
             "type": "string"
           },
-          "timestamp": {
+          "messageId": {
             "type": "string"
           },
           "originalTimestamp": {
             "type": "string"
           },
           "sentAt": {
+            "type": "string"
+          },
+          "timestamp": {
             "type": "string"
           },
           "userId": {
@@ -2972,13 +3215,17 @@
             "propertyNames": {
               "type": "string"
             },
-            "additionalProperties": {}
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema3"
+            }
           }
         },
         "required": [
           "channel",
           "context",
           "messageId",
+          "originalTimestamp",
+          "sentAt",
           "timestamp",
           "userId",
           "type",
@@ -2991,12 +3238,27 @@
         "type": "object",
         "properties": {
           "channel": {
-            "type": "string",
-            "enum": [
-              "web",
-              "mobile",
-              "server",
-              "client"
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "mobile"
+                  },
+                  {
+                    "type": "string",
+                    "const": "server"
+                  },
+                  {
+                    "type": "string",
+                    "const": "web"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "const": "client"
+              }
             ]
           },
           "context": {
@@ -3105,7 +3367,9 @@
                     "type": "string"
                   },
                   "countryCode": {
-                    "type": "string"
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 2
                   },
                   "continent": {
                     "type": "string"
@@ -3116,69 +3380,44 @@
                 },
                 "additionalProperties": false
               },
-              "page": {
+              "userAgent": {
+                "type": "string"
+              },
+              "screen": {
                 "type": "object",
                 "properties": {
-                  "path": {
-                    "type": "string"
-                  },
-                  "query": {
-                    "type": "object",
-                    "propertyNames": {
-                      "type": "string"
-                    },
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  "referrer": {
-                    "type": "string"
-                  },
-                  "search": {
-                    "type": "string"
-                  },
-                  "url": {
+                  "name": {
                     "type": "string"
                   }
                 },
                 "required": [
-                  "path",
-                  "query",
-                  "referrer",
-                  "search",
-                  "url"
+                  "name"
                 ],
-                "additionalProperties": false
-              },
-              "userAgent": {
-                "type": "string"
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema1"
+                }
               }
             },
             "required": [
-              "library"
+              "campaign",
+              "library",
+              "screen"
             ],
             "additionalProperties": false
           },
-          "messageId": {
+          "anonymousId": {
             "type": "string"
           },
-          "timestamp": {
+          "messageId": {
             "type": "string"
           },
           "originalTimestamp": {
             "type": "string"
           },
           "sentAt": {
+            "type": "string"
+          },
+          "timestamp": {
             "type": "string"
           },
           "userId": {
@@ -3188,26 +3427,28 @@
             "type": "string",
             "const": "screen"
           },
+          "name": {
+            "type": "string"
+          },
           "properties": {
             "type": "object",
-            "properties": {
-              "name": {
-                "type": "string"
-              }
+            "propertyNames": {
+              "type": "string"
             },
-            "required": [
-              "name"
-            ],
-            "additionalProperties": {}
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema2"
+            }
           }
         },
         "required": [
           "channel",
           "context",
           "messageId",
+          "originalTimestamp",
+          "sentAt",
           "timestamp",
           "type",
-          "properties"
+          "name"
         ],
         "additionalProperties": false,
         "x-fern-type-name": "PersonalizationScreenEvent"
@@ -3216,12 +3457,27 @@
         "type": "object",
         "properties": {
           "channel": {
-            "type": "string",
-            "enum": [
-              "web",
-              "mobile",
-              "server",
-              "client"
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "mobile"
+                  },
+                  {
+                    "type": "string",
+                    "const": "server"
+                  },
+                  {
+                    "type": "string",
+                    "const": "web"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "const": "client"
+              }
             ]
           },
           "context": {
@@ -3330,7 +3586,9 @@
                     "type": "string"
                   },
                   "countryCode": {
-                    "type": "string"
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 2
                   },
                   "continent": {
                     "type": "string"
@@ -3340,6 +3598,9 @@
                   }
                 },
                 "additionalProperties": false
+              },
+              "userAgent": {
+                "type": "string"
               },
               "page": {
                 "type": "object",
@@ -3372,6 +3633,9 @@
                   "search": {
                     "type": "string"
                   },
+                  "title": {
+                    "type": "string"
+                  },
                   "url": {
                     "type": "string"
                   }
@@ -3383,21 +3647,35 @@
                   "search",
                   "url"
                 ],
-                "additionalProperties": false
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema0"
+                }
               },
-              "userAgent": {
-                "type": "string"
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema1"
+                }
               }
             },
             "required": [
+              "campaign",
               "library"
             ],
             "additionalProperties": false
           },
-          "messageId": {
+          "anonymousId": {
             "type": "string"
           },
-          "timestamp": {
+          "messageId": {
             "type": "string"
           },
           "originalTimestamp": {
@@ -3406,22 +3684,26 @@
           "sentAt": {
             "type": "string"
           },
+          "timestamp": {
+            "type": "string"
+          },
           "userId": {
             "type": "string"
           },
-          "type": {
-            "type": "string",
-            "const": "component"
+          "componentType": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "Entry"
+              },
+              {
+                "type": "string",
+                "const": "Variable"
+              }
+            ]
           },
           "componentId": {
             "type": "string"
-          },
-          "componentType": {
-            "type": "string",
-            "enum": [
-              "Entry",
-              "Variable"
-            ]
           },
           "experienceId": {
             "type": "string"
@@ -3429,9 +3711,12 @@
           "variantIndex": {
             "type": "number"
           },
+          "type": {
+            "type": "string",
+            "const": "component"
+          },
           "viewDurationMs": {
-            "type": "number",
-            "minimum": 0
+            "type": "number"
           },
           "viewId": {
             "type": "string"
@@ -3441,9 +3726,11 @@
           "channel",
           "context",
           "messageId",
+          "originalTimestamp",
+          "sentAt",
           "timestamp",
-          "type",
-          "componentId"
+          "componentId",
+          "type"
         ],
         "additionalProperties": false,
         "x-fern-type-name": "PersonalizationComponentEvent"
@@ -3473,5 +3760,11 @@
     {
       "accessToken": []
     }
-  ]
+  ],
+  "x-fern-sdk-variables": {
+    "spaceId": {
+      "type": "string",
+      "description": "The ID of the Contentful space to query."
+    }
+  }
 }
