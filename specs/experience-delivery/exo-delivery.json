@@ -1343,9 +1343,7 @@
             }
           }
         },
-        "operationId": "getExperience",
-        "x-fern-sdk-group-name": "experience",
-        "x-fern-sdk-method-name": "get"
+        "operationId": "getExperience"
       },
       "post": {
         "summary": "Get Experience with personalization",
@@ -1493,12 +1491,27 @@
                                   "type": "object",
                                   "properties": {
                                     "channel": {
-                                      "type": "string",
-                                      "enum": [
-                                        "web",
-                                        "mobile",
-                                        "server",
-                                        "client"
+                                      "anyOf": [
+                                        {
+                                          "anyOf": [
+                                            {
+                                              "type": "string",
+                                              "const": "mobile"
+                                            },
+                                            {
+                                              "type": "string",
+                                              "const": "server"
+                                            },
+                                            {
+                                              "type": "string",
+                                              "const": "web"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "string",
+                                          "const": "client"
+                                        }
                                       ]
                                     },
                                     "context": {
@@ -1607,7 +1620,9 @@
                                               "type": "string"
                                             },
                                             "countryCode": {
-                                              "type": "string"
+                                              "type": "string",
+                                              "minLength": 2,
+                                              "maxLength": 2
                                             },
                                             "continent": {
                                               "type": "string"
@@ -1617,6 +1632,9 @@
                                             }
                                           },
                                           "additionalProperties": false
+                                        },
+                                        "userAgent": {
+                                          "type": "string"
                                         },
                                         "page": {
                                           "type": "object",
@@ -1649,6 +1667,9 @@
                                             "search": {
                                               "type": "string"
                                             },
+                                            "title": {
+                                              "type": "string"
+                                            },
                                             "url": {
                                               "type": "string"
                                             }
@@ -1660,27 +1681,30 @@
                                             "search",
                                             "url"
                                           ],
-                                          "additionalProperties": false
-                                        },
-                                        "userAgent": {
-                                          "type": "string"
+                                          "additionalProperties": {
+                                            "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema0"
+                                          }
                                         }
                                       },
                                       "required": [
+                                        "campaign",
                                         "library"
                                       ],
                                       "additionalProperties": false
                                     },
-                                    "messageId": {
+                                    "anonymousId": {
                                       "type": "string"
                                     },
-                                    "timestamp": {
+                                    "messageId": {
                                       "type": "string"
                                     },
                                     "originalTimestamp": {
                                       "type": "string"
                                     },
                                     "sentAt": {
+                                      "type": "string"
+                                    },
+                                    "timestamp": {
                                       "type": "string"
                                     },
                                     "userId": {
@@ -1724,13 +1748,10 @@
                                         "search": {
                                           "type": "string"
                                         },
-                                        "url": {
-                                          "type": "string"
-                                        },
                                         "title": {
                                           "type": "string"
                                         },
-                                        "category": {
+                                        "url": {
                                           "type": "string"
                                         }
                                       },
@@ -1739,15 +1760,20 @@
                                         "query",
                                         "referrer",
                                         "search",
+                                        "title",
                                         "url"
                                       ],
-                                      "additionalProperties": {}
+                                      "additionalProperties": {
+                                        "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema0"
+                                      }
                                     }
                                   },
                                   "required": [
                                     "channel",
                                     "context",
                                     "messageId",
+                                    "originalTimestamp",
+                                    "sentAt",
                                     "timestamp",
                                     "type",
                                     "properties"
@@ -1758,12 +1784,27 @@
                                   "type": "object",
                                   "properties": {
                                     "channel": {
-                                      "type": "string",
-                                      "enum": [
-                                        "web",
-                                        "mobile",
-                                        "server",
-                                        "client"
+                                      "anyOf": [
+                                        {
+                                          "anyOf": [
+                                            {
+                                              "type": "string",
+                                              "const": "mobile"
+                                            },
+                                            {
+                                              "type": "string",
+                                              "const": "server"
+                                            },
+                                            {
+                                              "type": "string",
+                                              "const": "web"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "string",
+                                          "const": "client"
+                                        }
                                       ]
                                     },
                                     "context": {
@@ -1872,7 +1913,9 @@
                                               "type": "string"
                                             },
                                             "countryCode": {
-                                              "type": "string"
+                                              "type": "string",
+                                              "minLength": 2,
+                                              "maxLength": 2
                                             },
                                             "continent": {
                                               "type": "string"
@@ -1882,6 +1925,9 @@
                                             }
                                           },
                                           "additionalProperties": false
+                                        },
+                                        "userAgent": {
+                                          "type": "string"
                                         },
                                         "page": {
                                           "type": "object",
@@ -1914,6 +1960,9 @@
                                             "search": {
                                               "type": "string"
                                             },
+                                            "title": {
+                                              "type": "string"
+                                            },
                                             "url": {
                                               "type": "string"
                                             }
@@ -1925,27 +1974,44 @@
                                             "search",
                                             "url"
                                           ],
-                                          "additionalProperties": false
+                                          "additionalProperties": {
+                                            "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema0"
+                                          }
                                         },
-                                        "userAgent": {
-                                          "type": "string"
+                                        "screen": {
+                                          "type": "object",
+                                          "properties": {
+                                            "name": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "name"
+                                          ],
+                                          "additionalProperties": {
+                                            "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema1"
+                                          }
                                         }
                                       },
                                       "required": [
+                                        "campaign",
                                         "library"
                                       ],
                                       "additionalProperties": false
                                     },
-                                    "messageId": {
+                                    "anonymousId": {
                                       "type": "string"
                                     },
-                                    "timestamp": {
+                                    "messageId": {
                                       "type": "string"
                                     },
                                     "originalTimestamp": {
                                       "type": "string"
                                     },
                                     "sentAt": {
+                                      "type": "string"
+                                    },
+                                    "timestamp": {
                                       "type": "string"
                                     },
                                     "userId": {
@@ -1963,16 +2029,21 @@
                                       "propertyNames": {
                                         "type": "string"
                                       },
-                                      "additionalProperties": {}
+                                      "additionalProperties": {
+                                        "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema2"
+                                      }
                                     }
                                   },
                                   "required": [
                                     "channel",
                                     "context",
                                     "messageId",
+                                    "originalTimestamp",
+                                    "sentAt",
                                     "timestamp",
                                     "type",
-                                    "event"
+                                    "event",
+                                    "properties"
                                   ],
                                   "additionalProperties": false
                                 },
@@ -1980,12 +2051,27 @@
                                   "type": "object",
                                   "properties": {
                                     "channel": {
-                                      "type": "string",
-                                      "enum": [
-                                        "web",
-                                        "mobile",
-                                        "server",
-                                        "client"
+                                      "anyOf": [
+                                        {
+                                          "anyOf": [
+                                            {
+                                              "type": "string",
+                                              "const": "mobile"
+                                            },
+                                            {
+                                              "type": "string",
+                                              "const": "server"
+                                            },
+                                            {
+                                              "type": "string",
+                                              "const": "web"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "string",
+                                          "const": "client"
+                                        }
                                       ]
                                     },
                                     "context": {
@@ -2094,7 +2180,9 @@
                                               "type": "string"
                                             },
                                             "countryCode": {
-                                              "type": "string"
+                                              "type": "string",
+                                              "minLength": 2,
+                                              "maxLength": 2
                                             },
                                             "continent": {
                                               "type": "string"
@@ -2104,6 +2192,9 @@
                                             }
                                           },
                                           "additionalProperties": false
+                                        },
+                                        "userAgent": {
+                                          "type": "string"
                                         },
                                         "page": {
                                           "type": "object",
@@ -2136,6 +2227,9 @@
                                             "search": {
                                               "type": "string"
                                             },
+                                            "title": {
+                                              "type": "string"
+                                            },
                                             "url": {
                                               "type": "string"
                                             }
@@ -2147,27 +2241,44 @@
                                             "search",
                                             "url"
                                           ],
-                                          "additionalProperties": false
+                                          "additionalProperties": {
+                                            "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema0"
+                                          }
                                         },
-                                        "userAgent": {
-                                          "type": "string"
+                                        "screen": {
+                                          "type": "object",
+                                          "properties": {
+                                            "name": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "name"
+                                          ],
+                                          "additionalProperties": {
+                                            "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema1"
+                                          }
                                         }
                                       },
                                       "required": [
+                                        "campaign",
                                         "library"
                                       ],
                                       "additionalProperties": false
                                     },
-                                    "messageId": {
+                                    "anonymousId": {
                                       "type": "string"
                                     },
-                                    "timestamp": {
+                                    "messageId": {
                                       "type": "string"
                                     },
                                     "originalTimestamp": {
                                       "type": "string"
                                     },
                                     "sentAt": {
+                                      "type": "string"
+                                    },
+                                    "timestamp": {
                                       "type": "string"
                                     },
                                     "userId": {
@@ -2182,13 +2293,17 @@
                                       "propertyNames": {
                                         "type": "string"
                                       },
-                                      "additionalProperties": {}
+                                      "additionalProperties": {
+                                        "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema3"
+                                      }
                                     }
                                   },
                                   "required": [
                                     "channel",
                                     "context",
                                     "messageId",
+                                    "originalTimestamp",
+                                    "sentAt",
                                     "timestamp",
                                     "userId",
                                     "type",
@@ -2200,12 +2315,27 @@
                                   "type": "object",
                                   "properties": {
                                     "channel": {
-                                      "type": "string",
-                                      "enum": [
-                                        "web",
-                                        "mobile",
-                                        "server",
-                                        "client"
+                                      "anyOf": [
+                                        {
+                                          "anyOf": [
+                                            {
+                                              "type": "string",
+                                              "const": "mobile"
+                                            },
+                                            {
+                                              "type": "string",
+                                              "const": "server"
+                                            },
+                                            {
+                                              "type": "string",
+                                              "const": "web"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "string",
+                                          "const": "client"
+                                        }
                                       ]
                                     },
                                     "context": {
@@ -2314,7 +2444,9 @@
                                               "type": "string"
                                             },
                                             "countryCode": {
-                                              "type": "string"
+                                              "type": "string",
+                                              "minLength": 2,
+                                              "maxLength": 2
                                             },
                                             "continent": {
                                               "type": "string"
@@ -2325,69 +2457,44 @@
                                           },
                                           "additionalProperties": false
                                         },
-                                        "page": {
+                                        "userAgent": {
+                                          "type": "string"
+                                        },
+                                        "screen": {
                                           "type": "object",
                                           "properties": {
-                                            "path": {
-                                              "type": "string"
-                                            },
-                                            "query": {
-                                              "type": "object",
-                                              "propertyNames": {
-                                                "type": "string"
-                                              },
-                                              "additionalProperties": {
-                                                "anyOf": [
-                                                  {
-                                                    "type": "string"
-                                                  },
-                                                  {
-                                                    "type": "array",
-                                                    "items": {
-                                                      "type": "string"
-                                                    }
-                                                  }
-                                                ]
-                                              }
-                                            },
-                                            "referrer": {
-                                              "type": "string"
-                                            },
-                                            "search": {
-                                              "type": "string"
-                                            },
-                                            "url": {
+                                            "name": {
                                               "type": "string"
                                             }
                                           },
                                           "required": [
-                                            "path",
-                                            "query",
-                                            "referrer",
-                                            "search",
-                                            "url"
+                                            "name"
                                           ],
-                                          "additionalProperties": false
-                                        },
-                                        "userAgent": {
-                                          "type": "string"
+                                          "additionalProperties": {
+                                            "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema1"
+                                          }
                                         }
                                       },
                                       "required": [
-                                        "library"
+                                        "campaign",
+                                        "library",
+                                        "screen"
                                       ],
                                       "additionalProperties": false
                                     },
-                                    "messageId": {
+                                    "anonymousId": {
                                       "type": "string"
                                     },
-                                    "timestamp": {
+                                    "messageId": {
                                       "type": "string"
                                     },
                                     "originalTimestamp": {
                                       "type": "string"
                                     },
                                     "sentAt": {
+                                      "type": "string"
+                                    },
+                                    "timestamp": {
                                       "type": "string"
                                     },
                                     "userId": {
@@ -2397,26 +2504,28 @@
                                       "type": "string",
                                       "const": "screen"
                                     },
+                                    "name": {
+                                      "type": "string"
+                                    },
                                     "properties": {
                                       "type": "object",
-                                      "properties": {
-                                        "name": {
-                                          "type": "string"
-                                        }
+                                      "propertyNames": {
+                                        "type": "string"
                                       },
-                                      "required": [
-                                        "name"
-                                      ],
-                                      "additionalProperties": {}
+                                      "additionalProperties": {
+                                        "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema2"
+                                      }
                                     }
                                   },
                                   "required": [
                                     "channel",
                                     "context",
                                     "messageId",
+                                    "originalTimestamp",
+                                    "sentAt",
                                     "timestamp",
                                     "type",
-                                    "properties"
+                                    "name"
                                   ],
                                   "additionalProperties": false
                                 },
@@ -2424,12 +2533,27 @@
                                   "type": "object",
                                   "properties": {
                                     "channel": {
-                                      "type": "string",
-                                      "enum": [
-                                        "web",
-                                        "mobile",
-                                        "server",
-                                        "client"
+                                      "anyOf": [
+                                        {
+                                          "anyOf": [
+                                            {
+                                              "type": "string",
+                                              "const": "mobile"
+                                            },
+                                            {
+                                              "type": "string",
+                                              "const": "server"
+                                            },
+                                            {
+                                              "type": "string",
+                                              "const": "web"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "string",
+                                          "const": "client"
+                                        }
                                       ]
                                     },
                                     "context": {
@@ -2538,7 +2662,9 @@
                                               "type": "string"
                                             },
                                             "countryCode": {
-                                              "type": "string"
+                                              "type": "string",
+                                              "minLength": 2,
+                                              "maxLength": 2
                                             },
                                             "continent": {
                                               "type": "string"
@@ -2548,6 +2674,9 @@
                                             }
                                           },
                                           "additionalProperties": false
+                                        },
+                                        "userAgent": {
+                                          "type": "string"
                                         },
                                         "page": {
                                           "type": "object",
@@ -2580,6 +2709,9 @@
                                             "search": {
                                               "type": "string"
                                             },
+                                            "title": {
+                                              "type": "string"
+                                            },
                                             "url": {
                                               "type": "string"
                                             }
@@ -2591,21 +2723,35 @@
                                             "search",
                                             "url"
                                           ],
-                                          "additionalProperties": false
+                                          "additionalProperties": {
+                                            "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema0"
+                                          }
                                         },
-                                        "userAgent": {
-                                          "type": "string"
+                                        "screen": {
+                                          "type": "object",
+                                          "properties": {
+                                            "name": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "name"
+                                          ],
+                                          "additionalProperties": {
+                                            "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema1"
+                                          }
                                         }
                                       },
                                       "required": [
+                                        "campaign",
                                         "library"
                                       ],
                                       "additionalProperties": false
                                     },
-                                    "messageId": {
+                                    "anonymousId": {
                                       "type": "string"
                                     },
-                                    "timestamp": {
+                                    "messageId": {
                                       "type": "string"
                                     },
                                     "originalTimestamp": {
@@ -2614,22 +2760,26 @@
                                     "sentAt": {
                                       "type": "string"
                                     },
+                                    "timestamp": {
+                                      "type": "string"
+                                    },
                                     "userId": {
                                       "type": "string"
                                     },
-                                    "type": {
-                                      "type": "string",
-                                      "const": "component"
+                                    "componentType": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "const": "Entry"
+                                        },
+                                        {
+                                          "type": "string",
+                                          "const": "Variable"
+                                        }
+                                      ]
                                     },
                                     "componentId": {
                                       "type": "string"
-                                    },
-                                    "componentType": {
-                                      "type": "string",
-                                      "enum": [
-                                        "Entry",
-                                        "Variable"
-                                      ]
                                     },
                                     "experienceId": {
                                       "type": "string"
@@ -2637,9 +2787,12 @@
                                     "variantIndex": {
                                       "type": "number"
                                     },
+                                    "type": {
+                                      "type": "string",
+                                      "const": "component"
+                                    },
                                     "viewDurationMs": {
-                                      "type": "number",
-                                      "minimum": 0
+                                      "type": "number"
                                     },
                                     "viewId": {
                                       "type": "string"
@@ -2649,14 +2802,19 @@
                                     "channel",
                                     "context",
                                     "messageId",
+                                    "originalTimestamp",
+                                    "sentAt",
                                     "timestamp",
-                                    "type",
-                                    "componentId"
+                                    "componentId",
+                                    "type"
                                   ],
                                   "additionalProperties": false
                                 }
                               ]
                             }
+                          },
+                          "preflight": {
+                            "type": "boolean"
                           }
                         },
                         "additionalProperties": false
@@ -3943,9 +4101,7 @@
             }
           }
         },
-        "operationId": "getExperienceWithOverrides",
-        "x-fern-sdk-group-name": "experience",
-        "x-fern-sdk-method-name": "getWithOverrides"
+        "operationId": "getExperienceWithOverrides"
       }
     },
     "/spaces/{spaceId}/environments/{environmentId}/timeline/experiences/{id}": {
@@ -5114,12 +5270,7 @@
             }
           }
         },
-        "operationId": "getExperienceAtTime",
-        "x-fern-sdk-group-name": [
-          "release",
-          "experience"
-        ],
-        "x-fern-sdk-method-name": "get"
+        "operationId": "getExperienceAtTime"
       }
     },
     "/spaces/{spaceId}/environments/{environmentId}/timeline/fragments/{id}": {
@@ -6288,12 +6439,7 @@
             }
           }
         },
-        "operationId": "getFragmentAtTime",
-        "x-fern-sdk-group-name": [
-          "release",
-          "fragment"
-        ],
-        "x-fern-sdk-method-name": "get"
+        "operationId": "getFragmentAtTime"
       }
     }
   },
@@ -6574,7 +6720,223 @@
         "x-fern-type-name": "HydratedTreeNode",
         "description": "A single node within a hydrated View's tree (legacy shape). Either a Component instance (`componentType` link) or a nested Experience Template reference (`template` link), with content/design properties and any child slots."
       },
-      "get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema11": {
+      "get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema1": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema1"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema1"
+            }
+          }
+        ]
+      },
+      "get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema2": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema2"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema2"
+            }
+          }
+        ]
+      },
+      "get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema3": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema3"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema3"
+            }
+          }
+        ]
+      },
+      "get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema4": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "entry"
+              },
+              "entry": {
+                "type": "number"
+              },
+              "field": {
+                "type": "string"
+              },
+              "locale": {
+                "type": "number"
+              },
+              "resolver": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "entry"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "asset"
+              },
+              "asset": {
+                "type": "number"
+              },
+              "field": {
+                "type": "string"
+              },
+              "locale": {
+                "type": "number"
+              },
+              "resolver": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "asset"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "literal"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "dataAssembly"
+              },
+              "dataAssembly": {
+                "type": "number"
+              },
+              "path": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "type",
+              "dataAssembly"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema4"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema4"
+            }
+          }
+        ]
+      },
+      "get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema14": {
         "anyOf": [
           {
             "type": "object",
@@ -6689,7 +7051,7 @@
                 "additionalProperties": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema11"
+                    "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema14"
                   }
                 }
               },
@@ -6819,7 +7181,7 @@
                 "additionalProperties": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema11"
+                    "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema14"
                   }
                 }
               },
@@ -6839,6 +7201,130 @@
         ],
         "x-fern-type-name": "RenamedHydratedTreeNode",
         "description": "A single node within a hydrated View's tree (renamed ExO entity shape, SPA-4822). Either a Component instance (`component` link) or a nested Experience Template reference (`experienceTemplate` link), with content/design properties and any child slots."
+      },
+      "post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema0": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema0"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema0"
+            }
+          }
+        ]
+      },
+      "post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema1": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema1"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema1"
+            }
+          }
+        ]
+      },
+      "post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema2": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema2"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema2"
+            }
+          }
+        ]
+      },
+      "post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema3": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema3"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__environments__environmentId__experiences__id__1_body___schema3"
+            }
+          }
+        ]
       },
       "get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema0": {
         "anyOf": [
@@ -7105,6 +7591,222 @@
         ],
         "x-fern-type-name": "HydratedTreeNode",
         "description": "A single node within a hydrated View's tree (legacy shape). Either a Component instance (`componentType` link) or a nested Experience Template reference (`template` link), with content/design properties and any child slots."
+      },
+      "get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema1": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema1"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema1"
+            }
+          }
+        ]
+      },
+      "get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema2": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema2"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema2"
+            }
+          }
+        ]
+      },
+      "get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema3": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema3"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema3"
+            }
+          }
+        ]
+      },
+      "get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema4": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "entry"
+              },
+              "entry": {
+                "type": "number"
+              },
+              "field": {
+                "type": "string"
+              },
+              "locale": {
+                "type": "number"
+              },
+              "resolver": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "entry"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "asset"
+              },
+              "asset": {
+                "type": "number"
+              },
+              "field": {
+                "type": "string"
+              },
+              "locale": {
+                "type": "number"
+              },
+              "resolver": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "asset"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "literal"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "dataAssembly"
+              },
+              "dataAssembly": {
+                "type": "number"
+              },
+              "path": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "type",
+              "dataAssembly"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema4"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema4"
+            }
+          }
+        ]
       },
       "HydratedView": {
         "type": "object",
@@ -7494,7 +8196,9 @@
                         "propertyNames": {
                           "type": "string"
                         },
-                        "additionalProperties": {}
+                        "additionalProperties": {
+                          "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema1"
+                        }
                       },
                       "location": {
                         "type": "object",
@@ -7531,7 +8235,9 @@
                             "type": "string"
                           },
                           "countryCode": {
-                            "type": "string"
+                            "type": "string",
+                            "minLength": 2,
+                            "maxLength": 2
                           },
                           "continent": {
                             "type": "string"
@@ -7582,6 +8288,9 @@
                               "search": {
                                 "type": "string"
                               },
+                              "title": {
+                                "type": "string"
+                              },
                               "url": {
                                 "type": "string"
                               }
@@ -7593,7 +8302,9 @@
                               "search",
                               "url"
                             ],
-                            "additionalProperties": false
+                            "additionalProperties": {
+                              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema2"
+                            }
                           },
                           "count": {
                             "type": "number"
@@ -7613,6 +8324,13 @@
                           "averageSessionLength"
                         ],
                         "additionalProperties": false
+                      },
+                      "jurisdiction": {
+                        "type": "string",
+                        "enum": [
+                          "US",
+                          "EU"
+                        ]
                       }
                     },
                     "required": [
@@ -7645,6 +8363,9 @@
                           "additionalProperties": {
                             "type": "string"
                           }
+                        },
+                        "sticky": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -7662,33 +8383,17 @@
                         {
                           "type": "object",
                           "properties": {
+                            "key": {
+                              "type": "string"
+                            },
                             "type": {
                               "type": "string",
                               "const": "Variable"
-                            }
-                          },
-                          "required": [
-                            "type"
-                          ],
-                          "additionalProperties": {}
-                        },
-                        {
-                          "type": "object",
-                          "properties": {
-                            "type": {
-                              "type": "string",
-                              "const": "Experience"
-                            },
-                            "id": {
-                              "type": "string"
-                            },
-                            "variantId": {
-                              "type": "string"
                             },
                             "meta": {
                               "type": "object",
                               "properties": {
-                                "optimizationId": {
+                                "experienceId": {
                                   "type": "string"
                                 },
                                 "variantIndex": {
@@ -7696,27 +8401,48 @@
                                 }
                               },
                               "required": [
-                                "optimizationId",
+                                "experienceId",
                                 "variantIndex"
                               ],
                               "additionalProperties": false
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "boolean"
+                                },
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "object",
+                                  "propertyNames": {
+                                    "type": "string"
+                                  },
+                                  "additionalProperties": {
+                                    "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema3"
+                                  }
+                                }
+                              ]
                             }
                           },
                           "required": [
+                            "key",
                             "type",
-                            "id",
-                            "variantId",
-                            "meta"
+                            "meta",
+                            "value"
                           ],
                           "additionalProperties": false
                         },
                         {
                           "type": "object",
                           "properties": {
-                            "type": {
-                              "type": "string",
-                              "const": "Fragment"
-                            },
                             "id": {
                               "type": "string"
                             },
@@ -7738,13 +8464,55 @@
                                 "variantIndex"
                               ],
                               "additionalProperties": false
+                            },
+                            "type": {
+                              "type": "string",
+                              "const": "Experience"
                             }
                           },
                           "required": [
-                            "type",
                             "id",
                             "variantId",
-                            "meta"
+                            "meta",
+                            "type"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "variantId": {
+                              "type": "string"
+                            },
+                            "meta": {
+                              "type": "object",
+                              "properties": {
+                                "optimizationId": {
+                                  "type": "string"
+                                },
+                                "variantIndex": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "optimizationId",
+                                "variantIndex"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "type": {
+                              "type": "string",
+                              "const": "Fragment"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "variantId",
+                            "meta",
+                            "type"
                           ],
                           "additionalProperties": false
                         }
@@ -8085,11 +8853,15 @@
                         },
                         "parameters": {
                           "type": "object",
-                          "additionalProperties": true
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema4"
+                          }
                         },
                         "return": {
-                          "type": "object",
-                          "additionalProperties": true
+                          "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema4"
                         }
                       },
                       "required": [
@@ -8520,7 +9292,7 @@
           "nodes": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema11"
+              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema14"
             }
           },
           "errors": {
@@ -8575,7 +9347,9 @@
                         "propertyNames": {
                           "type": "string"
                         },
-                        "additionalProperties": {}
+                        "additionalProperties": {
+                          "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema1"
+                        }
                       },
                       "location": {
                         "type": "object",
@@ -8612,7 +9386,9 @@
                             "type": "string"
                           },
                           "countryCode": {
-                            "type": "string"
+                            "type": "string",
+                            "minLength": 2,
+                            "maxLength": 2
                           },
                           "continent": {
                             "type": "string"
@@ -8663,6 +9439,9 @@
                               "search": {
                                 "type": "string"
                               },
+                              "title": {
+                                "type": "string"
+                              },
                               "url": {
                                 "type": "string"
                               }
@@ -8674,7 +9453,9 @@
                               "search",
                               "url"
                             ],
-                            "additionalProperties": false
+                            "additionalProperties": {
+                              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema2"
+                            }
                           },
                           "count": {
                             "type": "number"
@@ -8694,6 +9475,13 @@
                           "averageSessionLength"
                         ],
                         "additionalProperties": false
+                      },
+                      "jurisdiction": {
+                        "type": "string",
+                        "enum": [
+                          "US",
+                          "EU"
+                        ]
                       }
                     },
                     "required": [
@@ -8726,6 +9514,9 @@
                           "additionalProperties": {
                             "type": "string"
                           }
+                        },
+                        "sticky": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -8743,33 +9534,17 @@
                         {
                           "type": "object",
                           "properties": {
+                            "key": {
+                              "type": "string"
+                            },
                             "type": {
                               "type": "string",
                               "const": "Variable"
-                            }
-                          },
-                          "required": [
-                            "type"
-                          ],
-                          "additionalProperties": {}
-                        },
-                        {
-                          "type": "object",
-                          "properties": {
-                            "type": {
-                              "type": "string",
-                              "const": "Experience"
-                            },
-                            "id": {
-                              "type": "string"
-                            },
-                            "variantId": {
-                              "type": "string"
                             },
                             "meta": {
                               "type": "object",
                               "properties": {
-                                "optimizationId": {
+                                "experienceId": {
                                   "type": "string"
                                 },
                                 "variantIndex": {
@@ -8777,27 +9552,48 @@
                                 }
                               },
                               "required": [
-                                "optimizationId",
+                                "experienceId",
                                 "variantIndex"
                               ],
                               "additionalProperties": false
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "boolean"
+                                },
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "object",
+                                  "propertyNames": {
+                                    "type": "string"
+                                  },
+                                  "additionalProperties": {
+                                    "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema3"
+                                  }
+                                }
+                              ]
                             }
                           },
                           "required": [
+                            "key",
                             "type",
-                            "id",
-                            "variantId",
-                            "meta"
+                            "meta",
+                            "value"
                           ],
                           "additionalProperties": false
                         },
                         {
                           "type": "object",
                           "properties": {
-                            "type": {
-                              "type": "string",
-                              "const": "Fragment"
-                            },
                             "id": {
                               "type": "string"
                             },
@@ -8819,13 +9615,55 @@
                                 "variantIndex"
                               ],
                               "additionalProperties": false
+                            },
+                            "type": {
+                              "type": "string",
+                              "const": "Experience"
                             }
                           },
                           "required": [
-                            "type",
                             "id",
                             "variantId",
-                            "meta"
+                            "meta",
+                            "type"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "variantId": {
+                              "type": "string"
+                            },
+                            "meta": {
+                              "type": "object",
+                              "properties": {
+                                "optimizationId": {
+                                  "type": "string"
+                                },
+                                "variantIndex": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "optimizationId",
+                                "variantIndex"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "type": {
+                              "type": "string",
+                              "const": "Fragment"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "variantId",
+                            "meta",
+                            "type"
                           ],
                           "additionalProperties": false
                         }
@@ -9166,11 +10004,15 @@
                         },
                         "parameters": {
                           "type": "object",
-                          "additionalProperties": true
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema4"
+                          }
                         },
                         "return": {
-                          "type": "object",
-                          "additionalProperties": true
+                          "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema4"
                         }
                       },
                       "required": [
@@ -9639,7 +10481,9 @@
                         "propertyNames": {
                           "type": "string"
                         },
-                        "additionalProperties": {}
+                        "additionalProperties": {
+                          "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema1"
+                        }
                       },
                       "location": {
                         "type": "object",
@@ -9676,7 +10520,9 @@
                             "type": "string"
                           },
                           "countryCode": {
-                            "type": "string"
+                            "type": "string",
+                            "minLength": 2,
+                            "maxLength": 2
                           },
                           "continent": {
                             "type": "string"
@@ -9727,6 +10573,9 @@
                               "search": {
                                 "type": "string"
                               },
+                              "title": {
+                                "type": "string"
+                              },
                               "url": {
                                 "type": "string"
                               }
@@ -9738,7 +10587,9 @@
                               "search",
                               "url"
                             ],
-                            "additionalProperties": false
+                            "additionalProperties": {
+                              "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema2"
+                            }
                           },
                           "count": {
                             "type": "number"
@@ -9758,6 +10609,13 @@
                           "averageSessionLength"
                         ],
                         "additionalProperties": false
+                      },
+                      "jurisdiction": {
+                        "type": "string",
+                        "enum": [
+                          "US",
+                          "EU"
+                        ]
                       }
                     },
                     "required": [
@@ -9790,6 +10648,9 @@
                           "additionalProperties": {
                             "type": "string"
                           }
+                        },
+                        "sticky": {
+                          "type": "boolean"
                         }
                       },
                       "required": [
@@ -9807,33 +10668,17 @@
                         {
                           "type": "object",
                           "properties": {
+                            "key": {
+                              "type": "string"
+                            },
                             "type": {
                               "type": "string",
                               "const": "Variable"
-                            }
-                          },
-                          "required": [
-                            "type"
-                          ],
-                          "additionalProperties": {}
-                        },
-                        {
-                          "type": "object",
-                          "properties": {
-                            "type": {
-                              "type": "string",
-                              "const": "Experience"
-                            },
-                            "id": {
-                              "type": "string"
-                            },
-                            "variantId": {
-                              "type": "string"
                             },
                             "meta": {
                               "type": "object",
                               "properties": {
-                                "optimizationId": {
+                                "experienceId": {
                                   "type": "string"
                                 },
                                 "variantIndex": {
@@ -9841,27 +10686,48 @@
                                 }
                               },
                               "required": [
-                                "optimizationId",
+                                "experienceId",
                                 "variantIndex"
                               ],
                               "additionalProperties": false
+                            },
+                            "value": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "boolean"
+                                },
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "object",
+                                  "propertyNames": {
+                                    "type": "string"
+                                  },
+                                  "additionalProperties": {
+                                    "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema3"
+                                  }
+                                }
+                              ]
                             }
                           },
                           "required": [
+                            "key",
                             "type",
-                            "id",
-                            "variantId",
-                            "meta"
+                            "meta",
+                            "value"
                           ],
                           "additionalProperties": false
                         },
                         {
                           "type": "object",
                           "properties": {
-                            "type": {
-                              "type": "string",
-                              "const": "Fragment"
-                            },
                             "id": {
                               "type": "string"
                             },
@@ -9883,13 +10749,55 @@
                                 "variantIndex"
                               ],
                               "additionalProperties": false
+                            },
+                            "type": {
+                              "type": "string",
+                              "const": "Experience"
                             }
                           },
                           "required": [
-                            "type",
                             "id",
                             "variantId",
-                            "meta"
+                            "meta",
+                            "type"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "variantId": {
+                              "type": "string"
+                            },
+                            "meta": {
+                              "type": "object",
+                              "properties": {
+                                "optimizationId": {
+                                  "type": "string"
+                                },
+                                "variantIndex": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "optimizationId",
+                                "variantIndex"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "type": {
+                              "type": "string",
+                              "const": "Fragment"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "variantId",
+                            "meta",
+                            "type"
                           ],
                           "additionalProperties": false
                         }
@@ -10230,11 +11138,15 @@
                         },
                         "parameters": {
                           "type": "object",
-                          "additionalProperties": true
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema4"
+                          }
                         },
                         "return": {
-                          "type": "object",
-                          "additionalProperties": true
+                          "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema4"
                         }
                       },
                       "required": [

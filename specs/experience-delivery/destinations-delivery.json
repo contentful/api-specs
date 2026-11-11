@@ -1372,9 +1372,7 @@
             }
           }
         },
-        "operationId": "getDestinationSitemap",
-        "x-fern-sdk-group-name": "destination",
-        "x-fern-sdk-method-name": "sitemap"
+        "operationId": "getDestinationSitemap"
       }
     },
     "/spaces/{spaceId}/destinations/{destinationId}/nodes/{nodeId}/experiences": {
@@ -1505,9 +1503,7 @@
             }
           }
         },
-        "operationId": "resolveDestinationExperiencesByNode",
-        "x-fern-sdk-group-name": "destination",
-        "x-fern-sdk-method-name": "resolveByNodeId"
+        "operationId": "resolveDestinationExperiencesByNode"
       },
       "post": {
         "summary": "Resolve Destination experiences for a node id with personalization input",
@@ -1646,9 +1642,7 @@
             }
           }
         },
-        "operationId": "resolveDestinationExperiencesByNodeWithOverrides",
-        "x-fern-sdk-group-name": "destination",
-        "x-fern-sdk-method-name": "resolveByNodeIdWithOverrides"
+        "operationId": "resolveDestinationExperiencesByNodeWithOverrides"
       }
     },
     "/spaces/{spaceId}/destinations/{destinationId}/experiences": {
@@ -1780,9 +1774,7 @@
             }
           }
         },
-        "operationId": "resolveDestinationExperiencesByPath",
-        "x-fern-sdk-group-name": "destination",
-        "x-fern-sdk-method-name": "resolveByPath"
+        "operationId": "resolveDestinationExperiencesByPath"
       },
       "post": {
         "summary": "Resolve Destination experiences for an absolute path with personalization input",
@@ -1913,9 +1905,7 @@
             }
           }
         },
-        "operationId": "resolveDestinationExperiencesByPathWithOverrides",
-        "x-fern-sdk-group-name": "destination",
-        "x-fern-sdk-method-name": "resolveByPathWithOverrides"
+        "operationId": "resolveDestinationExperiencesByPathWithOverrides"
       }
     }
   },
@@ -1925,38 +1915,580 @@
   },
   "components": {
     "schemas": {
-      "HydratedExperience": {
-        "x-fern-type-name": "HydratedExperience",
-        "type": "object",
-        "description": "Hydrated, optionally personalized Experience returned by Delivery View Synthesis.",
-        "properties": {
-          "sys": {
+      "get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema0": {
+        "anyOf": [
+          {
             "type": "object",
-            "additionalProperties": true
+            "properties": {
+              "component": {
+                "type": "object",
+                "properties": {
+                  "sys": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "ResourceLink"
+                      },
+                      "linkType": {
+                        "type": "string",
+                        "const": "Contentful:Component"
+                      },
+                      "urn": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "linkType",
+                      "urn"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "sys"
+                ],
+                "additionalProperties": false
+              },
+              "id": {
+                "type": "string"
+              },
+              "contentProperties": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "designProperties": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "DesignToken"
+                        },
+                        "value": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "ManualDesignValue"
+                        },
+                        "value": {
+                          "type": [
+                            "string",
+                            "number",
+                            "boolean"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "slots": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema0"
+                  }
+                }
+              },
+              "contentBindings": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "component",
+              "contentProperties",
+              "designProperties"
+            ],
+            "additionalProperties": false
           },
-          "nodes": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": true
-            }
-          },
-          "errors": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": true
-            }
-          },
-          "extensions": {
+          {
             "type": "object",
-            "additionalProperties": true
+            "properties": {
+              "experienceTemplate": {
+                "type": "object",
+                "properties": {
+                  "sys": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "ResourceLink"
+                      },
+                      "linkType": {
+                        "type": "string",
+                        "const": "Contentful:ExperienceTemplate"
+                      },
+                      "urn": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "linkType",
+                      "urn"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "sys"
+                ],
+                "additionalProperties": false
+              },
+              "id": {
+                "type": "string"
+              },
+              "contentProperties": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "designProperties": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "DesignToken"
+                        },
+                        "value": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "ManualDesignValue"
+                        },
+                        "value": {
+                          "type": [
+                            "string",
+                            "number",
+                            "boolean"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "slots": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema0"
+                  }
+                }
+              },
+              "contentBindings": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "experienceTemplate",
+              "contentProperties",
+              "designProperties"
+            ],
+            "additionalProperties": false
           }
-        },
-        "required": [
-          "sys",
-          "nodes",
-          "errors"
+        ]
+      },
+      "get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema1": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema1"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema1"
+            }
+          }
+        ]
+      },
+      "get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema2": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema2"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema2"
+            }
+          }
+        ]
+      },
+      "get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema3": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema3"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema3"
+            }
+          }
+        ]
+      },
+      "get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema4": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "entry"
+              },
+              "entry": {
+                "type": "number"
+              },
+              "field": {
+                "type": "string"
+              },
+              "locale": {
+                "type": "number"
+              },
+              "resolver": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "entry"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "asset"
+              },
+              "asset": {
+                "type": "number"
+              },
+              "field": {
+                "type": "string"
+              },
+              "locale": {
+                "type": "number"
+              },
+              "resolver": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "asset"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "literal"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "dataAssembly"
+              },
+              "dataAssembly": {
+                "type": "number"
+              },
+              "path": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "type",
+              "dataAssembly"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema4"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema4"
+            }
+          }
+        ]
+      },
+      "post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema0": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema0"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema0"
+            }
+          }
+        ]
+      },
+      "post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema1": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema1"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema1"
+            }
+          }
+        ]
+      },
+      "post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema2": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema2"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema2"
+            }
+          }
+        ]
+      },
+      "post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema3": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema3"
+            }
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema3"
+            }
+          }
         ]
       },
       "DestinationSitemap": {
@@ -2076,7 +2608,104 @@
               },
               "parameters": {
                 "type": "object",
-                "additionalProperties": true
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "string"
+                        },
+                        "value": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "number"
+                        },
+                        "value": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "date"
+                        },
+                        "value": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "array.string"
+                        },
+                        "value": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "array.number"
+                        },
+                        "value": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
               }
             },
             "required": [
@@ -2183,7 +2812,1123 @@
             "type": "string"
           },
           "experience": {
-            "$ref": "#/components/schemas/HydratedExperience"
+            "type": "object",
+            "properties": {
+              "sys": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "Experience"
+                  },
+                  "space": {
+                    "type": "object",
+                    "properties": {
+                      "sys": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "Link"
+                          },
+                          "linkType": {
+                            "type": "string",
+                            "const": "Space"
+                          },
+                          "id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "linkType",
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "sys"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "environment": {
+                    "type": "object",
+                    "properties": {
+                      "sys": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "Link"
+                          },
+                          "linkType": {
+                            "type": "string",
+                            "const": "Environment"
+                          },
+                          "id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "linkType",
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "sys"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "createdAt": {
+                    "type": "string"
+                  },
+                  "updatedAt": {
+                    "type": "string"
+                  },
+                  "archivedAt": {
+                    "type": "string"
+                  },
+                  "archivedBy": {
+                    "type": "object",
+                    "properties": {
+                      "sys": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "Link"
+                          },
+                          "linkType": {
+                            "type": "string",
+                            "const": "User"
+                          },
+                          "id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "linkType",
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "sys"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "archivedVersion": {
+                    "type": "number"
+                  },
+                  "createdBy": {
+                    "type": "object",
+                    "properties": {
+                      "sys": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "Link"
+                          },
+                          "linkType": {
+                            "type": "string",
+                            "const": "User"
+                          },
+                          "id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "linkType",
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "sys"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "updatedBy": {
+                    "type": "object",
+                    "properties": {
+                      "sys": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "Link"
+                          },
+                          "linkType": {
+                            "type": "string",
+                            "const": "User"
+                          },
+                          "id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "linkType",
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "sys"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "variant": {
+                    "type": "string"
+                  },
+                  "variantType": {
+                    "type": "string"
+                  },
+                  "variantDimension": {
+                    "type": "string"
+                  },
+                  "publishedAt": {
+                    "type": "string"
+                  },
+                  "publishedVersion": {
+                    "type": "number"
+                  },
+                  "publishedCounter": {
+                    "type": "number"
+                  },
+                  "firstPublishedAt": {
+                    "type": "string"
+                  },
+                  "publishedBy": {
+                    "type": "object",
+                    "properties": {
+                      "sys": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "Link"
+                          },
+                          "linkType": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "User"
+                              },
+                              {
+                                "type": "string",
+                                "const": "AppDefinition"
+                              }
+                            ]
+                          },
+                          "id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "linkType",
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "sys"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "localeStatus": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "draft",
+                        "published",
+                        "changed"
+                      ]
+                    }
+                  },
+                  "experienceTemplate": {
+                    "type": "object",
+                    "properties": {
+                      "sys": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "ResourceLink"
+                          },
+                          "linkType": {
+                            "type": "string",
+                            "const": "Contentful:ExperienceTemplate"
+                          },
+                          "urn": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "linkType",
+                          "urn"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "sys"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "type",
+                  "space",
+                  "environment",
+                  "createdAt",
+                  "updatedAt",
+                  "createdBy",
+                  "updatedBy",
+                  "experienceTemplate"
+                ],
+                "additionalProperties": {}
+              },
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema0"
+                }
+              },
+              "errors": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "fieldPath": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "originalError": {}
+                  },
+                  "required": [
+                    "fieldPath",
+                    "message",
+                    "originalError"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "extensions": {
+                "type": "object",
+                "properties": {
+                  "personalization": {
+                    "type": "object",
+                    "properties": {
+                      "profile": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "stableId": {
+                            "type": "string"
+                          },
+                          "random": {
+                            "type": "number"
+                          },
+                          "audiences": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "traits": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string"
+                            },
+                            "additionalProperties": {
+                              "$ref": "#/components/schemas/get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema1"
+                            }
+                          },
+                          "location": {
+                            "type": "object",
+                            "properties": {
+                              "coordinates": {
+                                "type": "object",
+                                "properties": {
+                                  "latitude": {
+                                    "type": "number"
+                                  },
+                                  "longitude": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "latitude",
+                                  "longitude"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "city": {
+                                "type": "string"
+                              },
+                              "postalCode": {
+                                "type": "string"
+                              },
+                              "region": {
+                                "type": "string"
+                              },
+                              "regionCode": {
+                                "type": "string"
+                              },
+                              "country": {
+                                "type": "string"
+                              },
+                              "countryCode": {
+                                "type": "string",
+                                "minLength": 2,
+                                "maxLength": 2
+                              },
+                              "continent": {
+                                "type": "string"
+                              },
+                              "timezone": {
+                                "type": "string"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "session": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "isReturningVisitor": {
+                                "type": "boolean"
+                              },
+                              "landingPage": {
+                                "type": "object",
+                                "properties": {
+                                  "path": {
+                                    "type": "string"
+                                  },
+                                  "query": {
+                                    "type": "object",
+                                    "propertyNames": {
+                                      "type": "string"
+                                    },
+                                    "additionalProperties": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "referrer": {
+                                    "type": "string"
+                                  },
+                                  "search": {
+                                    "type": "string"
+                                  },
+                                  "title": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "path",
+                                  "query",
+                                  "referrer",
+                                  "search",
+                                  "url"
+                                ],
+                                "additionalProperties": {
+                                  "$ref": "#/components/schemas/get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema2"
+                                }
+                              },
+                              "count": {
+                                "type": "number"
+                              },
+                              "activeSessionLength": {
+                                "type": "number"
+                              },
+                              "averageSessionLength": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "isReturningVisitor",
+                              "landingPage",
+                              "count",
+                              "activeSessionLength",
+                              "averageSessionLength"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "jurisdiction": {
+                            "type": "string",
+                            "enum": [
+                              "US",
+                              "EU"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "stableId",
+                          "random",
+                          "audiences",
+                          "traits",
+                          "location",
+                          "session"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "experiences": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "experienceId": {
+                              "type": "string"
+                            },
+                            "variantIndex": {
+                              "type": "number"
+                            },
+                            "variants": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {
+                                "type": "string"
+                              }
+                            },
+                            "sticky": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "experienceId",
+                            "variantIndex",
+                            "variants"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "changes": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "const": "Variable"
+                                },
+                                "meta": {
+                                  "type": "object",
+                                  "properties": {
+                                    "experienceId": {
+                                      "type": "string"
+                                    },
+                                    "variantIndex": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "experienceId",
+                                    "variantIndex"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "value": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "boolean"
+                                    },
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "object",
+                                      "propertyNames": {
+                                        "type": "string"
+                                      },
+                                      "additionalProperties": {
+                                        "$ref": "#/components/schemas/get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema3"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "type",
+                                "meta",
+                                "value"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "variantId": {
+                                  "type": "string"
+                                },
+                                "meta": {
+                                  "type": "object",
+                                  "properties": {
+                                    "optimizationId": {
+                                      "type": "string"
+                                    },
+                                    "variantIndex": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "optimizationId",
+                                    "variantIndex"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "const": "Experience"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "variantId",
+                                "meta",
+                                "type"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "variantId": {
+                                  "type": "string"
+                                },
+                                "meta": {
+                                  "type": "object",
+                                  "properties": {
+                                    "optimizationId": {
+                                      "type": "string"
+                                    },
+                                    "variantIndex": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "optimizationId",
+                                    "variantIndex"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "const": "Fragment"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "variantId",
+                                "meta",
+                                "type"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "profile",
+                      "experiences",
+                      "changes"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "sourceMap": {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "type": "number",
+                        "const": 1
+                      },
+                      "variants": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "personalization"
+                            },
+                            "id": {
+                              "type": "string"
+                            },
+                            "experienceId": {
+                              "type": "string"
+                            },
+                            "optimizationId": {
+                              "type": "string"
+                            },
+                            "variantId": {
+                              "type": "string"
+                            },
+                            "variantIndex": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "id"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "spaces": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "environments": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "locales": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "entries": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "space": {
+                              "type": "number"
+                            },
+                            "environment": {
+                              "type": "number"
+                            },
+                            "id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "space",
+                            "environment",
+                            "id"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "assets": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "space": {
+                              "type": "number"
+                            },
+                            "environment": {
+                              "type": "number"
+                            },
+                            "id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "space",
+                            "environment",
+                            "id"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "layers": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "ComponentType"
+                                },
+                                "id": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "Template"
+                                },
+                                "id": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "Slot"
+                                },
+                                "id": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "Experience"
+                                },
+                                "id": {
+                                  "type": "string"
+                                },
+                                "variants": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "number"
+                                  }
+                                },
+                                "dataAssembly": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "id",
+                                "variants"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "Fragment"
+                                },
+                                "id": {
+                                  "type": "string"
+                                },
+                                "variants": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "number"
+                                  }
+                                },
+                                "dataAssembly": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "id",
+                                "variants"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "InlineFragment"
+                                },
+                                "id": {
+                                  "type": "string"
+                                },
+                                "dataAssembly": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "Component"
+                                },
+                                "id": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "ExperienceTemplate"
+                                },
+                                "id": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "ExperienceFragment"
+                                },
+                                "id": {
+                                  "type": "string"
+                                },
+                                "variants": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "number"
+                                  }
+                                },
+                                "dataAssembly": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "id",
+                                "variants"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "type": "string",
+                                  "const": "InlineExperienceFragment"
+                                },
+                                "id": {
+                                  "type": "string"
+                                },
+                                "dataAssembly": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      },
+                      "dataAssemblies": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "parameters": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {
+                                "$ref": "#/components/schemas/get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema4"
+                              }
+                            },
+                            "return": {
+                              "$ref": "#/components/schemas/get__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_2_200___schema4"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "parameters",
+                            "return"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "nodes": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "layers": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              }
+                            },
+                            "scope": {
+                              "type": "number"
+                            },
+                            "contentProperties": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "const": "dataAssembly"
+                                  },
+                                  "dataAssembly": {
+                                    "type": "number"
+                                  },
+                                  "bindings": {
+                                    "type": "object",
+                                    "propertyNames": {
+                                      "type": "string"
+                                    },
+                                    "additionalProperties": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": [
+                                          "string",
+                                          "number"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "dataAssembly",
+                                  "bindings"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "layers",
+                            "scope",
+                            "contentProperties"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "variants",
+                      "spaces",
+                      "environments",
+                      "locales",
+                      "entries",
+                      "assets",
+                      "layers",
+                      "dataAssemblies",
+                      "nodes"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "sys",
+              "nodes",
+              "errors"
+            ],
+            "additionalProperties": false
           },
           "children": {
             "type": "array",
@@ -2281,12 +4026,27 @@
         "type": "object",
         "properties": {
           "channel": {
-            "type": "string",
-            "enum": [
-              "web",
-              "mobile",
-              "server",
-              "client"
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "mobile"
+                  },
+                  {
+                    "type": "string",
+                    "const": "server"
+                  },
+                  {
+                    "type": "string",
+                    "const": "web"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "const": "client"
+              }
             ]
           },
           "context": {
@@ -2395,7 +4155,9 @@
                     "type": "string"
                   },
                   "countryCode": {
-                    "type": "string"
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 2
                   },
                   "continent": {
                     "type": "string"
@@ -2405,6 +4167,9 @@
                   }
                 },
                 "additionalProperties": false
+              },
+              "userAgent": {
+                "type": "string"
               },
               "page": {
                 "type": "object",
@@ -2437,6 +4202,9 @@
                   "search": {
                     "type": "string"
                   },
+                  "title": {
+                    "type": "string"
+                  },
                   "url": {
                     "type": "string"
                   }
@@ -2448,27 +4216,30 @@
                   "search",
                   "url"
                 ],
-                "additionalProperties": false
-              },
-              "userAgent": {
-                "type": "string"
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema0"
+                }
               }
             },
             "required": [
+              "campaign",
               "library"
             ],
             "additionalProperties": false
           },
-          "messageId": {
+          "anonymousId": {
             "type": "string"
           },
-          "timestamp": {
+          "messageId": {
             "type": "string"
           },
           "originalTimestamp": {
             "type": "string"
           },
           "sentAt": {
+            "type": "string"
+          },
+          "timestamp": {
             "type": "string"
           },
           "userId": {
@@ -2512,13 +4283,10 @@
               "search": {
                 "type": "string"
               },
-              "url": {
-                "type": "string"
-              },
               "title": {
                 "type": "string"
               },
-              "category": {
+              "url": {
                 "type": "string"
               }
             },
@@ -2527,15 +4295,20 @@
               "query",
               "referrer",
               "search",
+              "title",
               "url"
             ],
-            "additionalProperties": {}
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema0"
+            }
           }
         },
         "required": [
           "channel",
           "context",
           "messageId",
+          "originalTimestamp",
+          "sentAt",
           "timestamp",
           "type",
           "properties"
@@ -2547,12 +4320,27 @@
         "type": "object",
         "properties": {
           "channel": {
-            "type": "string",
-            "enum": [
-              "web",
-              "mobile",
-              "server",
-              "client"
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "mobile"
+                  },
+                  {
+                    "type": "string",
+                    "const": "server"
+                  },
+                  {
+                    "type": "string",
+                    "const": "web"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "const": "client"
+              }
             ]
           },
           "context": {
@@ -2661,7 +4449,9 @@
                     "type": "string"
                   },
                   "countryCode": {
-                    "type": "string"
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 2
                   },
                   "continent": {
                     "type": "string"
@@ -2671,6 +4461,9 @@
                   }
                 },
                 "additionalProperties": false
+              },
+              "userAgent": {
+                "type": "string"
               },
               "page": {
                 "type": "object",
@@ -2703,6 +4496,9 @@
                   "search": {
                     "type": "string"
                   },
+                  "title": {
+                    "type": "string"
+                  },
                   "url": {
                     "type": "string"
                   }
@@ -2714,27 +4510,44 @@
                   "search",
                   "url"
                 ],
-                "additionalProperties": false
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema0"
+                }
               },
-              "userAgent": {
-                "type": "string"
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema1"
+                }
               }
             },
             "required": [
+              "campaign",
               "library"
             ],
             "additionalProperties": false
           },
-          "messageId": {
+          "anonymousId": {
             "type": "string"
           },
-          "timestamp": {
+          "messageId": {
             "type": "string"
           },
           "originalTimestamp": {
             "type": "string"
           },
           "sentAt": {
+            "type": "string"
+          },
+          "timestamp": {
             "type": "string"
           },
           "userId": {
@@ -2752,16 +4565,21 @@
             "propertyNames": {
               "type": "string"
             },
-            "additionalProperties": {}
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema2"
+            }
           }
         },
         "required": [
           "channel",
           "context",
           "messageId",
+          "originalTimestamp",
+          "sentAt",
           "timestamp",
           "type",
-          "event"
+          "event",
+          "properties"
         ],
         "additionalProperties": false,
         "x-fern-type-name": "PersonalizationTrackEvent"
@@ -2770,12 +4588,27 @@
         "type": "object",
         "properties": {
           "channel": {
-            "type": "string",
-            "enum": [
-              "web",
-              "mobile",
-              "server",
-              "client"
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "mobile"
+                  },
+                  {
+                    "type": "string",
+                    "const": "server"
+                  },
+                  {
+                    "type": "string",
+                    "const": "web"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "const": "client"
+              }
             ]
           },
           "context": {
@@ -2884,7 +4717,9 @@
                     "type": "string"
                   },
                   "countryCode": {
-                    "type": "string"
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 2
                   },
                   "continent": {
                     "type": "string"
@@ -2894,6 +4729,9 @@
                   }
                 },
                 "additionalProperties": false
+              },
+              "userAgent": {
+                "type": "string"
               },
               "page": {
                 "type": "object",
@@ -2926,6 +4764,9 @@
                   "search": {
                     "type": "string"
                   },
+                  "title": {
+                    "type": "string"
+                  },
                   "url": {
                     "type": "string"
                   }
@@ -2937,27 +4778,44 @@
                   "search",
                   "url"
                 ],
-                "additionalProperties": false
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema0"
+                }
               },
-              "userAgent": {
-                "type": "string"
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema1"
+                }
               }
             },
             "required": [
+              "campaign",
               "library"
             ],
             "additionalProperties": false
           },
-          "messageId": {
+          "anonymousId": {
             "type": "string"
           },
-          "timestamp": {
+          "messageId": {
             "type": "string"
           },
           "originalTimestamp": {
             "type": "string"
           },
           "sentAt": {
+            "type": "string"
+          },
+          "timestamp": {
             "type": "string"
           },
           "userId": {
@@ -2972,13 +4830,17 @@
             "propertyNames": {
               "type": "string"
             },
-            "additionalProperties": {}
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema3"
+            }
           }
         },
         "required": [
           "channel",
           "context",
           "messageId",
+          "originalTimestamp",
+          "sentAt",
           "timestamp",
           "userId",
           "type",
@@ -2991,12 +4853,27 @@
         "type": "object",
         "properties": {
           "channel": {
-            "type": "string",
-            "enum": [
-              "web",
-              "mobile",
-              "server",
-              "client"
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "mobile"
+                  },
+                  {
+                    "type": "string",
+                    "const": "server"
+                  },
+                  {
+                    "type": "string",
+                    "const": "web"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "const": "client"
+              }
             ]
           },
           "context": {
@@ -3105,7 +4982,9 @@
                     "type": "string"
                   },
                   "countryCode": {
-                    "type": "string"
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 2
                   },
                   "continent": {
                     "type": "string"
@@ -3116,69 +4995,44 @@
                 },
                 "additionalProperties": false
               },
-              "page": {
+              "userAgent": {
+                "type": "string"
+              },
+              "screen": {
                 "type": "object",
                 "properties": {
-                  "path": {
-                    "type": "string"
-                  },
-                  "query": {
-                    "type": "object",
-                    "propertyNames": {
-                      "type": "string"
-                    },
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  "referrer": {
-                    "type": "string"
-                  },
-                  "search": {
-                    "type": "string"
-                  },
-                  "url": {
+                  "name": {
                     "type": "string"
                   }
                 },
                 "required": [
-                  "path",
-                  "query",
-                  "referrer",
-                  "search",
-                  "url"
+                  "name"
                 ],
-                "additionalProperties": false
-              },
-              "userAgent": {
-                "type": "string"
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema1"
+                }
               }
             },
             "required": [
-              "library"
+              "campaign",
+              "library",
+              "screen"
             ],
             "additionalProperties": false
           },
-          "messageId": {
+          "anonymousId": {
             "type": "string"
           },
-          "timestamp": {
+          "messageId": {
             "type": "string"
           },
           "originalTimestamp": {
             "type": "string"
           },
           "sentAt": {
+            "type": "string"
+          },
+          "timestamp": {
             "type": "string"
           },
           "userId": {
@@ -3188,26 +5042,28 @@
             "type": "string",
             "const": "screen"
           },
+          "name": {
+            "type": "string"
+          },
           "properties": {
             "type": "object",
-            "properties": {
-              "name": {
-                "type": "string"
-              }
+            "propertyNames": {
+              "type": "string"
             },
-            "required": [
-              "name"
-            ],
-            "additionalProperties": {}
+            "additionalProperties": {
+              "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema2"
+            }
           }
         },
         "required": [
           "channel",
           "context",
           "messageId",
+          "originalTimestamp",
+          "sentAt",
           "timestamp",
           "type",
-          "properties"
+          "name"
         ],
         "additionalProperties": false,
         "x-fern-type-name": "PersonalizationScreenEvent"
@@ -3216,12 +5072,27 @@
         "type": "object",
         "properties": {
           "channel": {
-            "type": "string",
-            "enum": [
-              "web",
-              "mobile",
-              "server",
-              "client"
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "mobile"
+                  },
+                  {
+                    "type": "string",
+                    "const": "server"
+                  },
+                  {
+                    "type": "string",
+                    "const": "web"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "const": "client"
+              }
             ]
           },
           "context": {
@@ -3330,7 +5201,9 @@
                     "type": "string"
                   },
                   "countryCode": {
-                    "type": "string"
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 2
                   },
                   "continent": {
                     "type": "string"
@@ -3340,6 +5213,9 @@
                   }
                 },
                 "additionalProperties": false
+              },
+              "userAgent": {
+                "type": "string"
               },
               "page": {
                 "type": "object",
@@ -3372,6 +5248,9 @@
                   "search": {
                     "type": "string"
                   },
+                  "title": {
+                    "type": "string"
+                  },
                   "url": {
                     "type": "string"
                   }
@@ -3383,21 +5262,35 @@
                   "search",
                   "url"
                 ],
-                "additionalProperties": false
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema0"
+                }
               },
-              "userAgent": {
-                "type": "string"
+              "screen": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/post__spaces__spaceId__destinations__destinationId__nodes__nodeId__experiences_3_body___schema1"
+                }
               }
             },
             "required": [
+              "campaign",
               "library"
             ],
             "additionalProperties": false
           },
-          "messageId": {
+          "anonymousId": {
             "type": "string"
           },
-          "timestamp": {
+          "messageId": {
             "type": "string"
           },
           "originalTimestamp": {
@@ -3406,22 +5299,26 @@
           "sentAt": {
             "type": "string"
           },
+          "timestamp": {
+            "type": "string"
+          },
           "userId": {
             "type": "string"
           },
-          "type": {
-            "type": "string",
-            "const": "component"
+          "componentType": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "Entry"
+              },
+              {
+                "type": "string",
+                "const": "Variable"
+              }
+            ]
           },
           "componentId": {
             "type": "string"
-          },
-          "componentType": {
-            "type": "string",
-            "enum": [
-              "Entry",
-              "Variable"
-            ]
           },
           "experienceId": {
             "type": "string"
@@ -3429,9 +5326,12 @@
           "variantIndex": {
             "type": "number"
           },
+          "type": {
+            "type": "string",
+            "const": "component"
+          },
           "viewDurationMs": {
-            "type": "number",
-            "minimum": 0
+            "type": "number"
           },
           "viewId": {
             "type": "string"
@@ -3441,9 +5341,11 @@
           "channel",
           "context",
           "messageId",
+          "originalTimestamp",
+          "sentAt",
           "timestamp",
-          "type",
-          "componentId"
+          "componentId",
+          "type"
         ],
         "additionalProperties": false,
         "x-fern-type-name": "PersonalizationComponentEvent"
