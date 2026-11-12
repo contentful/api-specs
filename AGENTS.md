@@ -17,8 +17,8 @@ OpenAPI spec storage repo. No application code. Read this first, then follow the
 
 ## Sharp edges
 
-- `specs/**/*.json` are generated; do not hand-edit them.
-- The CircleCI `build` job only checks that each spec parses as JSON; it does not validate OpenAPI semantics.
+- `specs/**/*.json` are generated; do not hand-edit them. The YAML specs (`cda`, `cma`, `cpa`, `images`, `scim`, `user-management`) were copied unedited from doc-app.
+- The CircleCI `build` job only checks that each spec parses as JSON or YAML; it does not validate OpenAPI semantics.
 
 ## Build and quality
 
@@ -26,4 +26,5 @@ There is nothing to build or test locally. Sanity check that every spec parses:
 
 ```bash
 for f in specs/*/*.json; do python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f" && echo "ok $f"; done
+for f in specs/*/*.yaml; do python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" "$f" && echo "ok $f"; done  # needs PyYAML
 ```

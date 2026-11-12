@@ -27,9 +27,15 @@ specs/
   <api-name>/                     one directory per API
     exo-delivery.json             Experience Delivery OpenAPI 3.1 document
     destinations-delivery.json    Destinations Delivery OpenAPI 3.1 document
+  cda/cda.yaml                    Content Delivery API (copied from doc-app)
+  cma/cma.yaml                    Content Management API (copied from doc-app)
+  cpa/cpa.yaml                    Content Preview API (copied from doc-app)
+  images/images.yaml              Images API (copied from doc-app)
+  scim/scim.yaml                  SCIM API (copied from doc-app)
+  user-management/user-management.yaml  User Management API (copied from doc-app)
 docs/
   ADRs/                           architecture decision records
-.circleci/config.yml              CI: validations, spec JSON check
+.circleci/config.yml              CI: validations, spec JSON/YAML check
 .github/                          CODEOWNERS, PR template
 catalog-info.yaml                 service catalog metadata
 renovate.json                     dependency update config
@@ -53,7 +59,7 @@ Nothing in this repository executes or validates the specs themselves; validatio
 
 ## Domain Concepts
 
-- **Spec:** a JSON OpenAPI document describing one API surface.
+- **Spec:** a JSON or YAML OpenAPI document describing one API surface.
 - **`spec/<api>-<hash>` branch:** convention used by the automation for each generated update.
 
 ## Key Dependencies
@@ -62,7 +68,7 @@ There is no `package.json` or lockfile at the time of writing. Tooling dependenc
 
 ## Configuration
 
-- `.circleci/config.yml`: workflow `test-cover-deploy` runs `cf-validations/validation`, a `build` job (checks every spec parses as JSON).
+- `.circleci/config.yml`: workflow `test-cover-deploy` runs `cf-validations/validation`, a `build` job (checks every spec parses as JSON or YAML).
 - `.github/CODEOWNERS`: `@contentful/group-applied-ai-solutions` owns all paths.
 - No environment variables or feature flags are read by anything in this repo.
 
