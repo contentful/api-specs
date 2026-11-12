@@ -1,0 +1,479 @@
+openapi: 3.1.0
+info:
+  title: SCIM API
+  version: 0.0.1
+servers:
+  - url: 'https://api.contentful.com/scim/v2'
+    description: SCIM API server
+security:
+  - bearerAuth: []
+paths:
+  /organizations/{org_id}/Users/{user_id}:
+    get:
+      summary: Get a single user
+      tags:
+        - Users
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: ID of the SCIM User
+          schema:
+            type: string
+          example: 1xGZIRXr2WPnsLkKfREo0z
+      responses:
+        '200':
+          description: OK - Request successful
+          content:
+            application/scim+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                schemas:
+                  - 'urn:ietf:params:scim:schemas:core:2.0:User'
+                id: 1xGZIRXr2WPnsLkKfREo0z
+                meta:
+                  resourceType: User
+                  created: '2018-05-11T20:04:37Z'
+                  lastModified: '2019-05-11T20:04:37Z'
+                  location: 'https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Users/1xGZIRXr2WPnsLkKfREo0z'
+                userName: user@example.com
+                name:
+                  givenName: Kasia
+                  familyName: Kowalska
+                active: true
+                emails:
+                  - value: user@example.com
+                    type: work
+                    primary: true
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+    put:
+      summary: Update a single user with PUT
+      tags:
+        - Users
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: ID of the SCIM User
+          schema:
+            type: string
+          example: 1xGZIRXr2WPnsLkKfREo0z
+      requestBody:
+        required: true
+        content:
+          application/scim+json:
+            schema:
+              type: object
+              additionalProperties: {}
+            example:
+              schemas:
+                - 'urn:ietf:params:scim:schemas:core:2.0:User'
+              id: 1xGZIRXr2WPnsLkKfREo0z
+              meta:
+                resourceType: User
+                created: '2018-05-11T20:04:37Z'
+                lastModified: '2019-05-11T20:04:37Z'
+                location: 'https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Users/1xGZIRXr2WPnsLkKfREo0z'
+              userName: user@example.com
+              name:
+                givenName: Kasia
+                familyName: Kowalska
+              active: true
+              emails:
+                - value: user@example.com
+                  type: work
+                  primary: true
+      responses:
+        '200':
+          description: OK - Request successful
+          content:
+            application/scim+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                schemas:
+                  - 'urn:ietf:params:scim:schemas:core:2.0:User'
+                id: 1xGZIRXr2WPnsLkKfREo0z
+                meta:
+                  resourceType: User
+                  created: '2018-05-11T20:04:37Z'
+                  lastModified: '2019-05-11T20:04:37Z'
+                  location: 'https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Users/1xGZIRXr2WPnsLkKfREo0z'
+                userName: user@example.com
+                name:
+                  givenName: Kasia
+                  familyName: Kowalska
+                active: true
+                emails:
+                  - value: user@example.com
+                    type: work
+                    primary: true
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+    patch:
+      summary: Update a single user with PATCH
+      tags:
+        - Users
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: ID of the SCIM User
+          schema:
+            type: string
+          example: 1xGZIRXr2WPnsLkKfREo0z
+      requestBody:
+        required: true
+        content:
+          application/scim+json:
+            schema:
+              type: object
+              additionalProperties: {}
+            example:
+              schemas:
+                - 'urn:ietf:params:scim:api:messages:2.0:PatchOp'
+              Operations: []
+      responses:
+        '200':
+          description: OK - Request successful
+          content:
+            application/scim+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                schemas:
+                  - 'urn:ietf:params:scim:schemas:core:2.0:User'
+                id: 1xGZIRXr2WPnsLkKfREo0z
+                meta:
+                  resourceType: User
+                  created: '2018-05-11T20:04:37Z'
+                  lastModified: '2019-05-11T20:04:37Z'
+                  location: 'https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Users/1xGZIRXr2WPnsLkKfREo0z'
+                userName: user@example.com
+                name:
+                  givenName: Kasia
+                  familyName: Kowalska
+                active: true
+                emails:
+                  - value: user@example.com
+                    type: work
+                    primary: true
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+    delete:
+      summary: Delete a single user
+      tags:
+        - Users
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: ID of the SCIM User
+          schema:
+            type: string
+          example: 1xGZIRXr2WPnsLkKfREo0z
+      responses:
+        '204':
+          description: 'No Content - Request successful, no content returned'
+          content: {}
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /organizations/{org_id}/Users:
+    get:
+      summary: Get all users in the organization
+      tags:
+        - Users
+      responses:
+        '200':
+          description: OK - Request successful
+          content:
+            application/scim+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                schemas:
+                  - 'urn:ietf:params:scim:api:messages:2.0:ListResponse'
+                Resources:
+                  - schemas:
+                      - 'urn:ietf:params:scim:schemas:core:2.0:User'
+                    id: 1xGZIRXr2WPnsLkKfREo0z
+                    meta:
+                      resourceType: User
+                      created: '2018-05-11T20:04:37Z'
+                      lastModified: '2019-05-11T20:04:37Z'
+                      location: >-
+                        https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Users/1xGZIRXr2WPnsLkKfREo0z
+                    userName: user@example.com
+                    name:
+                      givenName: Kasia
+                      familyName: Kowalska
+                    active: true
+                    emails:
+                      - value: user@example.com
+                        type: work
+                        primary: true
+                totalResults: '0'
+                startIndex: '0'
+                itemsPerPage: '0'
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+    post:
+      summary: Create a user
+      tags:
+        - Users
+      requestBody:
+        required: true
+        content:
+          application/scim+json:
+            schema:
+              type: object
+              additionalProperties: {}
+            example:
+              schemas:
+                - 'urn:ietf:params:scim:schemas:core:2.0:User'
+              userName: user@example.com
+              name:
+                givenName: Kasia
+                familyName: Kowalska
+      responses:
+        '201':
+          description: Created - Resource created successfully
+          content:
+            application/scim+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                schemas:
+                  - 'urn:ietf:params:scim:schemas:core:2.0:User'
+                id: 1xGZIRXr2WPnsLkKfREo0z
+                meta:
+                  resourceType: User
+                  created: '2018-05-11T20:04:37Z'
+                  lastModified: '2019-05-11T20:04:37Z'
+                  location: 'https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Users/1xGZIRXr2WPnsLkKfREo0z'
+                userName: user@example.com
+                name:
+                  givenName: Kasia
+                  familyName: Kowalska
+                active: true
+                emails:
+                  - value: user@example.com
+                    type: work
+                    primary: true
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /organizations/{org_id}/Groups/{group_id}:
+    get:
+      summary: Get a single group
+      tags:
+        - Groups
+      parameters:
+        - name: group_id
+          in: path
+          required: true
+          description: ID of the Contentful team
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK - Request successful
+          content:
+            application/scim+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                schemas:
+                  - 'urn:ietf:params:scim:schemas:core:2.0:Group'
+                id: <group_id>
+                meta:
+                  resourceType: Group
+                  created: '2018-05-11T20:04:37Z'
+                  lastModified: '2019-05-11T20:04:37Z'
+                  location: 'https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Groups/<group_id>'
+                displayName: My Group
+                members:
+                  - value: '123'
+                    display: Kasia Kowalska
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+    patch:
+      summary: Update a single group
+      tags:
+        - Groups
+      parameters:
+        - name: group_id
+          in: path
+          required: true
+          description: ID of the Contentful team
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/scim+json:
+            schema:
+              type: object
+              additionalProperties: {}
+            example:
+              schemas:
+                - 'urn:ietf:params:scim:api:messages:2.0:PatchOp'
+              Operations:
+                - op: replace
+                  path: displayName
+                  value: My Group
+      responses:
+        '200':
+          description: OK - Request successful
+          content:
+            application/scim+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                schemas:
+                  - 'urn:ietf:params:scim:schemas:core:2.0:Group'
+                id: <group_id>
+                meta:
+                  resourceType: Group
+                  created: '2018-05-11T20:04:37Z'
+                  lastModified: '2019-05-11T20:04:37Z'
+                  location: 'https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Groups/<group_id>'
+                displayName: My Group
+                members:
+                  - value: '123'
+                    display: Kasia Kowalska
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+    delete:
+      summary: Delete a single group
+      tags:
+        - Groups
+      parameters:
+        - name: group_id
+          in: path
+          required: true
+          description: ID of the Contentful team
+          schema:
+            type: string
+      responses:
+        '204':
+          description: 'No Content - Request successful, no content returned'
+          content: {}
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /organizations/{org_id}/Groups:
+    get:
+      summary: Get all groups in the organization
+      tags:
+        - Groups
+      responses:
+        '200':
+          description: OK - Request successful
+          content:
+            application/scim+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                schemas:
+                  - 'urn:ietf:params:scim:api:messages:2.0:ListResponse'
+                Resources:
+                  - schemas:
+                      - 'urn:ietf:params:scim:schemas:core:2.0:Group'
+                    id: <group_id>
+                    meta:
+                      resourceType: Group
+                      created: '2018-05-11T20:04:37Z'
+                      lastModified: '2019-05-11T20:04:37Z'
+                      location: 'https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Groups/<group_id>'
+                    displayName: My Group
+                    members:
+                      - value: '123'
+                        display: Kasia Kowalska
+                totalResults: '0'
+                startIndex: '0'
+                itemsPerPage: '0'
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+    post:
+      summary: Create a group
+      tags:
+        - Groups
+      requestBody:
+        required: true
+        content:
+          application/scim+json:
+            schema:
+              type: object
+              additionalProperties: {}
+            example:
+              schemas:
+                - 'urn:ietf:params:scim:schemas:core:2.0:Group'
+              displayName: My Group
+              members:
+                - value: '123'
+                  display: Kasia Kowalska
+      responses:
+        '201':
+          description: Created - Resource created successfully
+          content:
+            application/scim+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                schemas:
+                  - 'urn:ietf:params:scim:schemas:core:2.0:Group'
+                id: <group_id>
+                meta:
+                  resourceType: Group
+                  created: '2018-05-11T20:04:37Z'
+                  lastModified: '2019-05-11T20:04:37Z'
+                  location: 'https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Groups/<group_id>'
+                displayName: My Group
+                members:
+                  - value: '123'
+                    display: Kasia Kowalska
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string

@@ -1,0 +1,2254 @@
+openapi: 3.1.0
+info:
+  title: User Management API
+  version: 0.0.1
+servers:
+  - url: 'https://api.contentful.com'
+    description: User Management API server
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+paths:
+  /organizations/{organization_id}/organization_memberships:
+    get:
+      summary: Get all organization memberships
+      tags:
+        - Organization Memberships
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: skip
+          in: query
+          description: Specify an offset to paginate through results
+          schema:
+            type: integer
+          example: 0
+        - name: limit
+          in: query
+          description: Specify the maximum number of results (max 100)
+          schema:
+            type: integer
+          example: 25
+        - name: order
+          in: query
+          description: Specify sort order of result set
+          schema:
+            type: string
+            enum: ["role", "sys.createdAt", "sys.lastActiveAt", "sys.user.firstName", "sys.user.lastName", "sys.user.email"]
+          example: "sys.createdAt"
+        - name: include
+          in: query
+          description: Specify linked resources to include in response
+          schema:
+            type: string
+            enum: ["sys.user", "sys.createdBy", "sys.updatedBy"]
+          example: "sys.user"
+        - name: query
+          in: query
+          description: Full-text search across multiple attributes
+          schema:
+            type: string
+          example: "john"
+        - name: role
+          in: query
+          description: Filter by organization role
+          schema:
+            type: string
+            enum: ["owner", "admin", "developer", "member"]
+          example: "admin"
+        - name: sys.status
+          in: query
+          description: Filter by membership status
+          schema:
+            type: string
+            enum: ["pending", "active"]
+          example: "active"
+      responses:
+        '200':
+          description: OK - Paginated list of organization memberships
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                total: 1
+                limit: 25
+                skip: 0
+                sys:
+                  type: "Array"
+                items:
+                  - sys:
+                      type: "OrganizationMembership"
+                      id: "0xWanD4AZI2AR35wW9q51n"
+                      version: 0
+                      createdAt: "2015-05-18T11:29:46.809Z"
+                      updatedAt: "2015-05-18T11:29:46.809Z"
+                      lastActiveAt: null
+                      status: "active"
+                      sso: null
+                      user:
+                        sys:
+                          type: "Link"
+                          linkType: "User"
+                          id: "7BslKh9TdKGOK41VmLDjFZ"
+                      updatedBy:
+                        sys:
+                          type: "Link"
+                          linkType: "User"
+                          id: "7BslKh9TdKGOK41VmLDjFZ"
+                      createdBy:
+                        sys:
+                          type: "Link"
+                          linkType: "User"
+                          id: "7BslKh9TdKGOK41VmLDjFZ"
+                    role: "admin"
+                    isExemptFromRestrictedMode: true
+
+  /organizations/{organization_id}/organization_memberships/{organization_membership_id}:
+    get:
+      summary: Get a single organization membership
+      tags:
+        - Organization Memberships
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: organization_membership_id
+          in: path
+          required: true
+          description: The organization membership ID
+          schema:
+            type: string
+          example: "0xWanD4AZI2AR35wW9q51n"
+      responses:
+        '200':
+          description: OK - Organization membership details
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: "OrganizationMembership"
+                  id: "0xWanD4AZI2AR35wW9q51n"
+                  version: 0
+                  status: "active"
+                  createdAt: "2015-05-18T11:29:46.809Z"
+                  updatedAt: "2015-05-18T11:29:46.809Z"
+                  lastActiveAt: "2015-05-18T11:29:46.809Z"
+                  user:
+                    sys:
+                      type: "Link"
+                      linkType: "User"
+                      id: "7BslKh9TdKGOK41VmLDjFZ"
+                  updatedBy:
+                    sys:
+                      type: "Link"
+                      linkType: "User"
+                      id: "7BslKh9TdKGOK41VmLDjFZ"
+                  createdBy:
+                    sys:
+                      type: "Link"
+                      linkType: "User"
+                      id: "7BslKh9TdKGOK41VmLDjFZ"
+                  sso:
+                    isExemptFromRestrictedMode: false
+                    lastSignInAt: "2018-09-18T11:29:46.809Z"
+                    exemptionReasons: []
+                role: "admin"
+
+    put:
+      summary: Update a single organization membership
+      tags:
+        - Organization Memberships
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: organization_membership_id
+          in: path
+          required: true
+          description: The organization membership ID
+          schema:
+            type: string
+          example: "0xWanD4AZI2AR35wW9q51n"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+            example:
+              role: "admin"
+      responses:
+        '200':
+          description: OK - Updated organization membership
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: "OrganizationMembership"
+                  id: "0xWanD4AZI2AR35wW9q51n"
+                  version: 0
+                  createdAt: "2015-05-18T11:29:46.809Z"
+                  updatedAt: "2015-05-18T11:29:46.809Z"
+                  lastActiveAt: null
+                  status: "active"
+                  sso: null
+                  user:
+                    sys:
+                      type: "Link"
+                      linkType: "User"
+                      id: "7BslKh9TdKGOK41VmLDjFZ"
+                role: "admin"
+
+    delete:
+      summary: Delete a single organization membership
+      tags:
+        - Organization Memberships
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: organization_membership_id
+          in: path
+          required: true
+          description: The organization membership ID
+          schema:
+            type: string
+          example: "0xWanD4AZI2AR35wW9q51n"
+      responses:
+        '204':
+          description: No Content - Organization membership deleted successfully
+
+  /organizations/{organization_id}/invitations:
+    post:
+      summary: Create an invitation
+      tags:
+        - Invitations
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+            example:
+              email: "user@example.com"
+              firstName: "John"
+              lastName: "Doe"
+              role: "member"
+      responses:
+        '201':
+          description: Created - Invitation created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  id: "aasfdsgfesagrwg32ggs"
+                  type: "Invitation"
+                  status: "open"
+                  organizationMembership:
+                    sys:
+                      type: "Link"
+                      linkType: "OrganizationMembership"
+                      id: "65jhgf45jrt8j945j89gt"
+                  createdAt: "2019-01-15T08:03:16.007Z"
+                  updatedAt: "2019-01-15T08:03:16.007Z"
+                  createdBy:
+                    sys:
+                      type: "Link"
+                      linkType: "User"
+                      id: "dsf4tgfd43gf4t3g4"
+                  user: null
+                  invitationUrl: "https://be.contentful.com/invitations/aasfdsgfesagrwg32ggs?token=xyzpdq"
+
+  /organizations/{organization_id}/invitations/{invitation_id}:
+    get:
+      summary: Get a single invitation
+      tags:
+        - Invitations
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: invitation_id
+          in: path
+          required: true
+          description: The invitation ID
+          schema:
+            type: string
+          example: "aasfdsgfesagrwg32ggs"
+      responses:
+        '200':
+          description: OK - Invitation details
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  id: "aasfdsgfesagrwg32ggs"
+                  type: "Invitation"
+                  status: "open"
+                  organizationMembership:
+                    sys:
+                      type: "Link"
+                      linkType: "OrganizationMembership"
+                      id: "65jhgf45jrt8j945j89gt"
+                  createdAt: "2019-01-15T08:03:16.007Z"
+                  updatedAt: "2019-01-15T08:03:16.007Z"
+                  createdBy:
+                    sys:
+                      type: "Link"
+                      linkType: "User"
+                      id: "dsf4tgfd43gf4t3g4"
+                  user: null
+                  invitationUrl: ""
+
+  /organizations/{organization_id}/teams:
+    get:
+      summary: Get all teams for an organization
+      tags:
+        - Teams
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: skip
+          in: query
+          description: Specify an offset to paginate through results
+          schema:
+            type: integer
+          example: 0
+        - name: limit
+          in: query
+          description: Specify the maximum number of results
+          schema:
+            type: integer
+          example: 25
+      responses:
+        '200':
+          description: OK - Paginated list of teams
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                total: 1
+                limit: 25
+                skip: 0
+                sys:
+                  type: "Array"
+                items:
+                  - name: "Home Department"
+                    description: "Furniture and accessories"
+                    sys:
+                      id: "2v0NGpymMx5dc1sWjtiarg"
+                      type: "Team"
+                      organization:
+                        sys:
+                          type: "Link"
+                          linkType: "Organization"
+                          id: "4EJGvuLTBUMG2A6wS8gfAS"
+                      createdAt: "2373-05-20T00:50:57.521Z"
+                      updatedAt: "3882-12-12T21:02:17.948Z"
+                      createdBy:
+                        sys:
+                          type: "Link"
+                          linkType: "User"
+                          id: "6i4t6xastbPBhgW7xDtpPH"
+                      updatedBy:
+                        sys:
+                          type: "Link"
+                          linkType: "User"
+                          id: "4RP9VsYx86a44lASXtinmi"
+                      memberCount: 0
+
+    post:
+      summary: Create a team
+      tags:
+        - Teams
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+            example:
+              name: "Project Editors"
+              description: ""
+      responses:
+        '201':
+          description: Created - Team created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                name: "Project Editors"
+                description: ""
+                sys:
+                  id: "7BslKh9TdKGOK41VmLDjFZ"
+                  type: "Team"
+                  organization:
+                    sys:
+                      type: "Link"
+                      linkType: "Organization"
+                      id: "4EJGvuLTBUMG2A6wS8gfAS"
+                  createdAt: "4723-11-14T02:01:24.016Z"
+                  updatedAt: "5087-06-17T18:24:44.837Z"
+                  updatedBy:
+                    sys:
+                      type: "Link"
+                      linkType: "User"
+                      id: "7BslKh9TdKGOK41VmLDjFZ"
+                  createdBy:
+                    sys:
+                      type: "Link"
+                      linkType: "User"
+                      id: "7BslKh9TdKGOK41VmLDjFZ"
+                  memberCount: 0
+
+  /spaces/{space_id}/teams:
+    get:
+      summary: Get all teams for a space
+      tags:
+        - Teams
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: The space ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr"
+        - name: skip
+          in: query
+          description: Specify an offset to paginate through results
+          schema:
+            type: integer
+          example: 0
+        - name: limit
+          in: query
+          description: Specify the maximum number of results
+          schema:
+            type: integer
+          example: 25
+      responses:
+        '200':
+          description: OK - Paginated list of teams in space
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                total: 1
+                limit: 25
+                skip: 0
+                sys:
+                  type: "Array"
+                items:
+                  - name: "Home Department"
+                    description: "Furniture and accessories"
+                    sys:
+                      id: "2v0NGpymMx5dc1sWjtiarg"
+                      type: "Team"
+                      organization:
+                        sys:
+                          type: "Link"
+                          linkType: "Organization"
+                          id: "4EJGvuLTBUMG2A6wS8gfAS"
+                      createdAt: "2373-05-20T00:50:57.521Z"
+                      updatedAt: "3882-12-12T21:02:17.948Z"
+                      memberCount: 0
+
+  /organizations/{organization_id}/teams/{team_id}:
+    get:
+      summary: Get a single team
+      tags:
+        - Teams
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: team_id
+          in: path
+          required: true
+          description: The team ID
+          schema:
+            type: string
+          example: "2v0NGpymMx5dc1sWjtiarg"
+      responses:
+        '200':
+          description: OK - Team details
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                name: "Home Department"
+                description: "Furniture and accessories"
+                sys:
+                  id: "2v0NGpymMx5dc1sWjtiarg"
+                  type: "Team"
+                  organization:
+                    sys:
+                      type: "Link"
+                      linkType: "Organization"
+                      id: "4EJGvuLTBUMG2A6wS8gfAS"
+                  createdAt: "2373-05-20T00:50:57.521Z"
+                  updatedAt: "3882-12-12T21:02:17.948Z"
+                  createdBy:
+                    sys:
+                      type: "Link"
+                      linkType: "User"
+                      id: "6i4t6xastbPBhgW7xDtpPH"
+                  updatedBy:
+                    sys:
+                      type: "Link"
+                      linkType: "User"
+                      id: "4RP9VsYx86a44lASXtinmi"
+                  memberCount: 0
+
+    put:
+      summary: Update a single team
+      tags:
+        - Teams
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: team_id
+          in: path
+          required: true
+          description: The team ID
+          schema:
+            type: string
+          example: "2v0NGpymMx5dc1sWjtiarg"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+            example:
+              name: "Updated Team Name"
+              description: "Updated description"
+      responses:
+        '200':
+          description: OK - Updated team
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                name: "Updated Team Name"
+                description: "Updated description"
+                sys:
+                  id: "7BslKh9TdKGOK41VmLDjFZ"
+                  type: "Team"
+                  organization:
+                    sys:
+                      type: "Link"
+                      linkType: "Organization"
+                      id: "4EJGvuLTBUMG2A6wS8gfAS"
+                  createdAt: "4723-11-14T02:01:24.016Z"
+                  updatedAt: "5087-06-17T18:24:44.837Z"
+                  memberCount: 0
+
+    delete:
+      summary: Delete a single team
+      tags:
+        - Teams
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: team_id
+          in: path
+          required: true
+          description: The team ID
+          schema:
+            type: string
+          example: "2v0NGpymMx5dc1sWjtiarg"
+      responses:
+        '204':
+          description: No Content - Team deleted successfully
+
+  /organizations/{organization_id}/teams/{team_id}/team_memberships:
+    get:
+      summary: Get all team memberships in a team
+      tags:
+        - Team Memberships
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: team_id
+          in: path
+          required: true
+          description: The team ID
+          schema:
+            type: string
+          example: "2v0NGpymMx5dc1sWjtiarg"
+        - name: skip
+          in: query
+          description: Specify an offset to paginate through results
+          schema:
+            type: integer
+          example: 0
+        - name: limit
+          in: query
+          description: Specify the maximum number of results
+          schema:
+            type: integer
+          example: 25
+        - name: order
+          in: query
+          description: Specify sort order of result set
+          schema:
+            type: string
+            enum: ["sys.createdAt", "sys.updatedAt"]
+          example: "sys.createdAt"
+        - name: include
+          in: query
+          description: Specify linked resources to include in response
+          schema:
+            type: string
+            enum: ["sys.createdBy", "sys.updatedBy", "sys.organizationMembership", "sys.user"]
+          example: "sys.user"
+      responses:
+        '200':
+          description: OK - Paginated list of team memberships
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                total: 1
+                limit: 25
+                skip: 0
+                sys:
+                  type: "Array"
+                items:
+                  - sys:
+                      type: "TeamMembership"
+                      id: "5xKNPxTNPnKr8JHNHYbQeC"
+                      organization:
+                        sys:
+                          type: "Link"
+                          linkType: "Organization"
+                          id: "4EJGvuLTBUMG2A6wS8gfAS"
+                      team:
+                        sys:
+                          type: "Link"
+                          linkType: "Organization"
+                          id: "4E6i5or8iabA6wS8gfASfa"
+                      createdAt: "4511-01-18T05:03:01.695Z"
+                      updatedAt: "4203-08-22T19:00:01.887Z"
+                      organizationMembership:
+                        sys:
+                          type: "Link"
+                          linkType: "OrganizationMembership"
+                          id: "1UeTxCQ2SDqNgnE5zBvruF"
+                      user:
+                        sys:
+                          type: "Link"
+                          linkType: "User"
+                          id: "1VVPdngQPz6Qo5Qbba4zzY"
+
+    post:
+      summary: Create a team membership
+      tags:
+        - Team Memberships
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: team_id
+          in: path
+          required: true
+          description: The team ID
+          schema:
+            type: string
+          example: "2v0NGpymMx5dc1sWjtiarg"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+            example:
+              organizationMembershipId: "2J75WDB0QSfoBCn2IYTXzm"
+      responses:
+        '201':
+          description: Created - Team membership created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: "TeamMembership"
+                  id: "5sjDwHAf1FRG65kPCwgzxc"
+                  organization:
+                    sys:
+                      type: "Link"
+                      linkType: "Organization"
+                      id: "4EJGvuLTBUMG2A6wS8gfAS"
+                  team:
+                    sys:
+                      type: "Link"
+                      linkType: "Organization"
+                      id: "OpTgoCqMTwTBUMG2A6w7Jg"
+                  createdAt: "4471-03-29T09:18:21.619Z"
+                  updatedAt: "4034-04-24T14:33:27.720Z"
+                  organizationMembership:
+                    sys:
+                      type: "Link"
+                      linkType: "OrganizationMembership"
+                      id: "2J75WDB0QSfoBCn2IYTXzm"
+                  user:
+                    sys:
+                      type: "Link"
+                      linkType: "User"
+                      id: "3sTeMpHKBy4Yycw6xmki6W"
+
+  /organizations/{organization_id}/team_memberships:
+    get:
+      summary: Get all team memberships in an organization
+      tags:
+        - Team Memberships
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: skip
+          in: query
+          description: Specify an offset to paginate through results
+          schema:
+            type: integer
+          example: 0
+        - name: limit
+          in: query
+          description: Specify the maximum number of results
+          schema:
+            type: integer
+          example: 25
+        - name: order
+          in: query
+          description: Specify sort order of result set
+          schema:
+            type: string
+            enum: ["sys.createdAt", "sys.updatedAt"]
+          example: "sys.createdAt"
+        - name: include
+          in: query
+          description: Specify linked resources to include in response
+          schema:
+            type: string
+            enum: ["sys.team"]
+          example: "sys.team"
+        - name: sys.organizationMembership.sys.id
+          in: query
+          description: Filter by organization membership ID
+          schema:
+            type: string
+          example: "1UeTxCQ2SDqNgnE5zBvruF"
+      responses:
+        '200':
+          description: OK - Paginated list of team memberships across the organization
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                total: 1
+                limit: 25
+                skip: 0
+                sys:
+                  type: "Array"
+                items:
+                  - sys:
+                      type: "TeamMembership"
+                      id: "5xKNPxTNPnKr8JHNHYbQeC"
+                      organization:
+                        sys:
+                          type: "Link"
+                          linkType: "Organization"
+                          id: "4EJGvuLTBUMG2A6wS8gfAS"
+                      team:
+                        sys:
+                          type: "Link"
+                          linkType: "Organization"
+                          id: "4E6i5or8iabA6wS8gfASfa"
+                      createdAt: "4511-01-18T05:03:01.695Z"
+                      updatedAt: "4203-08-22T19:00:01.887Z"
+
+  /organizations/{organization_id}/teams/{team_id}/team_memberships/{team_membership_id}:
+    get:
+      summary: Get a single team membership
+      tags:
+        - Team Memberships
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: team_id
+          in: path
+          required: true
+          description: The team ID
+          schema:
+            type: string
+          example: "2v0NGpymMx5dc1sWjtiarg"
+        - name: team_membership_id
+          in: path
+          required: true
+          description: The team membership ID
+          schema:
+            type: string
+          example: "5xKNPxTNPnKr8JHNHYbQeC"
+      responses:
+        '200':
+          description: OK - Team membership details
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: "TeamMembership"
+                  id: "5xKNPxTNPnKr8JHNHYbQeC"
+                  organization:
+                    sys:
+                      type: "Link"
+                      linkType: "Organization"
+                      id: "4EJGvuLTBUMG2A6wS8gfAS"
+                  team:
+                    sys:
+                      type: "Link"
+                      linkType: "Organization"
+                      id: "OpTgoCqMTwTBUMG2A6w7Jg"
+                  createdAt: "4511-01-18T05:03:01.695Z"
+                  updatedAt: "4203-08-22T19:00:01.887Z"
+                  organizationMembership:
+                    sys:
+                      type: "Link"
+                      linkType: "OrganizationMembership"
+                      id: "1UeTxCQ2SDqNgnE5zBvruF"
+                  user:
+                    sys:
+                      type: "Link"
+                      linkType: "User"
+                      id: "1VVPdngQPz6Qo5Qbba4zzY"
+
+    delete:
+      summary: Delete a single team membership
+      tags:
+        - Team Memberships
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: team_id
+          in: path
+          required: true
+          description: The team ID
+          schema:
+            type: string
+          example: "2v0NGpymMx5dc1sWjtiarg"
+        - name: team_membership_id
+          in: path
+          required: true
+          description: The team membership ID
+          schema:
+            type: string
+          example: "5xKNPxTNPnKr8JHNHYbQeC"
+      responses:
+        '204':
+          description: No Content - Team membership deleted successfully
+
+  /spaces/{space_id}/space_memberships:
+    get:
+      summary: Get all space memberships in a space
+      tags:
+        - Space Memberships
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: The space ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr"
+        - name: skip
+          in: query
+          description: Specify an offset to paginate through results
+          schema:
+            type: integer
+          example: 0
+        - name: limit
+          in: query
+          description: Specify the maximum number of results
+          schema:
+            type: integer
+          example: 25
+        - name: include
+          in: query
+          description: Specify linked resources to include in response
+          schema:
+            type: string
+            enum: ["sys.user"]
+          example: "sys.user"
+      responses:
+        '200':
+          description: OK - Paginated list of space memberships
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                total: 1
+                limit: 25
+                skip: 0
+                sys:
+                  type: "Array"
+                items:
+                  - admin: false
+                    sys:
+                      type: "SpaceMembership"
+                      id: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
+                      version: 0
+                      createdAt: "2013-04-11T20:04:37Z"
+                      updatedAt: "2014-05-11T20:04:37Z"
+                      space:
+                        sys:
+                          type: "Link"
+                          linkType: "Space"
+                          id: "jn066pnp3hgr"
+                      user:
+                        sys:
+                          type: "Link"
+                          linkType: "User"
+                          id: "7uqvFPPLzgtVaezGvjA9U6"
+                    roles:
+                      - sys:
+                          type: "Link"
+                          linkType: "Role"
+                          id: "1ElgCn1mi1UHSBLTP2v4TD"
+
+    post:
+      summary: Create a space membership
+      tags:
+        - Space Memberships
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: The space ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+            example:
+              admin: false
+              roles:
+                - sys:
+                    type: "Link"
+                    linkType: "Role"
+                    id: "1ElgCn1mi1UHSBLTP2v4TD"
+              email: "user@example.com"
+      responses:
+        '201':
+          description: Created - Space membership created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                admin: false
+                sys:
+                  type: "SpaceMembership"
+                  id: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
+                  version: 0
+                  createdAt: "2013-04-11T20:04:37Z"
+                  updatedAt: "2013-04-11T20:04:37Z"
+                  space:
+                    sys:
+                      type: "Link"
+                      linkType: "Space"
+                      id: "jn066pnp3hgr"
+                  user:
+                    sys:
+                      type: "Link"
+                      linkType: "User"
+                      id: "7uqvFPPLzgtVaezGvjA9U6"
+                roles:
+                  - sys:
+                      type: "Link"
+                      linkType: "Role"
+                      id: "1ElgCn1mi1UHSBLTP2v4TD"
+
+  /organizations/{organization_id}/space_memberships:
+    get:
+      summary: Get all space memberships in an organization
+      tags:
+        - Space Memberships
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: skip
+          in: query
+          description: Specify an offset to paginate through results
+          schema:
+            type: integer
+          example: 0
+        - name: limit
+          in: query
+          description: Specify the maximum number of results
+          schema:
+            type: integer
+          example: 25
+        - name: order
+          in: query
+          description: Specify sort order of result set
+          schema:
+            type: string
+            enum: ["sys.createdAt", "sys.user.firstName", "sys.user.lastName", "sys.user.email"]
+          example: "sys.createdAt"
+        - name: include
+          in: query
+          description: Specify linked resources to include in response
+          schema:
+            type: string
+            enum: ["roles", "sys.user", "sys.createdBy", "sys.updatedBy", "sys.space"]
+          example: "sys.user"
+        - name: query
+          in: query
+          description: Full-text search across multiple attributes
+          schema:
+            type: string
+          example: "john"
+        - name: admin
+          in: query
+          description: Filter by admin status
+          schema:
+            type: boolean
+          example: false
+        - name: roles.sys.id
+          in: query
+          description: Filter by role ID
+          schema:
+            type: string
+          example: "1ElgCn1mi1UHSBLTP2v4TD"
+        - name: sys.space.sys.id
+          in: query
+          description: Filter by space ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr"
+      responses:
+        '200':
+          description: OK - Paginated list of space memberships across the organization
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                total: 1
+                limit: 25
+                skip: 0
+                sys:
+                  type: "Array"
+                items:
+                  - admin: false
+                    sys:
+                      type: "SpaceMembership"
+                      id: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
+                      version: 0
+                      createdAt: "2013-04-11T20:04:37Z"
+                      updatedAt: "2014-05-11T20:04:37Z"
+                      space:
+                        sys:
+                          type: "Link"
+                          linkType: "Space"
+                          id: "jn066pnp3hgr"
+                      user:
+                        sys:
+                          type: "Link"
+                          linkType: "User"
+                          id: "7uqvFPPLzgtVaezGvjA9U6"
+                    roles:
+                      - sys:
+                          type: "Link"
+                          linkType: "Role"
+                          id: "1ElgCn1mi1UHSBLTP2v4TD"
+
+  /spaces/{space_id}/space_memberships/{space_membership_id}:
+    get:
+      summary: Get a single space membership (space-scoped)
+      tags:
+        - Space Memberships
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: The space ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr"
+        - name: space_membership_id
+          in: path
+          required: true
+          description: The space membership ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
+      responses:
+        '200':
+          description: OK - Space membership details
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                admin: false
+                sys:
+                  type: "SpaceMembership"
+                  id: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
+                  version: 0
+                  createdAt: "2013-04-11T20:04:37Z"
+                  updatedAt: "2014-05-11T20:04:37Z"
+                  space:
+                    sys:
+                      type: "Link"
+                      linkType: "Space"
+                      id: "jn066pnp3hgr"
+                  user:
+                    sys:
+                      type: "Link"
+                      linkType: "User"
+                      id: "7uqvFPPLzgtVaezGvjA9U6"
+                roles:
+                  - sys:
+                      type: "Link"
+                      linkType: "Role"
+                      id: "1ElgCn1mi1UHSBLTP2v4TD"
+
+    put:
+      summary: Update a space membership
+      tags:
+        - Space Memberships
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: The space ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr"
+        - name: space_membership_id
+          in: path
+          required: true
+          description: The space membership ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+            example:
+              admin: false
+              roles:
+                - sys:
+                    type: "Link"
+                    linkType: "Role"
+                    id: "1ElgCn1mi1UHSBLTP2v4TD"
+              email: "user@example.com"
+      responses:
+        '200':
+          description: OK - Updated space membership
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                admin: false
+                sys:
+                  type: "SpaceMembership"
+                  id: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
+                  version: 0
+                  createdAt: "2013-04-11T20:04:37Z"
+                  updatedAt: "2014-05-11T20:04:37Z"
+                  space:
+                    sys:
+                      type: "Link"
+                      linkType: "Space"
+                      id: "jn066pnp3hgr"
+                  user:
+                    sys:
+                      type: "Link"
+                      linkType: "User"
+                      id: "7uqvFPPLzgtVaezGvjA9U6"
+                roles:
+                  - sys:
+                      type: "Link"
+                      linkType: "Role"
+                      id: "1ElgCn1mi1UHSBLTP2v4TD"
+
+    delete:
+      summary: Delete a space membership
+      tags:
+        - Space Memberships
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: The space ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr"
+        - name: space_membership_id
+          in: path
+          required: true
+          description: The space membership ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
+      responses:
+        '204':
+          description: No Content - Space membership deleted successfully
+
+  /organizations/{organization_id}/space_memberships/{space_membership_id}:
+    get:
+      summary: Get a single space membership (organization-scoped)
+      tags:
+        - Space Memberships
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: space_membership_id
+          in: path
+          required: true
+          description: The space membership ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
+      responses:
+        '200':
+          description: OK - Space membership details
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                admin: false
+                sys:
+                  type: "SpaceMembership"
+                  id: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
+                  version: 0
+                  createdAt: "2013-04-11T20:04:37Z"
+                  updatedAt: "2014-05-11T20:04:37Z"
+                  space:
+                    sys:
+                      type: "Link"
+                      linkType: "Space"
+                      id: "jn066pnp3hgr"
+                  user:
+                    sys:
+                      type: "Link"
+                      linkType: "User"
+                      id: "7uqvFPPLzgtVaezGvjA9U6"
+                roles:
+                  - sys:
+                      type: "Link"
+                      linkType: "Role"
+                      id: "1ElgCn1mi1UHSBLTP2v4TD"
+
+  /spaces/{space_id}/team_space_memberships:
+    get:
+      summary: Get all team space memberships in a space
+      tags:
+        - Team Space Memberships
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: The space ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr"
+        - name: skip
+          in: query
+          description: Specify an offset to paginate through results
+          schema:
+            type: integer
+          example: 0
+        - name: limit
+          in: query
+          description: Specify the maximum number of results
+          schema:
+            type: integer
+          example: 25
+        - name: order
+          in: query
+          description: Specify sort order of result set
+          schema:
+            type: string
+            enum: ["sys.updatedAt", "sys.createdAt"]
+          example: "sys.createdAt"
+        - name: include
+          in: query
+          description: Specify linked resources to include in response
+          schema:
+            type: string
+            enum: ["roles", "sys.team"]
+          example: "sys.team"
+        - name: sys.id
+          in: query
+          description: Filter by team space membership ID
+          schema:
+            type: string
+          example: "0xWanD4AZI2AR35wW9q51n"
+      responses:
+        '200':
+          description: OK - Paginated list of team space memberships
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                total: 1
+                limit: 25
+                skip: 0
+                sys:
+                  type: "Array"
+                items:
+                  - sys:
+                      type: "TeamSpaceMembership"
+                      id: "0xWanD4AZI2AR35wW9q51n"
+                      version: 0
+                      createdAt: "2015-05-18T11:29:46.809Z"
+                      updatedAt: "2015-05-18T11:29:46.809Z"
+                      team:
+                        sys:
+                          type: "Link"
+                          linkType: "Team"
+                          id: "7BslKh9TdKGOK41VmLDjFZ"
+                      space:
+                        sys:
+                          type: "Link"
+                          linkType: "Space"
+                          id: "jn066pnp3hgr"
+                    admin: false
+                    roles:
+                      - sys:
+                          type: "Link"
+                          linkType: "Role"
+                          id: "1ElgCn1mi1UHSBLTP2v4TD"
+
+    post:
+      summary: Create a team space membership
+      tags:
+        - Team Space Memberships
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: The space ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr"
+        - name: X-Contentful-Team
+          in: header
+          required: true
+          description: The ID of the team for this membership
+          schema:
+            type: string
+          example: "7BslKh9TdKGOK41VmLDjFZ"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+            example:
+              admin: false
+              roles:
+                - sys:
+                    type: "Link"
+                    linkType: "Role"
+                    id: "1ElgCn1mi1UHSBLTP2v4TD"
+      responses:
+        '201':
+          description: Created - Team space membership created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: "TeamSpaceMembership"
+                  id: "0xWanD4AZI2AR35wW9q51n"
+                  version: 0
+                  createdAt: "2015-05-18T11:29:46.809Z"
+                  updatedAt: "2015-05-18T11:29:46.809Z"
+                  team:
+                    sys:
+                      type: "Link"
+                      linkType: "Team"
+                      id: "7BslKh9TdKGOK41VmLDjFZ"
+                  space:
+                    sys:
+                      type: "Link"
+                      linkType: "Space"
+                      id: "jn066pnp3hgr"
+                admin: false
+                roles:
+                  - sys:
+                      type: "Link"
+                      linkType: "Role"
+                      id: "1ElgCn1mi1UHSBLTP2v4TD"
+
+  /organizations/{organization_id}/team_space_memberships:
+    get:
+      summary: Get all team space memberships in an organization
+      tags:
+        - Team Space Memberships
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: skip
+          in: query
+          description: Specify an offset to paginate through results
+          schema:
+            type: integer
+          example: 0
+        - name: limit
+          in: query
+          description: Specify the maximum number of results
+          schema:
+            type: integer
+          example: 25
+        - name: order
+          in: query
+          description: Specify sort order of result set
+          schema:
+            type: string
+            enum: ["sys.updatedAt", "sys.createdAt"]
+          example: "sys.createdAt"
+        - name: include
+          in: query
+          description: Specify linked resources to include in response
+          schema:
+            type: string
+            enum: ["roles", "sys.createdBy", "sys.updatedBy", "sys.space", "sys.team"]
+          example: "sys.team"
+        - name: roles.name
+          in: query
+          description: Filter by role name
+          schema:
+            type: string
+          example: "Editor"
+        - name: sys.team.sys.id
+          in: query
+          description: Filter by team ID
+          schema:
+            type: string
+          example: "7BslKh9TdKGOK41VmLDjFZ"
+        - name: sys.space.sys.id
+          in: query
+          description: Filter by space ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr"
+      responses:
+        '200':
+          description: OK - Paginated list of team space memberships across the organization
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                total: 1
+                limit: 25
+                skip: 0
+                sys:
+                  type: "Array"
+                items:
+                  - sys:
+                      type: "TeamSpaceMembership"
+                      id: "0xWanD4AZI2AR35wW9q51n"
+                      version: 0
+                      createdAt: "2015-05-18T11:29:46.809Z"
+                      updatedAt: "2015-05-18T11:29:46.809Z"
+                      team:
+                        sys:
+                          type: "Link"
+                          linkType: "Team"
+                          id: "7BslKh9TdKGOK41VmLDjFZ"
+                      space:
+                        sys:
+                          type: "Link"
+                          linkType: "Space"
+                          id: "jn066pnp3hgr"
+                    admin: false
+                    roles:
+                      - sys:
+                          type: "Link"
+                          linkType: "Role"
+                          id: "1ElgCn1mi1UHSBLTP2v4TD"
+
+  /spaces/{space_id}/team_space_memberships/{team_space_membership_id}:
+    get:
+      summary: Get a single team space membership (space-scoped)
+      tags:
+        - Team Space Memberships
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: The space ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr"
+        - name: team_space_membership_id
+          in: path
+          required: true
+          description: The team space membership ID
+          schema:
+            type: string
+          example: "0xWanD4AZI2AR35wW9q51n"
+      responses:
+        '200':
+          description: OK - Team space membership details
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: "TeamSpaceMembership"
+                  id: "0xWanD4AZI2AR35wW9q51n"
+                  version: 0
+                  createdAt: "2015-05-18T11:29:46.809Z"
+                  updatedAt: "2015-05-18T11:29:46.809Z"
+                  team:
+                    sys:
+                      type: "Link"
+                      linkType: "Team"
+                      id: "7BslKh9TdKGOK41VmLDjFZ"
+                  space:
+                    sys:
+                      type: "Link"
+                      linkType: "Space"
+                      id: "jn066pnp3hgr"
+                admin: false
+                roles:
+                  - sys:
+                      type: "Link"
+                      linkType: "Role"
+                      id: "1ElgCn1mi1UHSBLTP2v4TD"
+
+    put:
+      summary: Update a team space membership
+      tags:
+        - Team Space Memberships
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: The space ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr"
+        - name: team_space_membership_id
+          in: path
+          required: true
+          description: The team space membership ID
+          schema:
+            type: string
+          example: "0xWanD4AZI2AR35wW9q51n"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+            example:
+              admin: false
+              roles:
+                - sys:
+                    type: "Link"
+                    linkType: "Role"
+                    id: "1ElgCn1mi1UHSBLTP2v4TD"
+                - sys:
+                    type: "Link"
+                    linkType: "Role"
+                    id: "54gtw51mi1UHSBLTP2v4TD"
+      responses:
+        '200':
+          description: OK - Updated team space membership
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: "TeamSpaceMembership"
+                  id: "362gCn1mi1UHSBLTP2v4TD"
+                  version: 0
+                  createdAt: "3899-05-25T21:00:34.690Z"
+                  updatedAt: "3089-09-11T13:51:59.504Z"
+                  team:
+                    sys:
+                      type: "Link"
+                      linkType: "Team"
+                      id: "gCn1mi1El1UHSBLTP2v4TD"
+                  space:
+                    sys:
+                      type: "Link"
+                      linkType: "Space"
+                      id: "5ae45h2qifno"
+                admin: false
+                roles:
+                  - sys:
+                      type: "Link"
+                      linkType: "Role"
+                      id: "1ElgCn1mi1UHSBLTP2v4TD"
+                  - sys:
+                      type: "Link"
+                      linkType: "Role"
+                      id: "54gtw51mi1UHSBLTP2v4TD"
+
+    delete:
+      summary: Delete a team space membership
+      tags:
+        - Team Space Memberships
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: The space ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr"
+        - name: team_space_membership_id
+          in: path
+          required: true
+          description: The team space membership ID
+          schema:
+            type: string
+          example: "0xWanD4AZI2AR35wW9q51n"
+      responses:
+        '204':
+          description: No Content - Team space membership deleted successfully
+
+  /organizations/{organization_id}/team_space_memberships/{team_space_membership_id}:
+    get:
+      summary: Get a single team space membership (organization-scoped)
+      tags:
+        - Team Space Memberships
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: team_space_membership_id
+          in: path
+          required: true
+          description: The team space membership ID
+          schema:
+            type: string
+          example: "0xWanD4AZI2AR35wW9q51n"
+      responses:
+        '200':
+          description: OK - Team space membership details
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: "TeamSpaceMembership"
+                  id: "0xWanD4AZI2AR35wW9q51n"
+                  version: 0
+                  createdAt: "2015-05-18T11:29:46.809Z"
+                  updatedAt: "2015-05-18T11:29:46.809Z"
+                  team:
+                    sys:
+                      type: "Link"
+                      linkType: "Team"
+                      id: "7BslKh9TdKGOK41VmLDjFZ"
+                  space:
+                    sys:
+                      type: "Link"
+                      linkType: "Space"
+                      id: "jn066pnp3hgr"
+                admin: false
+                roles:
+                  - sys:
+                      type: "Link"
+                      linkType: "Role"
+                      id: "1ElgCn1mi1UHSBLTP2v4TD"
+
+  /spaces/{space_id}/space_members:
+    get:
+      summary: Get all space members in a space
+      tags:
+        - Space Members
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: The space ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr"
+        - name: skip
+          in: query
+          description: Specify an offset to paginate through results
+          schema:
+            type: integer
+          example: 0
+        - name: limit
+          in: query
+          description: Specify the maximum number of results
+          schema:
+            type: integer
+          example: 25
+        - name: include
+          in: query
+          description: Specify linked resources to include in response
+          schema:
+            type: string
+            enum: ["sys.user"]
+          example: "sys.user"
+      responses:
+        '200':
+          description: OK - Paginated list of space members
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                total: 1
+                limit: 25
+                skip: 0
+                sys:
+                  type: "Array"
+                items:
+                  - sys:
+                      type: "SpaceMember"
+                      id: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
+                      version: 1
+                      createdAt: "2013-04-11T20:04:37Z"
+                      updatedAt: "2014-05-11T20:04:37Z"
+                      space:
+                        sys:
+                          type: "Link"
+                          linkType: "Space"
+                          id: "jn066pnp3hgr"
+                      user:
+                        sys:
+                          type: "Link"
+                          linkType: "User"
+                          id: "7uqvFPPLzgtVaezGvjA9U6"
+                      relatedMemberships:
+                        - sys:
+                            type: "Link"
+                            linkType: "SpaceMembership"
+                            id: "2G3gCn1mi1UHSBLTP2v4TI"
+                        - sys:
+                            type: "Link"
+                            linkType: "TeamSpaceMembership"
+                            id: "4FG3gCn1mi1UHSBLTP2v3GB"
+                    admin: false
+                    roles:
+                      - sys:
+                          type: "Link"
+                          linkType: "Role"
+                          id: "1ElgCn1mi1UHSBLTP2v4TD"
+
+  /spaces/{space_id}/space_members/{space_member_id}:
+    get:
+      summary: Get a single space member
+      tags:
+        - Space Members
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: The space ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr"
+        - name: space_member_id
+          in: path
+          required: true
+          description: The space member ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
+      responses:
+        '200':
+          description: OK - Space member details
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: "SpaceMember"
+                  id: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
+                  version: 1
+                  createdAt: "2013-04-11T20:04:37Z"
+                  updatedAt: "2014-05-11T20:04:37Z"
+                  space:
+                    sys:
+                      type: "Link"
+                      linkType: "Space"
+                      id: "jn066pnp3hgr"
+                  user:
+                    sys:
+                      type: "Link"
+                      linkType: "User"
+                      id: "7uqvFPPLzgtVaezGvjA9U6"
+                  relatedMemberships:
+                    - sys:
+                        type: "Link"
+                        linkType: "SpaceMembership"
+                        id: "2G3gCn1mi1UHSBLTP2v4TI"
+                    - sys:
+                        type: "Link"
+                        linkType: "TeamSpaceMembership"
+                        id: "4FG3gCn1mi1UHSBLTP2v3GB"
+                admin: false
+                roles:
+                  - sys:
+                      type: "Link"
+                      linkType: "Role"
+                      id: "1ElgCn1mi1UHSBLTP2v4TD"
+
+  /organizations/{organization_id}/roles:
+    get:
+      summary: Get all space roles in an organization
+      tags:
+        - Space Roles
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: skip
+          in: query
+          description: Specify an offset to paginate through results
+          schema:
+            type: integer
+          example: 0
+        - name: limit
+          in: query
+          description: Specify the maximum number of results
+          schema:
+            type: integer
+          example: 25
+        - name: include
+          in: query
+          description: Specify linked resources to include in response
+          schema:
+            type: string
+            enum: ["sys.space"]
+          example: "sys.space"
+      responses:
+        '200':
+          description: OK - Paginated list of space roles across all spaces in the organization
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                total: 2
+                limit: 25
+                skip: 0
+                sys:
+                  type: "Array"
+                items:
+                  - name: "Developer"
+                    description: "Allows reading Entries and managing API Keys"
+                    policies:
+                      - effect: "allow"
+                        actions:
+                          - "read"
+                        constraint:
+                          and:
+                            - equals:
+                                - doc: "sys.type"
+                                - "Entry"
+                    permissions:
+                      ContentModel:
+                        - "read"
+                      Settings: []
+                      ContentDelivery: "all"
+                    sys:
+                      type: "Role"
+                      id: "4hD58EyqKCOyHwo2nTzojk"
+                      version: 0
+                      space:
+                        sys:
+                          type: "Link"
+                          linkType: "Space"
+                          id: "jn066pnp3hgr"
+                      createdAt: "2017-11-09T09:16:10Z"
+                      updatedAt: "2017-11-09T09:16:10Z"
+
+  /organizations/{organization_id}/users:
+    get:
+      summary: Get all users in organization
+      tags:
+        - Users
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: skip
+          in: query
+          description: Specify an offset to paginate through results
+          schema:
+            type: integer
+          example: 0
+        - name: limit
+          in: query
+          description: Specify the maximum number of results
+          schema:
+            type: integer
+          example: 25
+        - name: query
+          in: query
+          description: Full-text search across multiple user attributes
+          schema:
+            type: string
+          example: "john"
+      responses:
+        '200':
+          description: OK - Paginated list of users in the organization
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                total: 2
+                limit: 25
+                skip: 0
+                sys:
+                  type: "Array"
+                items:
+                  - firstName: "Sascha"
+                    lastName: "Konietzke"
+                    avatarUrl: "http://a0.twimg.com/profile_images/148466442/sascha_konietzke_normal.jpg"
+                    email: "user@example.com"
+                    activated: true
+                    signInCount: 1277
+                    confirmed: true
+                    "2faEnabled": true
+                    sys:
+                      type: "User"
+                      id: "7uqvFPPLzgtVaezGvjA9U6"
+                      version: 1733
+                      createdAt: "2013-04-11T20:04:37Z"
+                      updatedAt: "2017-09-20T08:51:45Z"
+
+  /spaces/{space_id}/users:
+    get:
+      summary: Get all users in a space
+      tags:
+        - Users
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: The space ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr"
+        - name: skip
+          in: query
+          description: Specify an offset to paginate through results
+          schema:
+            type: integer
+          example: 0
+        - name: limit
+          in: query
+          description: Specify the maximum number of results
+          schema:
+            type: integer
+          example: 25
+      responses:
+        '200':
+          description: OK - Paginated list of users in the space
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                total: 2
+                limit: 25
+                skip: 0
+                sys:
+                  type: "Array"
+                items:
+                  - firstName: "Sascha"
+                    lastName: "Konietzke"
+                    avatarUrl: "http://a0.twimg.com/profile_images/148466442/sascha_konietzke_normal.jpg"
+                    email: "user@example.com"
+                    activated: true
+                    signInCount: 1277
+                    confirmed: true
+                    "2faEnabled": true
+                    sys:
+                      type: "User"
+                      id: "7uqvFPPLzgtVaezGvjA9U6"
+                      version: 1733
+                      createdAt: "2013-04-11T20:04:37Z"
+                      updatedAt: "2017-09-20T08:51:45Z"
+
+  /organizations/{organization_id}/users/{user_id}:
+    get:
+      summary: Get a single user (organization-scoped)
+      tags:
+        - Users
+      parameters:
+        - name: organization_id
+          in: path
+          required: true
+          description: The organization ID
+          schema:
+            type: string
+          example: "4EJGvuLTBUMG2A6wS8gfAS"
+        - name: user_id
+          in: path
+          required: true
+          description: The user ID
+          schema:
+            type: string
+          example: "7uqvFPPLzgtVaezGvjA9U6"
+      responses:
+        '200':
+          description: OK - User details
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                firstName: "Sascha"
+                lastName: "Konietzke"
+                avatarUrl: "http://a0.twimg.com/profile_images/148466442/sascha_konietzke_normal.jpg"
+                email: "user@example.com"
+                activated: true
+                signInCount: 1277
+                confirmed: true
+                "2faEnabled": true
+                sys:
+                  type: "User"
+                  id: "7uqvFPPLzgtVaezGvjA9U6"
+                  version: 1733
+                  createdAt: "2013-04-11T20:04:37Z"
+                  updatedAt: "2017-09-20T08:51:45Z"
+
+  /spaces/{space_id}/users/{user_id}:
+    get:
+      summary: Get a single user (space-scoped)
+      tags:
+        - Users
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: The space ID
+          schema:
+            type: string
+          example: "jn066pnp3hgr"
+        - name: user_id
+          in: path
+          required: true
+          description: The user ID
+          schema:
+            type: string
+          example: "7uqvFPPLzgtVaezGvjA9U6"
+      responses:
+        '200':
+          description: OK - User details
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                firstName: "Sascha"
+                lastName: "Konietzke"
+                avatarUrl: "http://a0.twimg.com/profile_images/148466442/sascha_konietzke_normal.jpg"
+                email: "user@example.com"
+                activated: true
+                signInCount: 1277
+                confirmed: true
+                "2faEnabled": true
+                sys:
+                  type: "User"
+                  id: "7uqvFPPLzgtVaezGvjA9U6"
+                  version: 1733
+                  createdAt: "2013-04-11T20:04:37Z"
+                  updatedAt: "2017-09-20T08:51:45Z"
