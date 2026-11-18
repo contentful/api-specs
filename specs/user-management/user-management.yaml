@@ -91,8 +91,8 @@ paths:
                       type: "OrganizationMembership"
                       id: "0xWanD4AZI2AR35wW9q51n"
                       version: 0
-                      createdAt: "2015-05-18T11:29:46.809Z"
-                      updatedAt: "2015-05-18T11:29:46.809Z"
+                      createdAt: "2025-01-02T07:31:39.000Z"
+                      updatedAt: "2025-01-02T07:31:39.000Z"
                       lastActiveAt: null
                       status: "active"
                       sso: null
@@ -116,7 +116,7 @@ paths:
 
   /organizations/{organization_id}/organization_memberships/{organization_membership_id}:
     get:
-      summary: Get a single organization membership
+      summary: Get an organization membership
       tags:
         - Organization Memberships
       parameters:
@@ -148,9 +148,9 @@ paths:
                   id: "0xWanD4AZI2AR35wW9q51n"
                   version: 0
                   status: "active"
-                  createdAt: "2015-05-18T11:29:46.809Z"
-                  updatedAt: "2015-05-18T11:29:46.809Z"
-                  lastActiveAt: "2015-05-18T11:29:46.809Z"
+                  createdAt: "2026-02-08T20:01:03.000Z"
+                  updatedAt: "2026-02-08T20:01:03.000Z"
+                  lastActiveAt: "2026-02-23T05:28:21.000Z"
                   user:
                     sys:
                       type: "Link"
@@ -173,7 +173,7 @@ paths:
                 role: "admin"
 
     put:
-      summary: Update a single organization membership
+      summary: Update an organization membership
       tags:
         - Organization Memberships
       parameters:
@@ -213,8 +213,8 @@ paths:
                   type: "OrganizationMembership"
                   id: "0xWanD4AZI2AR35wW9q51n"
                   version: 0
-                  createdAt: "2015-05-18T11:29:46.809Z"
-                  updatedAt: "2015-05-18T11:29:46.809Z"
+                  createdAt: "2025-06-03T01:00:03.000Z"
+                  updatedAt: "2025-06-03T01:00:03.000Z"
                   lastActiveAt: null
                   status: "active"
                   sso: null
@@ -226,7 +226,7 @@ paths:
                 role: "admin"
 
     delete:
-      summary: Delete a single organization membership
+      summary: Delete an organization membership
       tags:
         - Organization Memberships
       parameters:
@@ -291,8 +291,8 @@ paths:
                       type: "Link"
                       linkType: "OrganizationMembership"
                       id: "65jhgf45jrt8j945j89gt"
-                  createdAt: "2019-01-15T08:03:16.007Z"
-                  updatedAt: "2019-01-15T08:03:16.007Z"
+                  createdAt: "2025-10-10T21:34:49.000Z"
+                  updatedAt: "2025-10-10T21:34:49.000Z"
                   createdBy:
                     sys:
                       type: "Link"
@@ -303,7 +303,7 @@ paths:
 
   /organizations/{organization_id}/invitations/{invitation_id}:
     get:
-      summary: Get a single invitation
+      summary: Get an invitation
       tags:
         - Invitations
       parameters:
@@ -339,8 +339,8 @@ paths:
                       type: "Link"
                       linkType: "OrganizationMembership"
                       id: "65jhgf45jrt8j945j89gt"
-                  createdAt: "2019-01-15T08:03:16.007Z"
-                  updatedAt: "2019-01-15T08:03:16.007Z"
+                  createdAt: "2025-12-01T23:57:58.000Z"
+                  updatedAt: "2025-12-01T23:57:58.000Z"
                   createdBy:
                     sys:
                       type: "Link"
@@ -399,8 +399,8 @@ paths:
                           type: "Link"
                           linkType: "Organization"
                           id: "4EJGvuLTBUMG2A6wS8gfAS"
-                      createdAt: "2373-05-20T00:50:57.521Z"
-                      updatedAt: "3882-12-12T21:02:17.948Z"
+                      createdAt: "2025-02-24T08:24:22.000Z"
+                      updatedAt: "2025-02-24T08:24:22.000Z"
                       createdBy:
                         sys:
                           type: "Link"
@@ -454,8 +454,8 @@ paths:
                       type: "Link"
                       linkType: "Organization"
                       id: "4EJGvuLTBUMG2A6wS8gfAS"
-                  createdAt: "4723-11-14T02:01:24.016Z"
-                  updatedAt: "5087-06-17T18:24:44.837Z"
+                  createdAt: "2025-09-14T11:22:29.000Z"
+                  updatedAt: "2025-09-14T11:22:29.000Z"
                   updatedBy:
                     sys:
                       type: "Link"
@@ -518,13 +518,13 @@ paths:
                           type: "Link"
                           linkType: "Organization"
                           id: "4EJGvuLTBUMG2A6wS8gfAS"
-                      createdAt: "2373-05-20T00:50:57.521Z"
-                      updatedAt: "3882-12-12T21:02:17.948Z"
+                      createdAt: "2025-09-01T19:48:42.000Z"
+                      updatedAt: "2025-09-01T19:48:42.000Z"
                       memberCount: 0
 
   /organizations/{organization_id}/teams/{team_id}:
     get:
-      summary: Get a single team
+      summary: Get a team
       tags:
         - Teams
       parameters:
@@ -561,8 +561,8 @@ paths:
                       type: "Link"
                       linkType: "Organization"
                       id: "4EJGvuLTBUMG2A6wS8gfAS"
-                  createdAt: "2373-05-20T00:50:57.521Z"
-                  updatedAt: "3882-12-12T21:02:17.948Z"
+                  createdAt: "2025-04-07T19:11:03.000Z"
+                  updatedAt: "2025-04-07T19:11:03.000Z"
                   createdBy:
                     sys:
                       type: "Link"
@@ -576,7 +576,7 @@ paths:
                   memberCount: 0
 
     put:
-      summary: Update a single team
+      summary: Update a team
       tags:
         - Teams
       parameters:
@@ -623,12 +623,12 @@ paths:
                       type: "Link"
                       linkType: "Organization"
                       id: "4EJGvuLTBUMG2A6wS8gfAS"
-                  createdAt: "4723-11-14T02:01:24.016Z"
-                  updatedAt: "5087-06-17T18:24:44.837Z"
+                  createdAt: "2025-08-22T06:24:46.000Z"
+                  updatedAt: "2025-08-22T06:24:46.000Z"
                   memberCount: 0
 
     delete:
-      summary: Delete a single team
+      summary: Delete a team
       tags:
         - Teams
       parameters:
@@ -652,7 +652,7 @@ paths:
 
   /organizations/{organization_id}/teams/{team_id}/team_memberships:
     get:
-      summary: Get all team memberships in a team
+      summary: Get all team memberships for a team
       tags:
         - Team Memberships
       parameters:
@@ -724,8 +724,8 @@ paths:
                           type: "Link"
                           linkType: "Organization"
                           id: "4E6i5or8iabA6wS8gfASfa"
-                      createdAt: "4511-01-18T05:03:01.695Z"
-                      updatedAt: "4203-08-22T19:00:01.887Z"
+                      createdAt: "2026-01-29T21:26:55.000Z"
+                      updatedAt: "2026-01-29T21:26:55.000Z"
                       organizationMembership:
                         sys:
                           type: "Link"
@@ -787,8 +787,8 @@ paths:
                       type: "Link"
                       linkType: "Organization"
                       id: "OpTgoCqMTwTBUMG2A6w7Jg"
-                  createdAt: "4471-03-29T09:18:21.619Z"
-                  updatedAt: "4034-04-24T14:33:27.720Z"
+                  createdAt: "2025-08-29T05:29:02.000Z"
+                  updatedAt: "2025-08-29T05:29:02.000Z"
                   organizationMembership:
                     sys:
                       type: "Link"
@@ -802,7 +802,7 @@ paths:
 
   /organizations/{organization_id}/team_memberships:
     get:
-      summary: Get all team memberships in an organization
+      summary: Get all team memberships for an organization
       tags:
         - Team Memberships
       parameters:
@@ -873,12 +873,12 @@ paths:
                           type: "Link"
                           linkType: "Organization"
                           id: "4E6i5or8iabA6wS8gfASfa"
-                      createdAt: "4511-01-18T05:03:01.695Z"
-                      updatedAt: "4203-08-22T19:00:01.887Z"
+                      createdAt: "2025-11-14T04:59:44.000Z"
+                      updatedAt: "2025-11-14T04:59:44.000Z"
 
   /organizations/{organization_id}/teams/{team_id}/team_memberships/{team_membership_id}:
     get:
-      summary: Get a single team membership
+      summary: Get a team membership
       tags:
         - Team Memberships
       parameters:
@@ -925,8 +925,8 @@ paths:
                       type: "Link"
                       linkType: "Organization"
                       id: "OpTgoCqMTwTBUMG2A6w7Jg"
-                  createdAt: "4511-01-18T05:03:01.695Z"
-                  updatedAt: "4203-08-22T19:00:01.887Z"
+                  createdAt: "2025-09-11T08:29:24.000Z"
+                  updatedAt: "2025-09-11T08:29:24.000Z"
                   organizationMembership:
                     sys:
                       type: "Link"
@@ -939,7 +939,7 @@ paths:
                       id: "1VVPdngQPz6Qo5Qbba4zzY"
 
     delete:
-      summary: Delete a single team membership
+      summary: Delete a team membership
       tags:
         - Team Memberships
       parameters:
@@ -970,7 +970,7 @@ paths:
 
   /spaces/{space_id}/space_memberships:
     get:
-      summary: Get all space memberships in a space
+      summary: Get all space memberships for a space
       tags:
         - Space Memberships
       parameters:
@@ -1020,8 +1020,8 @@ paths:
                       type: "SpaceMembership"
                       id: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
                       version: 0
-                      createdAt: "2013-04-11T20:04:37Z"
-                      updatedAt: "2014-05-11T20:04:37Z"
+                      createdAt: "2025-11-09T13:17:12Z"
+                      updatedAt: "2025-11-09T13:17:12Z"
                       space:
                         sys:
                           type: "Link"
@@ -1079,8 +1079,8 @@ paths:
                   type: "SpaceMembership"
                   id: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
                   version: 0
-                  createdAt: "2013-04-11T20:04:37Z"
-                  updatedAt: "2013-04-11T20:04:37Z"
+                  createdAt: "2025-08-18T15:24:44Z"
+                  updatedAt: "2025-08-18T15:24:44Z"
                   space:
                     sys:
                       type: "Link"
@@ -1099,7 +1099,7 @@ paths:
 
   /organizations/{organization_id}/space_memberships:
     get:
-      summary: Get all space memberships in an organization
+      summary: Get all space memberships for an organization
       tags:
         - Space Memberships
       parameters:
@@ -1180,8 +1180,8 @@ paths:
                       type: "SpaceMembership"
                       id: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
                       version: 0
-                      createdAt: "2013-04-11T20:04:37Z"
-                      updatedAt: "2014-05-11T20:04:37Z"
+                      createdAt: "2025-04-09T20:48:59Z"
+                      updatedAt: "2025-04-09T20:48:59Z"
                       space:
                         sys:
                           type: "Link"
@@ -1200,7 +1200,7 @@ paths:
 
   /spaces/{space_id}/space_memberships/{space_membership_id}:
     get:
-      summary: Get a single space membership (space-scoped)
+      summary: Get a space membership for a space
       tags:
         - Space Memberships
       parameters:
@@ -1232,8 +1232,8 @@ paths:
                   type: "SpaceMembership"
                   id: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
                   version: 0
-                  createdAt: "2013-04-11T20:04:37Z"
-                  updatedAt: "2014-05-11T20:04:37Z"
+                  createdAt: "2025-05-30T00:09:30Z"
+                  updatedAt: "2025-05-30T00:09:30Z"
                   space:
                     sys:
                       type: "Link"
@@ -1298,8 +1298,8 @@ paths:
                   type: "SpaceMembership"
                   id: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
                   version: 0
-                  createdAt: "2013-04-11T20:04:37Z"
-                  updatedAt: "2014-05-11T20:04:37Z"
+                  createdAt: "2025-11-23T13:41:15Z"
+                  updatedAt: "2025-11-23T13:41:15Z"
                   space:
                     sys:
                       type: "Link"
@@ -1341,7 +1341,7 @@ paths:
 
   /organizations/{organization_id}/space_memberships/{space_membership_id}:
     get:
-      summary: Get a single space membership (organization-scoped)
+      summary: Get a space membership for an organization
       tags:
         - Space Memberships
       parameters:
@@ -1373,8 +1373,8 @@ paths:
                   type: "SpaceMembership"
                   id: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
                   version: 0
-                  createdAt: "2013-04-11T20:04:37Z"
-                  updatedAt: "2014-05-11T20:04:37Z"
+                  createdAt: "2025-10-22T11:46:48Z"
+                  updatedAt: "2025-10-22T11:46:48Z"
                   space:
                     sys:
                       type: "Link"
@@ -1393,7 +1393,7 @@ paths:
 
   /spaces/{space_id}/team_space_memberships:
     get:
-      summary: Get all team space memberships in a space
+      summary: Get all team space memberships for a space
       tags:
         - Team Space Memberships
       parameters:
@@ -1455,8 +1455,8 @@ paths:
                       type: "TeamSpaceMembership"
                       id: "0xWanD4AZI2AR35wW9q51n"
                       version: 0
-                      createdAt: "2015-05-18T11:29:46.809Z"
-                      updatedAt: "2015-05-18T11:29:46.809Z"
+                      createdAt: "2025-05-16T04:06:17.000Z"
+                      updatedAt: "2025-05-16T04:06:17.000Z"
                       team:
                         sys:
                           type: "Link"
@@ -1520,8 +1520,8 @@ paths:
                   type: "TeamSpaceMembership"
                   id: "0xWanD4AZI2AR35wW9q51n"
                   version: 0
-                  createdAt: "2015-05-18T11:29:46.809Z"
-                  updatedAt: "2015-05-18T11:29:46.809Z"
+                  createdAt: "2025-08-22T18:06:44.000Z"
+                  updatedAt: "2025-08-22T18:06:44.000Z"
                   team:
                     sys:
                       type: "Link"
@@ -1541,7 +1541,7 @@ paths:
 
   /organizations/{organization_id}/team_space_memberships:
     get:
-      summary: Get all team space memberships in an organization
+      summary: Get all team space memberships for an organization
       tags:
         - Team Space Memberships
       parameters:
@@ -1615,8 +1615,8 @@ paths:
                       type: "TeamSpaceMembership"
                       id: "0xWanD4AZI2AR35wW9q51n"
                       version: 0
-                      createdAt: "2015-05-18T11:29:46.809Z"
-                      updatedAt: "2015-05-18T11:29:46.809Z"
+                      createdAt: "2025-11-12T09:47:23.000Z"
+                      updatedAt: "2025-11-12T09:47:23.000Z"
                       team:
                         sys:
                           type: "Link"
@@ -1636,7 +1636,7 @@ paths:
 
   /spaces/{space_id}/team_space_memberships/{team_space_membership_id}:
     get:
-      summary: Get a single team space membership (space-scoped)
+      summary: Get a team space membership for a space
       tags:
         - Team Space Memberships
       parameters:
@@ -1667,8 +1667,8 @@ paths:
                   type: "TeamSpaceMembership"
                   id: "0xWanD4AZI2AR35wW9q51n"
                   version: 0
-                  createdAt: "2015-05-18T11:29:46.809Z"
-                  updatedAt: "2015-05-18T11:29:46.809Z"
+                  createdAt: "2025-01-01T07:34:02.000Z"
+                  updatedAt: "2025-01-01T07:34:02.000Z"
                   team:
                     sys:
                       type: "Link"
@@ -1736,8 +1736,8 @@ paths:
                   type: "TeamSpaceMembership"
                   id: "362gCn1mi1UHSBLTP2v4TD"
                   version: 0
-                  createdAt: "3899-05-25T21:00:34.690Z"
-                  updatedAt: "3089-09-11T13:51:59.504Z"
+                  createdAt: "2025-08-25T00:38:22.000Z"
+                  updatedAt: "2025-08-25T00:38:22.000Z"
                   team:
                     sys:
                       type: "Link"
@@ -1784,7 +1784,7 @@ paths:
 
   /organizations/{organization_id}/team_space_memberships/{team_space_membership_id}:
     get:
-      summary: Get a single team space membership (organization-scoped)
+      summary: Get a team space membership for an organization
       tags:
         - Team Space Memberships
       parameters:
@@ -1815,8 +1815,8 @@ paths:
                   type: "TeamSpaceMembership"
                   id: "0xWanD4AZI2AR35wW9q51n"
                   version: 0
-                  createdAt: "2015-05-18T11:29:46.809Z"
-                  updatedAt: "2015-05-18T11:29:46.809Z"
+                  createdAt: "2025-08-11T20:27:33.000Z"
+                  updatedAt: "2025-08-11T20:27:33.000Z"
                   team:
                     sys:
                       type: "Link"
@@ -1836,7 +1836,7 @@ paths:
 
   /spaces/{space_id}/space_members:
     get:
-      summary: Get all space members in a space
+      summary: Get all space members
       tags:
         - Space Members
       parameters:
@@ -1885,8 +1885,8 @@ paths:
                       type: "SpaceMember"
                       id: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
                       version: 1
-                      createdAt: "2013-04-11T20:04:37Z"
-                      updatedAt: "2014-05-11T20:04:37Z"
+                      createdAt: "2025-06-13T06:05:21Z"
+                      updatedAt: "2025-06-13T06:05:21Z"
                       space:
                         sys:
                           type: "Link"
@@ -1915,7 +1915,7 @@ paths:
 
   /spaces/{space_id}/space_members/{space_member_id}:
     get:
-      summary: Get a single space member
+      summary: Get a space member
       tags:
         - Space Members
       parameters:
@@ -1946,8 +1946,8 @@ paths:
                   type: "SpaceMember"
                   id: "jn066pnp3hgr-7uqvFPPLzgtVaezGvjA9U6"
                   version: 1
-                  createdAt: "2013-04-11T20:04:37Z"
-                  updatedAt: "2014-05-11T20:04:37Z"
+                  createdAt: "2025-11-30T21:41:45Z"
+                  updatedAt: "2025-11-30T21:41:45Z"
                   space:
                     sys:
                       type: "Link"
@@ -1976,7 +1976,7 @@ paths:
 
   /organizations/{organization_id}/roles:
     get:
-      summary: Get all space roles in an organization
+      summary: Get all space roles
       tags:
         - Space Roles
       parameters:
@@ -2046,12 +2046,12 @@ paths:
                           type: "Link"
                           linkType: "Space"
                           id: "jn066pnp3hgr"
-                      createdAt: "2017-11-09T09:16:10Z"
-                      updatedAt: "2017-11-09T09:16:10Z"
+                      createdAt: "2025-09-08T07:09:39Z"
+                      updatedAt: "2025-09-08T07:09:39Z"
 
   /organizations/{organization_id}/users:
     get:
-      summary: Get all users in organization
+      summary: Get all users for an organization
       tags:
         - Users
       parameters:
@@ -2107,12 +2107,12 @@ paths:
                       type: "User"
                       id: "7uqvFPPLzgtVaezGvjA9U6"
                       version: 1733
-                      createdAt: "2013-04-11T20:04:37Z"
-                      updatedAt: "2017-09-20T08:51:45Z"
+                      createdAt: "2025-12-28T04:00:29Z"
+                      updatedAt: "2026-02-14T01:26:38Z"
 
   /spaces/{space_id}/users:
     get:
-      summary: Get all users in a space
+      summary: Get all users for a space
       tags:
         - Users
       parameters:
@@ -2162,12 +2162,12 @@ paths:
                       type: "User"
                       id: "7uqvFPPLzgtVaezGvjA9U6"
                       version: 1733
-                      createdAt: "2013-04-11T20:04:37Z"
-                      updatedAt: "2017-09-20T08:51:45Z"
+                      createdAt: "2025-12-10T10:27:21Z"
+                      updatedAt: "2026-02-19T00:46:53Z"
 
   /organizations/{organization_id}/users/{user_id}:
     get:
-      summary: Get a single user (organization-scoped)
+      summary: Get a user in an organization
       tags:
         - Users
       parameters:
@@ -2206,12 +2206,12 @@ paths:
                   type: "User"
                   id: "7uqvFPPLzgtVaezGvjA9U6"
                   version: 1733
-                  createdAt: "2013-04-11T20:04:37Z"
-                  updatedAt: "2017-09-20T08:51:45Z"
+                  createdAt: "2025-06-15T23:40:58Z"
+                  updatedAt: "2025-08-09T14:48:16Z"
 
   /spaces/{space_id}/users/{user_id}:
     get:
-      summary: Get a single user (space-scoped)
+      summary: Get a user in a space
       tags:
         - Users
       parameters:
@@ -2250,5 +2250,5 @@ paths:
                   type: "User"
                   id: "7uqvFPPLzgtVaezGvjA9U6"
                   version: 1733
-                  createdAt: "2013-04-11T20:04:37Z"
-                  updatedAt: "2017-09-20T08:51:45Z"
+                  createdAt: "2026-01-03T12:49:47Z"
+                  updatedAt: "2026-03-26T14:22:02Z"

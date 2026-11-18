@@ -27,12 +27,12 @@ specs/
   <api-name>/                     one directory per API
     exo-delivery.json             Experience Delivery OpenAPI 3.1 document
     destinations-delivery.json    Destinations Delivery OpenAPI 3.1 document
-  cda/cda.yaml                    Content Delivery API (copied from doc-app)
-  cma/cma.yaml                    Content Management API (copied from doc-app)
-  cpa/cpa.yaml                    Content Preview API (copied from doc-app)
-  images/images.yaml              Images API (copied from doc-app)
-  scim/scim.yaml                  SCIM API (copied from doc-app)
-  user-management/user-management.yaml  User Management API (copied from doc-app)
+  cda/cda.yaml                    Content Delivery API (copied from contentful-docs)
+  cma/cma.yaml                    Content Management API (copied from contentful-docs)
+  cpa/cpa.yaml                    Content Preview API (copied from contentful-docs)
+  images/images.yaml              Images API (copied from contentful-docs)
+  scim/scim.yaml                  SCIM API (copied from contentful-docs)
+  user-management/user-management.yaml  User Management API (copied from contentful-docs)
 docs/
   ADRs/                           architecture decision records
 .circleci/config.yml              CI: validations, spec JSON/YAML check

@@ -3,7 +3,7 @@ info:
   title: Preview API
   version: 0.0.1
 servers:
-  - url: 'https://preview.contentful.com'
+  - url: https://preview.contentful.com
     description: Preview API server
 security:
   - bearerAuth: []
@@ -29,7 +29,7 @@ paths:
             type: string
           example: f0aa56e3659d58947f8e3ddd6301c9591c9b73a8b54c35435233b18b3e6752d5
       responses:
-        '200':
+        "200":
           description: OK - Request successful
           content:
             application/vnd.contentful.delivery.v1+json:
@@ -51,167 +51,6 @@ paths:
               description: Content-Type
               schema:
                 type: string
-      x-codeSamples:
-        - lang: android
-          label: Android
-          source: |-
-            // Create the Contentful client.
-            final CDAClient client =
-                CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build();
-
-            client
-                .observeSpace()
-                // Execute result handling on the `main thread`.
-                .observeOn(AndroidSchedulers.mainThread())
-                // Networking should happen on io thread.
-                .subscribeOn(io.reactivex.schedulers.Schedulers.io())
-                .subscribe(
-                    new DisposableSubscriber<CDASpace>() {
-                      CDASpace result;
-
-                      @Override public void onComplete() {
-                        // Do something with the result space.
-                        new AlertDialog.Builder(context)
-                            .setTitle("Contentful")
-                            .setMessage("Space: "
-                                + (result == null ? "<null>" : result.toString()))
-                            .show();
-                      }
-
-                      @Override public void onError(Throwable e) {
-                        // Handle error case.
-                        new AlertDialog.Builder(context)
-                            .setTitle("Contentful")
-                            .setMessage("An error occurred: " + e.toString())
-                            .show();
-                      }
-
-                      @Override public void onNext(CDASpace space) {
-                        // Array received, maybe more to come.
-                        result = space;
-                      }
-                    }
-                );
-        - lang: java
-          label: Java
-          source: |-
-            // Create the Contentful client.
-            final CDAClient client =
-                CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build();
-
-            final CDASpace one =
-                client
-                    .fetchSpace();
-        - lang: kotlin
-          label: Kotlin
-          source: |-
-            // Create the Contentful client.
-            val client = CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build()
-
-            val one = client
-                    .fetchSpace()
-        - lang: swift
-          label: Swift
-          source: |-
-            import Contentful
-
-            // Retain the client as a property on a type you define so that
-            // the client's asynchronous network callbacks are executed.
-            let client = Client(spaceId: "<space_id>",
-                                environmentId: "<environment_id>", // Defaults to "master" if omitted
-                                accessToken: "<access_token>",
-                                host: Host.preview)
-
-
-            client.fetchSpace { (result: Result<Space>) in
-              switch result {
-                case .success(let space):
-                  print(space)
-                case .error(let error):
-                  print(error)
-              }
-            }
-        - lang: javascript
-          label: JavaScript
-          source: |-
-            const contentful = require('contentful')
-
-            const client = contentful.createClient({
-              space: '<space_id>',
-              accessToken: '<content_preview_api_key>',
-              host: 'preview.contentful.com'
-            })
-
-            client.getSpace()
-            .then((space) => console.log(space))
-            .catch(console.error)
-        - lang: php
-          label: PHP
-          source: |-
-            // contentful.php 3.0
-
-            $client = new Contentful\Delivery\Client(
-              '<content_preview_api_key>',
-              '<space_id>',
-              '<environment_id>', // Defaults to "master" if ommitted
-              true
-            );
-
-            $space = $client->getSpace();
-        - lang: ruby
-          label: Ruby
-          source: |-
-            require 'contentful'
-
-            client = Contentful::Client.new(
-              space: '<space_id>',
-              access_token: '<content_preview_api_key>',
-              api_url: 'preview.contentful.com',  # Configure the client to connect to the Content Preview API.
-              environment: 'master',  # Optional - defaults to 'master'.
-              dynamic_entries: :auto  # Enable Content Type caching.
-            )
-
-            space = client.space
-        - lang: python
-          label: Python
-          source: |-
-            from contentful import Client
-
-            client = Client(
-                '<space_id>',
-                '<content_preview_api_key>',
-                api_url='preview.contentful.com',  # Configure the client to connect to the Content Preview API.
-                environment='master'  # Optional - it will default to 'master'
-            )
-
-            space = client.space()
-        - lang: .NET
-          label: .NET
-          source: |-
-            // This client should only be created once per application.
-            var httpClient = new HttpClient();
-
-            var client = new ContentfulClient(httpClient, "<content_delivery_api_key>", "<content_preview_api_key>", "<space_id>", true);
-
-            var space = await client.GetSpace();
   /spaces/{space_id}/environments/{environment_id}/content_types:
     get:
       summary: Get the content model of a space
@@ -240,7 +79,7 @@ paths:
             type: string
           example: f0aa56e3659d58947f8e3ddd6301c9591c9b73a8b54c35435233b18b3e6752d5
       responses:
-        '200':
+        "200":
           description: OK - Request successful
           content:
             application/vnd.contentful.delivery.v1+json:
@@ -259,178 +98,9 @@ paths:
               description: Content-Type
               schema:
                 type: string
-      x-codeSamples:
-        - lang: android
-          label: Android
-          source: |-
-            // Create the Contentful client.
-            final CDAClient client =
-                CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build();
-
-            client
-                .observe(CDAContentType.class)
-                .all()
-                // Execute result handling on the `main thread`.
-                .observeOn(AndroidSchedulers.mainThread())
-                // Networking should happen on io thread.
-                .subscribeOn(io.reactivex.schedulers.Schedulers.io())
-                .subscribe(
-                    new DisposableSubscriber<CDAArray>() {
-                      CDAArray result;
-
-                      @Override public void onComplete() {
-                        // Do something with the result.
-                        new AlertDialog.Builder(context)
-                            .setTitle("Contentful")
-                            .setMessage("Content types: "
-                                + (result == null ? "<null>" : result.toString()))
-                            .show();
-                      }
-
-                      @Override public void onError(Throwable e) {
-                        // Handle error case.
-                        new AlertDialog.Builder(context)
-                            .setTitle("Contentful")
-                            .setMessage("An error occurred: " + e.toString())
-                            .show();
-                      }
-
-                      @Override public void onNext(CDAArray array) {
-                        // Array received, maybe more to come.
-                        result = array;
-                      }
-                    }
-                );
-        - lang: java
-          label: Java
-          source: |-
-            // Create the Contentful client.
-            final CDAClient client =
-                CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build();
-
-            final CDAArray all =
-                client
-                    .fetch(CDAEntry.class)
-                    .withContentType("<content_type_id>")
-                    .where("fields.tags", Exists)
-                    .all();
-        - lang: kotlin
-          label: Kotlin
-          source: |-
-            // Create the Contentful client.
-            val client = CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build()
-
-            val all = client
-                    .fetch(CDAEntry::class.java)
-                    .withContentType("<content_type_id>")
-                    .where("fields.tags", Exists)
-                    .all()
-        - lang: swift
-          label: Swift
-          source: |-
-            import Contentful
-
-            // Retain the client as a property on a type you define so that
-            // the client's asynchronous network callbacks are executed.
-            let client = Client(spaceId: "<space_id>",
-                                environmentId: "<environment_id>", // Defaults to "master" if omitted
-                                accessToken: "<access_token>",
-                                host: Host.preview)
-
-
-            client.fetchArray(of: ContentType.self) { (result: Result<ArrayResponse<ContentType>>) in
-              switch result {
-              case .success(let arrayResponse):
-                let contentTypes = arrayResponse.items
-                print(contentTypes)
-              case .error(let error):
-                print(error)
-              }
-            }
-        - lang: javascript
-          label: JavaScript
-          source: |-
-            const contentful = require('contentful')
-
-            const client = contentful.createClient({
-              space: '<space_id>',
-              accessToken: '<content_preview_api_key>',
-              host: 'preview.contentful.com'
-            })
-
-            client.getContentTypes()
-            .then((response) => console.log(response.items))
-            .catch(console.error)
-        - lang: php
-          label: PHP
-          source: |-
-            // contentful.php 3.0
-
-            $client = new Contentful\Delivery\Client(
-              '<content_preview_api_key>',
-              '<space_id>',
-              '<environment_id>', // Defaults to "master" if ommitted
-              true
-            );
-
-            $contentTypes = $client->getContentTypes();
-        - lang: ruby
-          label: Ruby
-          source: |-
-            require 'contentful'
-
-            client = Contentful::Client.new(
-              space: '<space_id>',
-              access_token: '<content_preview_api_key>',
-              api_url: 'preview.contentful.com',  # Configure the client to connect to the Content Preview API.
-              environment: 'master',  # Optional - defaults to 'master'.
-              dynamic_entries: :auto  # Enable Content Type caching.
-            )
-
-            content_types = client.content_types
-        - lang: python
-          label: Python
-          source: |-
-            from contentful import Client
-
-            client = Client(
-                '<space_id>',
-                '<content_preview_api_key>',
-                api_url='preview.contentful.com',  # Configure the client to connect to the Content Preview API.
-                environment='master'  # Optional - it will default to 'master'
-            )
-
-            content_types = client.content_types()
-        - lang: .NET
-          label: .NET
-          source: |-
-            // This client should only be created once per application.
-            var httpClient = new HttpClient();
-
-            var client = new ContentfulClient(httpClient, "<content_delivery_api_key>", "<content_preview_api_key>", "<space_id>", true);
-
-            var contentTypes = await client.GetContentTypes();
   /spaces/{space_id}/environments/{environment_id}/content_types/{content_type_id}:
     get:
-      summary: Get a single content type
+      summary: Get a content type
       tags:
         - Content types
       parameters:
@@ -463,7 +133,7 @@ paths:
             type: string
           example: f0aa56e3659d58947f8e3ddd6301c9591c9b73a8b54c35435233b18b3e6752d5
       responses:
-        '200':
+        "200":
           description: OK - Request successful
           content:
             application/vnd.contentful.delivery.v1+json:
@@ -514,7 +184,7 @@ paths:
                     localized: false
                     items:
                       type: Link
-                      validations: ''
+                      validations: ""
                       linkContentType: 6XwpTaSiiI2Ak2Ww0oi6qa
                       linkType: Entry
                   - id: price
@@ -552,8 +222,8 @@ paths:
                       id: yadj1kx9rmg0
                   type: ContentType
                   id: 2PqfXUJwE8qSYKuM0U6w8M
-                  createdAt: '2016-12-20T10:43:35.772Z'
-                  updatedAt: '2016-12-20T10:43:35.772Z'
+                  createdAt: "2026-02-02T05:37:00.000Z"
+                  updatedAt: "2026-02-02T05:37:00.000Z"
                   revision: 1
                 name: Product
                 displayField: productName
@@ -562,173 +232,9 @@ paths:
               description: Content-Type
               schema:
                 type: string
-      x-codeSamples:
-        - lang: android
-          label: Android
-          source: |-
-            // Create the Contentful client.
-            final CDAClient client =
-                CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build();
-
-            client
-                .observe(CDAContentType.class)
-                .one("<content_type_id>")
-                // Execute result handling on the `main thread`.
-                .observeOn(AndroidSchedulers.mainThread())
-                // Networking should happen on io thread.
-                .subscribeOn(io.reactivex.schedulers.Schedulers.io())
-                .subscribe(
-                    new DisposableSubscriber<CDAContentType>() {
-                      CDAContentType result;
-
-                      @Override public void onComplete() {
-                        // Do something with the result.
-                        new AlertDialog.Builder(context)
-                            .setTitle("Contentful")
-                            .setMessage("Content type: "
-                                + (result == null ? "<null>" : result.toString()))
-                            .show();
-                      }
-
-                      @Override public void onError(Throwable e) {
-                        // Handle error case.
-                        new AlertDialog.Builder(context)
-                            .setTitle("Contentful")
-                            .setMessage("An error occurred: " + e.toString())
-                            .show();
-                      }
-
-                      @Override public void onNext(CDAContentType type) {
-                        // Array received, maybe more to come.
-                        result = type;
-                      }
-                    }
-                );
-        - lang: java
-          label: Java
-          source: |-
-            // Create the Contentful client.
-            final CDAClient client =
-                CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build();
-
-            final CDAArray all =
-                client
-                    .fetch(CDAContentType.class)
-                    .all();
-        - lang: kotlin
-          label: Kotlin
-          source: |-
-            // Create the Contentful client.
-            val client = CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build()
-
-            val all = client
-                    .fetch(CDAContentType::class.java)
-                    .all()
-        - lang: swift
-          label: Swift
-          source: |-
-            import Contentful
-
-            // Retain the client as a property on a type you define so that
-            // the client's asynchronous network callbacks are executed.
-            let client = Client(spaceId: "<space_id>",
-                                environmentId: "<environment_id>", // Defaults to "master" if omitted
-                                accessToken: "<access_token>",
-                                host: Host.preview)
-
-
-            client.fetch(ContentType.self, id: "<content_type_id>") { (result: Result<ContentType>) in
-              switch result {
-              case .success(let contentType):
-                print(contentType)
-              case .error(let error):
-                print(error)
-              }
-            }
-        - lang: javascript
-          label: JavaScript
-          source: |-
-            const contentful = require('contentful')
-
-            const client = contentful.createClient({
-              space: '<space_id>',
-              accessToken: '<content_preview_api_key>',
-              host: 'preview.contentful.com'
-            })
-
-            client.getContentType('<content_type_id>')
-            .then((contentType) => console.log(contentType))
-            .catch(console.error)
-        - lang: php
-          label: PHP
-          source: |-
-            // contentful.php 3.0
-
-            $client = new Contentful\Delivery\Client(
-              '<content_preview_api_key>',
-              '<space_id>',
-              '<environment_id>', // Defaults to "master" if ommitted
-              true
-            );
-
-            $contentType = $client->getContentType('<content_type_id>');
-        - lang: ruby
-          label: Ruby
-          source: |-
-            require 'contentful'
-
-            client = Contentful::Client.new(
-              space: '<space_id>',
-              access_token: '<content_preview_api_key>',
-              api_url: 'preview.contentful.com',  # Configure the client to connect to the Content Preview API.
-              environment: 'master',  # Optional - defaults to 'master'.
-              dynamic_entries: :auto  # Enable Content Type caching.
-            )
-
-            content_type = client.content_type('<content_type_id>')
-        - lang: python
-          label: Python
-          source: |-
-            from contentful import Client
-
-            client = Client(
-                '<space_id>',
-                '<content_preview_api_key>',
-                api_url='preview.contentful.com',  # Configure the client to connect to the Content Preview API.
-                environment='master'  # Optional - it will default to 'master'
-            )
-
-            content_type = client.content_type('<content_type_id>')
-        - lang: .NET
-          label: .NET
-          source: |-
-            // This client should only be created once per application.
-            var httpClient = new HttpClient();
-
-            var client = new ContentfulClient(httpClient, "<content_delivery_api_key>", "<content_preview_api_key>", "<space_id>", true);
-
-            var contentType = await client.GetContentType("<content_type_id>");
   /spaces/{space_id}/environments/{environment_id}/entries:
     get:
-      summary: Get all entries of a Space
+      summary: Get all entries
       tags:
         - Entries
       parameters:
@@ -754,7 +260,7 @@ paths:
             type: string
           example: f0aa56e3659d58947f8e3ddd6301c9591c9b73a8b54c35435233b18b3e6752d5
       responses:
-        '200':
+        "200":
           description: OK - Request successful
           content:
             application/vnd.contentful.delivery.v1+json:
@@ -773,175 +279,9 @@ paths:
               description: Content-Type
               schema:
                 type: string
-      x-codeSamples:
-        - lang: android
-          label: Android
-          source: |-
-            // Create the Contentful client.
-            final CDAClient client =
-                CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build();
-
-            client
-                .observe(CDAEntry.class)
-                .all()
-                // Execute result handling on the `main thread`.
-                .observeOn(AndroidSchedulers.mainThread())
-                // Networking should happen on io thread.
-                .subscribeOn(io.reactivex.schedulers.Schedulers.io())
-                .subscribe(
-                    new DisposableSubscriber<CDAArray>() {
-                      CDAArray result;
-
-                      @Override public void onComplete() {
-                        // Do something with the result.
-                        new AlertDialog.Builder(context)
-                            .setTitle("Contentful")
-                            .setMessage("Result: "
-                                + (result == null ? "<null>" : result.toString()))
-                            .show();
-                      }
-
-                      @Override public void onError(Throwable e) {
-                        // Handle error case.
-                        new AlertDialog.Builder(context)
-                            .setTitle("Contentful")
-                            .setMessage("An error occurred: " + e.toString())
-                            .show();
-                      }
-
-                      @Override public void onNext(CDAArray array) {
-                        // Array received, maybe more to come.
-                        result = array;
-                      }
-                    }
-                );
-        - lang: java
-          label: Java
-          source: |-
-            // Create the Contentful client.
-            final CDAClient client =
-                CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build();
-
-            final CDAArray all =
-                client
-                    .fetch(CDAEntry.class)
-                    .all();
-        - lang: kotlin
-          label: Kotlin
-          source: |-
-            // Create the Contentful client.
-            val client = CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build()
-
-            val all = client
-                    .fetch(CDAEntry::class.java)
-                    .all()
-        - lang: swift
-          label: Swift
-          source: |-
-            import Contentful
-
-            // Retain the client as a property on a type you define so that
-            // the client's asynchronous network callbacks are executed.
-            let client = Client(spaceId: "<space_id>",
-                                environmentId: "<environment_id>", // Defaults to "master" if omitted
-                                accessToken: "<access_token>",
-                                host: Host.preview)
-
-
-            client.fetchEntries() { (result: Result<ArrayResponse<Entry>>) in
-              switch result {
-              case .success(let arrayResponse):
-                let entries = arrayResponse.items
-                print(entries)
-              case .error(let error):
-                print(error)      
-              }
-            }
-        - lang: javascript
-          label: JavaScript
-          source: |-
-            const contentful = require('contentful')
-
-            const client = contentful.createClient({
-              space: '<space_id>',
-              accessToken: '<content_preview_api_key>',
-              host: 'preview.contentful.com'
-            })
-
-            client.getEntries()
-            .then((response) => console.log(response.items))
-            .catch(console.error)
-        - lang: php
-          label: PHP
-          source: |-
-            // contentful.php 3.0
-
-            $client = new Contentful\Delivery\Client(
-              '<content_preview_api_key>',
-              '<space_id>',
-              '<environment_id>', // Defaults to "master" if ommitted
-              true
-            );
-
-            $contentTypes = $client->getEntries();
-        - lang: ruby
-          label: Ruby
-          source: |-
-            require 'contentful'
-
-            client = Contentful::Client.new(
-              space: '<space_id>',
-              access_token: '<content_preview_api_key>',
-              api_url: 'preview.contentful.com',  # Configure the client to connect to the Content Preview API.
-              environment: 'master',  # Optional - defaults to 'master'.
-              dynamic_entries: :auto  # Enable Content Type caching.
-            )
-
-            entries = client.entries
-        - lang: python
-          label: Python
-          source: |-
-            from contentful import Client
-
-            client = Client(
-                '<space_id>',
-                '<content_preview_api_key>',
-                api_url='preview.contentful.com',  # Configure the client to connect to the Content Preview API.
-                environment='master'  # Optional - it will default to 'master'
-            )
-
-            entries = client.entries()
-        - lang: .NET
-          label: .NET
-          source: |-
-            // This client should only be created once per application.
-            var httpClient = new HttpClient();
-
-            var client = new ContentfulClient(httpClient, "<content_delivery_api_key>", "<content_preview_api_key>", "<space_id>", true);
-
-            var entries = await client.GetEntries<YourClass>();
-            // entries will be an IEnumerable<YourClass>.
   /spaces/{space_id}/environments/{environment_id}/entries/{entry_id}:
     get:
-      summary: Get a single entry
+      summary: Get an entry
       tags:
         - Entries
       parameters:
@@ -974,7 +314,7 @@ paths:
             type: string
           example: f0aa56e3659d58947f8e3ddd6301c9591c9b73a8b54c35435233b18b3e6752d5
       responses:
-        '200':
+        "200":
           description: OK - Request successful
           content:
             application/vnd.contentful.delivery.v1+json:
@@ -984,7 +324,7 @@ paths:
               example:
                 fields:
                   title:
-                    en-US: 'Hello, World!'
+                    en-US: Hello, World!
                   body:
                     en-US: Bacon is healthy!
                 metadata:
@@ -1007,182 +347,17 @@ paths:
                       type: Link
                       linkType: ContentType
                       id: hfM9RCJIk0wIm06WkEOQY
-                  createdAt: '2016-12-20T10:43:35.772Z'
-                  updatedAt: '2016-12-20T10:43:35.772Z'
+                  createdAt: "2025-03-31T19:47:37.000Z"
+                  updatedAt: "2025-03-31T19:47:37.000Z"
                   revision: 1
           headers:
             Content-Type:
               description: Content-Type
               schema:
                 type: string
-      x-codeSamples:
-        - lang: android
-          label: Android
-          source: |-
-            // Create the Contentful client.
-            final CDAClient client =
-                CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build();
-
-            client
-                .observe(CDAEntry.class)
-                .one("<entry_id>")
-                // Execute result handling on the `main thread`.
-                .observeOn(AndroidSchedulers.mainThread())
-                // Networking should happen on io thread.
-                .subscribeOn(io.reactivex.schedulers.Schedulers.io())
-                .subscribe(
-                    new DisposableSubscriber<CDAEntry>() {
-                      CDAEntry result;
-
-                      @Override public void onComplete() {
-                        // Do something with the result entry.
-                        new AlertDialog.Builder(context)
-                            .setTitle("Contentful")
-                            .setMessage("Result: "
-                                + (result == null ? "<null>" : result.toString()))
-                            .show();
-                      }
-
-                      @Override public void onError(Throwable e) {
-                        // Handle error case.
-                        new AlertDialog.Builder(context)
-                            .setTitle("Contentful")
-                            .setMessage("An error occurred: " + e.toString())
-                            .show();
-                      }
-
-                      @Override public void onNext(CDAEntry entry) {
-                        // Array received, maybe more to come.
-                        result = entry;
-                      }
-                    }
-                );
-        - lang: java
-          label: Java
-          source: |-
-            // Create the Contentful client.
-            final CDAClient client =
-                CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build();
-
-            final CDAEntry one =
-                client
-                    .fetch(CDAEntry.class)
-                    .one("<entry_id>");
-        - lang: kotlin
-          label: Kotlin
-          source: |-
-            // Create the Contentful client.
-            val client = CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build()
-
-            val one = client
-                    .fetch(CDAEntry::class.java)
-                    .one("<entry_id>")
-        - lang: swift
-          label: Swift
-          source: |-
-            import Contentful
-
-            // Retain the client as a property on a type you define so that
-            // the client's asynchronous network callbacks are executed.
-            let client = Client(spaceId: "<space_id>",
-                                environmentId: "<environment_id>", // Defaults to "master" if omitted
-                                accessToken: "<access_token>",
-                                host: Host.preview)
-
-
-            client.fetch(Entry.self, id: "<entry_id>") { (result: Result<Entry>) in
-              switch result {
-              case .success(let entry):
-                print(entry.id)
-              case .error(let error):
-                print(error)
-              }
-            }
-        - lang: javascript
-          label: JavaScript
-          source: |-
-            const contentful = require('contentful')
-
-            const client = contentful.createClient({
-              space: '<space_id>',
-              accessToken: '<content_preview_api_key>',
-              host: 'preview.contentful.com'
-            })
-
-            client.getEntry('<entry_id>')
-            .then((entry) => console.log(entry))
-            .catch(console.error)
-        - lang: php
-          label: PHP
-          source: |-
-            // contentful.php 3.0
-
-            $client = new Contentful\Delivery\Client(
-              '<content_preview_api_key>',
-              '<space_id>',
-              '<environment_id>', // Defaults to "master" if ommitted
-              true
-            );
-
-            $contentTypes = $client->getEntry('<entry_id>');
-        - lang: ruby
-          label: Ruby
-          source: |-
-            require 'contentful'
-
-            client = Contentful::Client.new(
-              space: '<space_id>',
-              access_token: '<content_preview_api_key>',
-              api_url: 'preview.contentful.com',  # Configure the client to connect to the Content Preview API.
-              environment: 'master',  # Optional - defaults to 'master'.
-              dynamic_entries: :auto  # Enable Content Type caching.
-            )
-
-            entry = client.entry('<entry_id>')
-        - lang: python
-          label: Python
-          source: |-
-            from contentful import Client
-
-            client = Client(
-                '<space_id>',
-                '<content_preview_api_key>',
-                api_url='preview.contentful.com',  # Configure the client to connect to the Content Preview API.
-                environment='master'  # Optional - it will default to 'master'
-            )
-
-            entry = client.entry('<entry_id>')
-        - lang: .NET
-          label: .NET
-          source: |-
-            // This client should only be created once per application.
-            var httpClient = new HttpClient();
-
-            var client = new ContentfulClient(httpClient, "<content_delivery_api_key>", "<content_preview_api_key>", "<space_id>", true);
-
-            var entry = await client.GetEntry<YourClass>("<entry_id>");
-            // entry will be of type YourClass.
   /spaces/{space_id}/environments/{environment_id}/assets:
     get:
-      summary: Get all assets of a space
+      summary: Get all assets
       tags:
         - Assets
       parameters:
@@ -1208,7 +383,7 @@ paths:
             type: string
           example: f0aa56e3659d58947f8e3ddd6301c9591c9b73a8b54c35435233b18b3e6752d5
       responses:
-        '200':
+        "200":
           description: OK - Request successful
           content:
             application/vnd.contentful.delivery.v1+json:
@@ -1227,171 +402,9 @@ paths:
               description: Content-Type
               schema:
                 type: string
-      x-codeSamples:
-        - lang: android
-          label: Android
-          source: |-
-            // Create the Contentful client.
-            final CDAClient client =
-                CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build();
-
-            client
-                .observe(CDAAsset.class)
-                .all()
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(io.reactivex.schedulers.Schedulers.io())
-                .subscribe(
-                    new DisposableSubscriber<CDAArray>() {
-                      CDAArray result;
-
-                      @Override public void onComplete() {
-                        // Do something with the result.
-                        new AlertDialog.Builder(context)
-                            .setTitle("Contentful")
-                            .setMessage("Found assets: " + result.items().toString())
-                            .show();
-                      }
-
-                      @Override public void onError(Throwable e) {
-                        // Handle error case.
-                        new AlertDialog.Builder(context)
-                            .setTitle("Contentful")
-                            .setMessage("Something went wrong: " + e.toString())
-                            .show();
-                      }
-
-                      @Override public void onNext(CDAArray asset) {
-                        // Array received, maybe more to come.
-                        result = asset;
-                      }
-                    }
-                );
-        - lang: java
-          label: Java
-          source: |-
-            // Create the Contentful client.
-            final CDAClient client =
-                CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build();
-
-            final CDAArray all =
-                client
-                    .fetch(CDAAsset.class)
-                    .all();
-        - lang: kotlin
-          label: Kotlin
-          source: |-
-            // Create the Contentful client.
-            val client = CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build()
-
-            val all = client
-                    .fetch(CDAAsset::class.java)
-                    .all()
-        - lang: swift
-          label: Swift
-          source: |-
-            import Contentful
-
-            // Retain the client as a property on a type you define so that
-            // the client's asynchronous network callbacks are executed.
-            let client = Client(spaceId: "<space_id>",
-                                environmentId: "<environment_id>", // Defaults to "master" if omitted
-                                accessToken: "<access_token>",
-                                host: Host.preview)
-
-
-            client.fetchAssets() { (result: Result<ArrayResponse<Asset>>) in
-              switch result {
-              case .success(let arrayResponse):
-                let assets = arrayResponse.items
-                print(assets)
-              case .error(let error):
-                print(error)
-              }
-            }
-        - lang: javascript
-          label: JavaScript
-          source: |-
-            const contentful = require('contentful')
-
-            const client = contentful.createClient({
-              space: '<space_id>',
-              accessToken: '<content_preview_api_key>',
-              host: 'preview.contentful.com'
-            })
-
-            client.getAssets()
-            .then((response) => console.log(response.items))
-            .catch(console.error)
-        - lang: php
-          label: PHP
-          source: |-
-            // contentful.php 3.0
-
-            $client = new Contentful\Delivery\Client(
-              '<content_preview_api_key>',
-              '<space_id>',
-              '<environment_id>', // Defaults to "master" if ommitted
-              true
-            );
-
-            $assets = $client->getAssets();
-        - lang: ruby
-          label: Ruby
-          source: |-
-            require 'contentful'
-
-            client = Contentful::Client.new(
-              space: '<space_id>',
-              access_token: '<content_preview_api_key>',
-              api_url: 'preview.contentful.com',  # Configure the client to connect to the Content Preview API.
-              environment: 'master',  # Optional - defaults to 'master'.
-              dynamic_entries: :auto  # Enable Content Type caching.
-            )
-
-            assets = client.assets
-        - lang: python
-          label: Python
-          source: |-
-            from contentful import Client
-
-            client = Client(
-                '<space_id>',
-                '<content_preview_api_key>',
-                api_url='preview.contentful.com',  # Configure the client to connect to the Content Preview API.
-                environment='master'  # Optional - it will default to 'master'
-            )
-
-            assets = client.assets()
-        - lang: .NET
-          label: .NET
-          source: |-
-            // This client should only be created once per application.
-            var httpClient = new HttpClient();
-
-            var client = new ContentfulClient(httpClient, "<content_delivery_api_key>", "<content_preview_api_key>", "<space_id>", true);
-
-            var assets = await client.GetAssets();
   /spaces/{space_id}/environments/{environment_id}/assets/{asset_id}:
     get:
-      summary: Get a single asset
+      summary: Get an asset
       tags:
         - Assets
       parameters:
@@ -1424,7 +437,7 @@ paths:
             type: string
           example: f0aa56e3659d58947f8e3ddd6301c9591c9b73a8b54c35435233b18b3e6752d5
       responses:
-        '200':
+        "200":
           description: OK - Request successful
           content:
             application/vnd.contentful.delivery.v1+json:
@@ -1457,176 +470,14 @@ paths:
                       type: Link
                       linkType: Space
                       id: yadj1kx9rmg0
-                  createdAt: '2016-12-20T10:43:35.772Z'
-                  updatedAt: '2016-12-20T10:43:35.772Z'
+                  createdAt: "2025-10-27T04:33:47.000Z"
+                  updatedAt: "2025-10-27T04:33:47.000Z"
                   revision: 1
           headers:
             Content-Type:
               description: Content-Type
               schema:
                 type: string
-      x-codeSamples:
-        - lang: android
-          label: Android
-          source: |-
-            // Create the Contentful client.
-            final CDAClient client =
-                CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build();
-
-            client
-                .observe(CDAAsset.class)
-                .one("<asset_id>")
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(io.reactivex.schedulers.Schedulers.io())
-                .subscribe(
-                    new DisposableSubscriber<CDAAsset>() {
-                      CDAAsset result;
-
-                      @Override public void onComplete() {
-                        // Do something with the asset.
-                        new AlertDialog.Builder(context)
-                            .setTitle("Contentful")
-                            .setMessage("Found asset: "
-                                + (result == null ? "<null>" : result.toString()))
-                            .show();
-                      }
-
-                      @Override public void onError(Throwable e) {
-                        // Handle error case.
-                        new AlertDialog.Builder(context)
-                            .setTitle("Contentful")
-                            .setMessage("Could not find asset." + e.toString())
-                            .show();
-                      }
-
-                      @Override public void onNext(CDAAsset asset) {
-                        // Array received, maybe more to come.
-                        result = asset;
-                      }
-                    }
-                );
-        - lang: java
-          label: Java
-          source: |-
-            // Create the Contentful client.
-            final CDAClient client =
-                CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build();
-
-            final CDAAsset one =
-                client
-                    .fetch(CDAAsset.class)
-                    .one("<asset_id>");
-        - lang: kotlin
-          label: Kotlin
-          source: |-
-            // Create the Contentful client.
-            val client = CDAClient
-                    .builder()
-                    // Only difference to cda client creation.
-                    .preview()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .build()
-
-            val one = client
-                    .fetch(CDAAsset::class.java)
-                    .one("<asset_id>")
-        - lang: swift
-          label: Swift
-          source: |-
-            import Contentful
-
-            // Retain the client as a property on a type you define so that
-            // the client's asynchronous network callbacks are executed.
-            let client = Client(spaceId: "<space_id>",
-                                environmentId: "<environment_id>", // Defaults to "master" if omitted
-                                accessToken: "<access_token>",
-                                host: Host.preview)
-
-
-            client.fetchAsset(id: "<asset_id>") { (result: Result<Asset>) in
-              switch result {
-              case .success(let asset):
-                print(asset.id)
-              case .error(let error):
-                print(error)
-              }
-            }
-        - lang: javascript
-          label: JavaScript
-          source: |-
-            const contentful = require('contentful')
-
-            const client = contentful.createClient({
-              space: '<space_id>',
-              accessToken: '<content_preview_api_key>',
-              host: 'preview.contentful.com'
-            })
-
-            client.getAsset('<asset_id>')
-            .then((asset) => console.log(asset))
-            .catch(console.error)
-        - lang: php
-          label: PHP
-          source: |-
-            // contentful.php 3.0
-
-            $client = new Contentful\Delivery\Client(
-              '<content_preview_api_key>',
-              '<space_id>',
-              '<environment_id>', // Defaults to "master" if ommitted
-              true
-            );
-
-            $asset = $client->getAsset('<asset_id>');
-        - lang: ruby
-          label: Ruby
-          source: |-
-            require 'contentful'
-
-            client = Contentful::Client.new(
-              space: '<space_id>',
-              access_token: '<content_preview_api_key>',
-              api_url: 'preview.contentful.com',  # Configure the client to connect to the Content Preview API.
-              environment: 'master',  # Optional - defaults to 'master'.
-              dynamic_entries: :auto  # Enable Content Type caching.
-            )
-
-            asset = client.asset('<asset_id>')
-        - lang: python
-          label: Python
-          source: |-
-            from contentful import Client
-
-            client = Client(
-                '<space_id>',
-                '<content_preview_api_key>',
-                api_url='preview.contentful.com',  # Configure the client to connect to the Content Preview API.
-                environment='master'  # Optional - it will default to 'master'
-            )
-
-            asset = client.asset('<asset_id>')
-        - lang: .NET
-          label: .NET
-          source: |-
-            // This client should only be created once per application.
-            var httpClient = new HttpClient();
-
-            var client = new ContentfulClient(httpClient, "<content_delivery_api_key>", "<content_preview_api_key>", "<space_id>", true);
-
-            var asset = await client.GetAsset("<asset_id>");
   /spaces/{space_id}/environments/{environment_id}/asset_keys:
     post:
       summary: Create an asset key
@@ -1664,7 +515,7 @@ paths:
             example:
               expiresAt: 1613590465
       responses:
-        '200':
+        "200":
           description: OK - Request successful
           content:
             application/json:
@@ -1673,40 +524,12 @@ paths:
                 additionalProperties: {}
               example:
                 policy: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjE6MSJ9.eyJleHAiOjE2MTIyODE0MTEsInN1YiI6Inl6MjJwOGZzeGhpNiIsImF1ZCI6ImFkbiIsImp0aSI6ImQ1NWI2YmM1LTkyMGEtNDRjNi1hNmQ0LTM0YzRhYmIyYjdkNiIsImN0Zjp1bnB1YiI6dHJ1ZX0
-                secret: '-jE6hqytutc_dygbjShVq0PijvDn80SdT0EWD1mNHgc'
+                secret: "-jE6hqytutc_dygbjShVq0PijvDn80SdT0EWD1mNHgc"
           headers:
             Content-Type:
               description: Content-Type
               schema:
                 type: string
-      x-codeSamples:
-        - lang: android
-          label: Android
-          source: No snippet for this SDK.
-        - lang: java
-          label: Java
-          source: No snippet for this SDK.
-        - lang: kotlin
-          label: Kotlin
-          source: No snippet for this SDK.
-        - lang: swift
-          label: Swift
-          source: No snippet for this SDK.
-        - lang: javascript
-          label: JavaScript
-          source: No snippet for this SDK.
-        - lang: php
-          label: PHP
-          source: No snippet for this SDK.
-        - lang: ruby
-          label: Ruby
-          source: No snippet for this SDK.
-        - lang: python
-          label: Python
-          source: No snippet for this SDK.
-        - lang: .NET
-          label: .NET
-          source: No snippet for this SDK.
   /spaces/{space_id}/environments/{environment_id}/locales:
     get:
       summary: Get all locales of a space
@@ -1728,7 +551,7 @@ paths:
             type: string
           example: staging
       responses:
-        '200':
+        "200":
           description: OK - Request successful
           content:
             application/vnd.contentful.delivery.v1+json:
@@ -1747,34 +570,6 @@ paths:
               description: Content-Type
               schema:
                 type: string
-      x-codeSamples:
-        - lang: android
-          label: Android
-          source: No snippet for this SDK.
-        - lang: java
-          label: Java
-          source: No snippet for this SDK.
-        - lang: kotlin
-          label: Kotlin
-          source: No snippet for this SDK.
-        - lang: swift
-          label: Swift
-          source: No snippet for this SDK.
-        - lang: javascript
-          label: JavaScript
-          source: No snippet for this SDK.
-        - lang: php
-          label: PHP
-          source: No snippet for this SDK.
-        - lang: ruby
-          label: Ruby
-          source: No snippet for this SDK.
-        - lang: python
-          label: Python
-          source: No snippet for this SDK.
-        - lang: .NET
-          label: .NET
-          source: No snippet for this SDK.
   /spaces/{space_id}/environments/{environment_id}/tags:
     get:
       summary: Get all tags
@@ -1796,7 +591,7 @@ paths:
             type: string
           example: staging
       responses:
-        '200':
+        "200":
           description: OK - Request successful
           content:
             application/vnd.contentful.delivery.v1+json:
@@ -1826,56 +621,17 @@ paths:
                           linkType: Environment
                           id: staging
                       version: 1
-                      createdAt: '2016-12-20T10:43:35.772Z'
-                      updatedAt: '2016-12-20T10:43:35.772Z'
+                      createdAt: "2025-05-28T15:19:30.000Z"
+                      updatedAt: "2025-05-28T15:19:30.000Z"
                       revision: 1
           headers:
             Content-Type:
               description: Content-Type
               schema:
                 type: string
-      x-codeSamples:
-        - lang: android
-          label: Android
-          source: SDK currently doesn't implement this endpoint.
-        - lang: java
-          label: Java
-          source: SDK currently doesn't implement this endpoint.
-        - lang: kotlin
-          label: Kotlin
-          source: SDK currently doesn't implement this endpoint.
-        - lang: swift
-          label: Swift
-          source: SDK currently doesn't implement this endpoint.
-        - lang: javascript
-          label: JavaScript
-          source: |-
-            const contentful = require('contentful')
-
-            const client = contentful.createClient({
-              space: '<space_id>',
-              accessToken: '<content_preview_api_key>',
-              host: 'preview.contentful.com'
-            })
-
-            client.getTags()
-              .then((response) => console.log(response.items))
-              .catch(console.error)
-        - lang: php
-          label: PHP
-          source: SDK currently doesn't implement this endpoint.
-        - lang: ruby
-          label: Ruby
-          source: SDK currently doesn't implement this endpoint.
-        - lang: python
-          label: Python
-          source: SDK currently doesn't implement this endpoint.
-        - lang: .NET
-          label: .NET
-          source: SDK currently doesn't implement this endpoint.
   /spaces/{space_id}/environments/{environment_id}/tags/{tag_id}:
     get:
-      summary: Get a single tag
+      summary: Get a tag
       tags:
         - Tags
       parameters:
@@ -1901,7 +657,7 @@ paths:
             type: string
           example: nyCampaign
       responses:
-        '200':
+        "200":
           description: OK - Request successful
           content:
             application/vnd.contentful.delivery.v1+json:
@@ -1925,56 +681,17 @@ paths:
                       linkType: Environment
                       id: staging
                   version: 1
-                  createdAt: '2016-12-20T10:43:35.772Z'
-                  updatedAt: '2016-12-20T10:43:35.772Z'
+                  createdAt: "2025-07-17T20:22:18.000Z"
+                  updatedAt: "2025-07-17T20:22:18.000Z"
                   revision: 1
           headers:
             Content-Type:
               description: Content-Type
               schema:
                 type: string
-      x-codeSamples:
-        - lang: android
-          label: Android
-          source: SDK currently doesn't implement this endpoint.
-        - lang: java
-          label: Java
-          source: SDK currently doesn't implement this endpoint.
-        - lang: kotlin
-          label: Kotlin
-          source: SDK currently doesn't implement this endpoint.
-        - lang: swift
-          label: Swift
-          source: SDK currently doesn't implement this endpoint.
-        - lang: javascript
-          label: JavaScript
-          source: |-
-            const contentful = require('contentful')
-
-            const client = contentful.createClient({
-              space: '<space_id>',
-              accessToken: '<content_preview_api_key>',
-              host: 'preview.contentful.com'
-            })
-
-            client.getTag('<tag_id>')
-              .then((tag) => console.log(tag))
-              .catch(console.error)
-        - lang: php
-          label: PHP
-          source: SDK currently doesn't implement this endpoint.
-        - lang: ruby
-          label: Ruby
-          source: SDK currently doesn't implement this endpoint.
-        - lang: python
-          label: Python
-          source: SDK currently doesn't implement this endpoint.
-        - lang: .NET
-          label: .NET
-          source: SDK currently doesn't implement this endpoint.
   /spaces/{space_id}/environments/{environment_id}/timeline/entries:
     get:
-      summary: Get all entries
+      summary: Get all timeline entries
       tags:
         - Timeline
       parameters:
@@ -1995,26 +712,26 @@ paths:
         - name: access_token
           in: query
           required: true
-          description: ''
+          description: ""
           schema:
             type: string
           example: f0aa56e3659d58947f8e3ddd6301c9591c9b73a8b54c35435233b18b3e6752d5
-        - name: release
+        - name: release[lte]
           in: query
           required: true
           description: release id as a string.
           schema:
             type: string
           example: black-friday-1pQyHCh6c6Ic2qFzXzAWmW
-        - name: timestamp
+        - name: timestamp[lte]
           in: query
           required: true
           description: timestamp in ISO datetime string.
           schema:
             type: string
-          example: '2026-06-30T21:41:59.919Z'
+          example: "2026-06-30T21:41:59.919Z"
       responses:
-        '200':
+        "200":
           description: OK - Request successful
           content:
             application/vnd.contentful.delivery.v1+json:
@@ -2033,52 +750,9 @@ paths:
               description: Content-Type
               schema:
                 type: string
-      x-codeSamples:
-        - lang: javascript
-          label: JavaScript
-          source: |-
-            const contentful = require('contentful');
-
-            const client = contentful.createClient({
-              space: '<space_id>',
-              accessToken: '<content_preview_api_key>',
-              host: 'preview.contentful.com',
-              timelinePreview: {
-                release: { lte: '<release_id>' },
-              },
-            });
-
-            client
-              .getEntries()
-              .then((response) => console.log(response.items))
-              .catch(console.error);
-        - lang: android
-          label: Android
-          source: No snippet for this SDK.
-        - lang: java
-          label: Java
-          source: No snippet for this SDK.
-        - lang: kotlin
-          label: Kotlin
-          source: No snippet for this SDK.
-        - lang: swift
-          label: Swift
-          source: No snippet for this SDK.
-        - lang: php
-          label: PHP
-          source: No snippet for this SDK.
-        - lang: ruby
-          label: Ruby
-          source: No snippet for this SDK.
-        - lang: python
-          label: Python
-          source: No snippet for this SDK.
-        - lang: .NET
-          label: .NET
-          source: No snippet for this SDK.
   /spaces/{space_id}/environments/{environment_id}/timeline/entries/{entry_id}:
     get:
-      summary: Get a single entry
+      summary: Get a timeline entry
       tags:
         - Timeline
       parameters:
@@ -2106,26 +780,26 @@ paths:
         - name: access_token
           in: query
           required: true
-          description: ''
+          description: ""
           schema:
             type: string
           example: f0aa56e3659d58947f8e3ddd6301c9591c9b73a8b54c35435233b18b3e6752d5
-        - name: release
+        - name: release[lte]
           in: query
           required: true
           description: release id as a string.
           schema:
             type: string
           example: black-friday-1pQyHCh6c6Ic2qFzXzAWmW
-        - name: timestamp
+        - name: timestamp[lte]
           in: query
           required: true
           description: timestamp in ISO datetime string.
           schema:
             type: string
-          example: '2026-06-30T21:41:59.919Z'
+          example: "2026-06-30T21:41:59.919Z"
       responses:
-        '200':
+        "200":
           description: OK - Request successful
           content:
             application/vnd.contentful.delivery.v1+json:
@@ -2135,7 +809,7 @@ paths:
               example:
                 fields:
                   title:
-                    en-US: 'Hello, World!'
+                    en-US: Hello, World!
                   body:
                     en-US: Bacon is healthy!
                 metadata:
@@ -2158,60 +832,17 @@ paths:
                       type: Link
                       linkType: ContentType
                       id: hfM9RCJIk0wIm06WkEOQY
-                  createdAt: '2016-12-20T10:43:35.772Z'
-                  updatedAt: '2016-12-20T10:43:35.772Z'
+                  createdAt: "2025-02-04T11:25:29.000Z"
+                  updatedAt: "2025-02-04T11:25:29.000Z"
                   revision: 1
           headers:
             Content-Type:
               description: Content-Type
               schema:
                 type: string
-      x-codeSamples:
-        - lang: javascript
-          label: JavaScript
-          source: |-
-            const contentful = require('contentful');
-
-            const client = contentful.createClient({
-              space: '<space_id>',
-              accessToken: '<content_preview_api_key>',
-              host: 'preview.contentful.com',
-              timelinePreview: {
-                release: { lte: '<release_id>' },
-              },
-            });
-
-            client
-              .getEntry('<entry_id>')
-              .then((entry) => console.log(entry))
-              .catch(console.error);
-        - lang: android
-          label: Android
-          source: No snippet for this SDK.
-        - lang: java
-          label: Java
-          source: No snippet for this SDK.
-        - lang: kotlin
-          label: Kotlin
-          source: No snippet for this SDK.
-        - lang: swift
-          label: Swift
-          source: No snippet for this SDK.
-        - lang: php
-          label: PHP
-          source: No snippet for this SDK.
-        - lang: ruby
-          label: Ruby
-          source: No snippet for this SDK.
-        - lang: python
-          label: Python
-          source: No snippet for this SDK.
-        - lang: .NET
-          label: .NET
-          source: No snippet for this SDK.
   /spaces/{space_id}/environments/{environment_id}/timeline/assets:
     get:
-      summary: Get all assets
+      summary: Get all timeline assets
       tags:
         - Timeline
       parameters:
@@ -2232,26 +863,26 @@ paths:
         - name: access_token
           in: query
           required: true
-          description: ''
+          description: ""
           schema:
             type: string
           example: f0aa56e3659d58947f8e3ddd6301c9591c9b73a8b54c35435233b18b3e6752d5
-        - name: release
+        - name: release[lte]
           in: query
           required: true
           description: release id as a string.
           schema:
             type: string
           example: black-friday-1pQyHCh6c6Ic2qFzXzAWmW
-        - name: timestamp
+        - name: timestamp[lte]
           in: query
           required: true
           description: timestamp in ISO datetime string.
           schema:
             type: string
-          example: '2026-06-30T21:41:59.919Z'
+          example: "2026-06-30T21:41:59.919Z"
       responses:
-        '200':
+        "200":
           description: OK - Request successful
           content:
             application/vnd.contentful.delivery.v1+json:
@@ -2270,52 +901,9 @@ paths:
               description: Content-Type
               schema:
                 type: string
-      x-codeSamples:
-        - lang: javascript
-          label: JavaScript
-          source: |-
-            const contentful = require('contentful');
-
-            const client = contentful.createClient({
-              space: '<space_id>',
-              accessToken: '<content_preview_api_key>',
-              host: 'preview.contentful.com',
-              timelinePreview: {
-                release: { lte: '<release_id>' },
-              },
-            });
-
-            client
-              .getAssets()
-              .then((response) => console.log(response.items))
-              .catch(console.error);
-        - lang: android
-          label: Android
-          source: No snippet for this SDK.
-        - lang: java
-          label: Java
-          source: No snippet for this SDK.
-        - lang: kotlin
-          label: Kotlin
-          source: No snippet for this SDK.
-        - lang: swift
-          label: Swift
-          source: No snippet for this SDK.
-        - lang: php
-          label: PHP
-          source: No snippet for this SDK.
-        - lang: ruby
-          label: Ruby
-          source: No snippet for this SDK.
-        - lang: python
-          label: Python
-          source: No snippet for this SDK.
-        - lang: .NET
-          label: .NET
-          source: No snippet for this SDK.
   /spaces/{space_id}/environments/{environment_id}/timeline/assets/{asset_id}:
     get:
-      summary: Get a single asset
+      summary: Get a timeline asset
       tags:
         - Timeline
       parameters:
@@ -2347,22 +935,22 @@ paths:
           schema:
             type: string
           example: f0aa56e3659d58947f8e3ddd6301c9591c9b73a8b54c35435233b18b3e6752d5
-        - name: release
+        - name: release[lte]
           in: query
           required: true
           description: release id as a string.
           schema:
             type: string
           example: black-friday-1pQyHCh6c6Ic2qFzXzAWmW
-        - name: timestamp
+        - name: timestamp[lte]
           in: query
           required: true
           description: timestamp in ISO datetime string.
           schema:
             type: string
-          example: '2026-06-30T21:41:59.919Z'
+          example: "2026-06-30T21:41:59.919Z"
       responses:
-        '200':
+        "200":
           description: OK - Request successful
           content:
             application/vnd.contentful.delivery.v1+json:
@@ -2395,54 +983,300 @@ paths:
                       type: Link
                       linkType: Space
                       id: yadj1kx9rmg0
-                  createdAt: '2016-12-20T10:43:35.772Z'
-                  updatedAt: '2016-12-20T10:43:35.772Z'
+                  createdAt: "2025-12-05T16:42:04.000Z"
+                  updatedAt: "2025-12-05T16:42:04.000Z"
                   revision: 1
           headers:
             Content-Type:
               description: Content-Type
               schema:
                 type: string
-      x-codeSamples:
-        - lang: javascript
-          label: JavaScript
-          source: |-
-            const contentful = require('contentful');
-
-            const client = contentful.createClient({
-              space: '<space_id>',
-              accessToken: '<content_preview_api_key>',
-              host: 'preview.contentful.com',
-              timelinePreview: {
-                release: { lte: '<release_id>' },
-              },
-            });
-
-            client
-              .getAsset('<asset_id>')
-              .then((asset) => console.log(asset))
-              .catch(console.error);
-        - lang: android
-          label: Android
-          source: No snippet for this SDK.
-        - lang: java
-          label: Java
-          source: No snippet for this SDK.
-        - lang: kotlin
-          label: Kotlin
-          source: No snippet for this SDK.
-        - lang: swift
-          label: Swift
-          source: No snippet for this SDK.
-        - lang: php
-          label: PHP
-          source: No snippet for this SDK.
-        - lang: ruby
-          label: Ruby
-          source: No snippet for this SDK.
-        - lang: python
-          label: Python
-          source: No snippet for this SDK.
-        - lang: .NET
-          label: .NET
-          source: No snippet for this SDK.
+  /spaces/{space_id}/environments/{environment_id}/taxonomy/concepts/{taxonomy_cda_concept_id}:
+    get:
+      summary: Get a concept
+      tags:
+        - Taxonomy
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: ID of the space
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment
+          schema:
+            type: string
+          example: staging
+        - name: taxonomy_cda_concept_id
+          in: path
+          required: true
+          description: ID of the concept
+          schema:
+            type: string
+          example: 3DMf5gdax6J22AfcJ6fvsC
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                additionalProperties: {}
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/taxonomy/concepts/{taxonomy_cda_concept_id}/ancestors:
+    get:
+      summary: Get ancestors of a concept
+      tags:
+        - Taxonomy
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: ID of the space
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment
+          schema:
+            type: string
+          example: staging
+        - name: taxonomy_cda_concept_id
+          in: path
+          required: true
+          description: ID of the concept
+          schema:
+            type: string
+          example: 3DMf5gdax6J22AfcJ6fvsC
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                additionalProperties: {}
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/taxonomy/concepts/{taxonomy_cda_concept_id}/descendants:
+    get:
+      summary: Get descendants of a concept
+      tags:
+        - Taxonomy
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: ID of the space
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment
+          schema:
+            type: string
+          example: staging
+        - name: taxonomy_cda_concept_id
+          in: path
+          required: true
+          description: ID of the concept
+          schema:
+            type: string
+          example: 3DMf5gdax6J22AfcJ6fvsC
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                additionalProperties: {}
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/taxonomy/concepts:
+    get:
+      summary: Get all concepts
+      tags:
+        - Taxonomy
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: ID of the space
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment
+          schema:
+            type: string
+          example: staging
+        - name: limit
+          in: query
+          required: false
+          description: Limits the maximum number of concepts returned (per page).
+          schema:
+            type: string
+          example: limit=10
+        - name: pageNext
+          in: query
+          required: false
+          description: Pagination cursor from which to return the next page of concepts. Alternatively, just call the url at `pages.next` in the previous response.
+          schema:
+            type: string
+          example: pageNext=<cursor>
+        - name: pagePrev
+          in: query
+          required: false
+          description: Pagination cursor from which to return the previous page of concepts. Alternatively, just use the full url from `pages.prev` in the previous response.
+          schema:
+            type: string
+          example: pagePrev=<cursor>
+        - name: conceptScheme
+          in: query
+          required: false
+          description: Return only concepts belonging to the specified concept scheme
+          schema:
+            type: string
+          example: conceptScheme=1Ijjir8N7tiDH7NfX1oAW3
+        - name: order
+          in: query
+          required: false
+          description: "Options: _sys.createdAt_, _sys.updatedAt_, _prefLabel_"
+          schema:
+            type: string
+          example: order=sys.createdAt
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                additionalProperties: {}
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/taxonomy/concept-schemes/{taxonomy_cda_concept_scheme_id}:
+    get:
+      summary: Get a concept scheme
+      tags:
+        - Taxonomy
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: ID of the space
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment
+          schema:
+            type: string
+          example: staging
+        - name: taxonomy_cda_concept_scheme_id
+          in: path
+          required: true
+          description: ID of the concept scheme
+          schema:
+            type: string
+          example: 7CzXPy6XvYYd0D7SomitgI
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                additionalProperties: {}
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/taxonomy/concept-schemes:
+    get:
+      summary: Get all concept schemes
+      tags:
+        - Taxonomy
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: ID of the space
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment
+          schema:
+            type: string
+          example: staging
+        - name: limit
+          in: query
+          required: false
+          description: Limits the maximum number of concept schemes returned (per page).
+          schema:
+            type: string
+          example: limit=10
+        - name: pageNext
+          in: query
+          required: false
+          description: Pagination cursor from which to return the next page of concept schemes. Alternatively, just call the url at `pages.next` in the previous response.
+          schema:
+            type: string
+          example: pageNext=<cursor>
+        - name: pagePrev
+          in: query
+          required: false
+          description: Pagination cursor from which to return the previous page of concept schemes. Alternatively, just use the full url from `pages.prev` in the previous response.
+          schema:
+            type: string
+          example: pagePrev=<cursor>
+        - name: order
+          in: query
+          required: false
+          description: "Options: _sys.createdAt_, _sys.updatedAt_, _prefLabel_"
+          schema:
+            type: string
+          example: order=sys.createdAt
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                additionalProperties: {}
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string

@@ -10,7 +10,7 @@ security:
 paths:
   /organizations/{org_id}/Users/{user_id}:
     get:
-      summary: Get a single user
+      summary: Get a user
       tags:
         - Users
       parameters:
@@ -35,8 +35,8 @@ paths:
                 id: 1xGZIRXr2WPnsLkKfREo0z
                 meta:
                   resourceType: User
-                  created: '2018-05-11T20:04:37Z'
-                  lastModified: '2019-05-11T20:04:37Z'
+                  created: '2025-03-14T09:22:18Z'
+                  lastModified: '2026-01-07T14:35:42Z'
                   location: 'https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Users/1xGZIRXr2WPnsLkKfREo0z'
                 userName: user@example.com
                 name:
@@ -53,7 +53,7 @@ paths:
               schema:
                 type: string
     put:
-      summary: Update a single user with PUT
+      summary: Update a user
       tags:
         - Users
       parameters:
@@ -103,8 +103,8 @@ paths:
                 id: 1xGZIRXr2WPnsLkKfREo0z
                 meta:
                   resourceType: User
-                  created: '2018-05-11T20:04:37Z'
-                  lastModified: '2019-05-11T20:04:37Z'
+                  created: '2025-03-14T09:22:18Z'
+                  lastModified: '2026-01-07T14:35:42Z'
                   location: 'https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Users/1xGZIRXr2WPnsLkKfREo0z'
                 userName: user@example.com
                 name:
@@ -121,7 +121,7 @@ paths:
               schema:
                 type: string
     patch:
-      summary: Update a single user with PATCH
+      summary: Patch a user
       tags:
         - Users
       parameters:
@@ -157,8 +157,8 @@ paths:
                 id: 1xGZIRXr2WPnsLkKfREo0z
                 meta:
                   resourceType: User
-                  created: '2018-05-11T20:04:37Z'
-                  lastModified: '2019-05-11T20:04:37Z'
+                  created: '2025-03-14T09:22:18Z'
+                  lastModified: '2026-01-07T14:35:42Z'
                   location: 'https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Users/1xGZIRXr2WPnsLkKfREo0z'
                 userName: user@example.com
                 name:
@@ -175,7 +175,7 @@ paths:
               schema:
                 type: string
     delete:
-      summary: Delete a single user
+      summary: Delete a user
       tags:
         - Users
       parameters:
@@ -197,7 +197,7 @@ paths:
                 type: string
   /organizations/{org_id}/Users:
     get:
-      summary: Get all users in the organization
+      summary: Get all users
       tags:
         - Users
       responses:
@@ -217,8 +217,8 @@ paths:
                     id: 1xGZIRXr2WPnsLkKfREo0z
                     meta:
                       resourceType: User
-                      created: '2018-05-11T20:04:37Z'
-                      lastModified: '2019-05-11T20:04:37Z'
+                      created: '2025-03-14T09:22:18Z'
+                      lastModified: '2026-01-07T14:35:42Z'
                       location: >-
                         https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Users/1xGZIRXr2WPnsLkKfREo0z
                     userName: user@example.com
@@ -270,8 +270,8 @@ paths:
                 id: 1xGZIRXr2WPnsLkKfREo0z
                 meta:
                   resourceType: User
-                  created: '2018-05-11T20:04:37Z'
-                  lastModified: '2019-05-11T20:04:37Z'
+                  created: '2025-03-14T09:22:18Z'
+                  lastModified: '2026-01-07T14:35:42Z'
                   location: 'https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Users/1xGZIRXr2WPnsLkKfREo0z'
                 userName: user@example.com
                 name:
@@ -289,7 +289,7 @@ paths:
                 type: string
   /organizations/{org_id}/Groups/{group_id}:
     get:
-      summary: Get a single group
+      summary: Get a group
       tags:
         - Groups
       parameters:
@@ -313,8 +313,8 @@ paths:
                 id: <group_id>
                 meta:
                   resourceType: Group
-                  created: '2018-05-11T20:04:37Z'
-                  lastModified: '2019-05-11T20:04:37Z'
+                  created: '2025-03-14T09:22:18Z'
+                  lastModified: '2026-01-07T14:35:42Z'
                   location: 'https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Groups/<group_id>'
                 displayName: My Group
                 members:
@@ -326,7 +326,7 @@ paths:
               schema:
                 type: string
     patch:
-      summary: Update a single group
+      summary: Patch a group
       tags:
         - Groups
       parameters:
@@ -364,8 +364,8 @@ paths:
                 id: <group_id>
                 meta:
                   resourceType: Group
-                  created: '2018-05-11T20:04:37Z'
-                  lastModified: '2019-05-11T20:04:37Z'
+                  created: '2025-03-14T09:22:18Z'
+                  lastModified: '2026-01-07T14:35:42Z'
                   location: 'https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Groups/<group_id>'
                 displayName: My Group
                 members:
@@ -377,7 +377,7 @@ paths:
               schema:
                 type: string
     delete:
-      summary: Delete a single group
+      summary: Delete a group
       tags:
         - Groups
       parameters:
@@ -398,7 +398,7 @@ paths:
                 type: string
   /organizations/{org_id}/Groups:
     get:
-      summary: Get all groups in the organization
+      summary: Get all groups
       tags:
         - Groups
       responses:
@@ -418,8 +418,8 @@ paths:
                     id: <group_id>
                     meta:
                       resourceType: Group
-                      created: '2018-05-11T20:04:37Z'
-                      lastModified: '2019-05-11T20:04:37Z'
+                      created: '2025-03-14T09:22:18Z'
+                      lastModified: '2026-01-07T14:35:42Z'
                       location: 'https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Groups/<group_id>'
                     displayName: My Group
                     members:
@@ -465,8 +465,8 @@ paths:
                 id: <group_id>
                 meta:
                   resourceType: Group
-                  created: '2018-05-11T20:04:37Z'
-                  lastModified: '2019-05-11T20:04:37Z'
+                  created: '2025-03-14T09:22:18Z'
+                  lastModified: '2026-01-07T14:35:42Z'
                   location: 'https://api.contentful.com/organizations/7BslKh9TdKGOK41VmLDjFZ/scim/v2/Groups/<group_id>'
                 displayName: My Group
                 members:

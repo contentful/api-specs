@@ -3,7 +3,7 @@ info:
   title: Images API
   version: 0.0.1
 servers:
-  - url: 'https://images.ctfassets.net'
+  - url: https://images.ctfassets.net
     description: Images API server
 security:
   - bearerAuth: []
@@ -48,14 +48,14 @@ paths:
           description: The desired width of the image in pixels (cannot be zero).
           schema:
             type: number
-          example: '500'
+          example: "500"
         - name: h
           in: query
           required: false
           description: The desired height of the image in pixels (cannot be zero).
           schema:
             type: number
-          example: '250'
+          example: "250"
         - name: fm
           in: query
           required: false
@@ -73,7 +73,7 @@ paths:
         - name: fl
           in: query
           required: false
-          description: 'For JPEG images, you can request a progressive JPEG. Should be used in conjunction with the fm parameter set to jpg. For PNG images, you can request a 8-bit PNG. Should be used in conjunction with the fm parameter set to png.'
+          description: For JPEG images, you can request a progressive JPEG. Should be used in conjunction with the fm parameter set to jpg. For PNG images, you can request a 8-bit PNG. Should be used in conjunction with the fm parameter set to png.
           schema:
             type: string
             enum:
@@ -83,7 +83,7 @@ paths:
         - name: fit
           in: query
           required: false
-          description: 'By default, images are resized to fit into the specified dimensions, only if the original asset is larger than the specified limit (width and height). The image will take up the maximum space within the bounding box that was provided, at its original aspect ratio. You can request a different behavior using the fit parameter.'
+          description: By default, images are resized to fit into the specified dimensions, only if the original asset is larger than the specified limit (width and height). The image will take up the maximum space within the bounding box that was provided, at its original aspect ratio. You can request a different behavior using the fit parameter.
           schema:
             type: string
             enum:
@@ -95,7 +95,7 @@ paths:
         - name: f
           in: query
           required: false
-          description: 'You can choose the focus area for resizing when using fit type pad, fill, crop or thumb. Focus area has no effect on the default or scale fit type. The default is center.'
+          description: You can choose the focus area for resizing when using fit type pad, fill, crop or thumb. Focus area has no effect on the default or scale fit type. The default is center.
           schema:
             type: string
             enum:
@@ -121,23 +121,23 @@ paths:
             - "max" keyword for a full circle/ellipse
           schema:
             type: string
-          example: '20'
+          example: "20"
         - name: q
           in: query
           required: false
-          description: 'Quality as a percentage, between 1 and 100.'
+          description: Quality as a percentage, between 1 and 100.
           schema:
             type: number
-          example: '50'
+          example: "50"
         - name: color
           in: query
           required: false
           description: A color constant.
           schema:
             type: string
-          example: 'rgb:ffffff'
+          example: rgb:ffffff
       responses:
-        '200':
+        "200":
           description: OK - Request successful
           content: {}
           headers:
@@ -145,253 +145,3 @@ paths:
               description: Content-Type
               schema:
                 type: string
-      x-codeSamples:
-        - lang: android
-          label: Android
-          source: |-
-            // Create the Contentful client.
-            final CDAClient client =
-                CDAClient
-                    .builder()
-                    .setToken("<access_token>")
-                    .setSpace("<space_id>")
-                    .setEnvironment("<environment_id>")
-                    .build();
-
-            // Start an asynchronous stream from rx java, allowing execution on different threads.
-            client
-                // Get our asset.
-                .observe(CDAAsset.class)
-                .where("sys.id", "<asset_id>")
-                .all()
-                // Download url asset points to.
-                .map(new Function<CDAArray, byte[]>() {
-                  @Override public byte[] apply(CDAArray array) {
-                    final CDAAsset asset = (CDAAsset) array.items().get(0);
-                    // Retrieve the url to be used.
-                    final String url = asset.urlForImageWith(
-                        https()
-                    );
-
-                    // Create the network call, using the new url.
-                    final Call call = httpClient
-                        .newCall(
-                            new Request
-                                .Builder()
-                                .url(url)
-                                .build()
-                        );
-
-                    // Try and retrieve the image.
-                    Response execute;
-                    try {
-                      execute = call.execute();
-                    } catch (IOException e) {
-                      // Networking layer failed.
-                      throw new IllegalStateException("Downloading the url threw an error.", e);
-                    }
-
-                    // Fetch the body.
-                    try {
-                      return execute.body().bytes();
-                    } catch (IOException e) {
-                      // The body could not be fetched.
-                      throw new IllegalStateException("Could not read body.", e);
-                    }
-                  }
-                })
-                // Execute result handling on the `main thread`.
-                .observeOn(AndroidSchedulers.mainThread())
-                // Networking should happen on io thread.
-                .subscribeOn(io.reactivex.schedulers.Schedulers.io())
-                .subscribe(
-                    new DisposableSubscriber<byte[]>() {
-                      byte[] result;
-
-                      @Override public void onComplete() {
-                        // Retrieval of Image complete, now display it in an alert.
-
-                        final View view = LayoutInflater.from(context).inflate(layoutId, null, false);
-                        final ImageView image = (ImageView) view.findViewById(imageId);
-                        final Bitmap bitmap = BitmapFactory.decodeByteArray(result, 0, result.length);
-
-                        image.setImageBitmap(bitmap);
-
-                        new AlertDialog.Builder(context)
-                            .setTitle("Contentful Image")
-                            .setView(view)
-                            .show();
-                      }
-
-                      @Override public void onError(Throwable error) {
-                        Log.d("CONTENTFUL", "Could not request asset.", error);
-                      }
-
-                      @Override public void onNext(byte[] data) {
-                        result = data;
-                      }
-                    }
-                );
-        - lang: java
-          label: Java
-          source: |-
-            // Create the Contentful client.
-            final CDAClient client =
-                CDAClient
-                    .builder()
-                    .setToken("<access_token>") // required
-                    .setSpace("<space_id>") // required
-                    .setEnvironment("<environment_id>") // optional, defaults to `master`
-                    .build();
-
-            // Create an okhttp client for networking.
-            final OkHttpClient httpClient =
-                new OkHttpClient
-                    .Builder()
-                    .build();
-
-            // Retrieve one asset to be used.
-            final CDAAsset asset =
-                client
-                    .fetch(CDAAsset.class)
-                    .one("<asset_id>");
-
-            // Save it's url.
-            final String url = asset.url();
-
-            // Add the protocol to url.
-            final String url = asset.urlForImageWith(https());
-
-            final Call call =
-                httpClient
-                    .newCall(
-                        new Request
-                            .Builder()
-                            .url(url)
-                            .build()
-                    );
-
-            // Request the image.
-            final Response response = call.execute();
-
-            // Read image in `png` format.
-            final byte[] bytes = response.body().bytes();
-        - lang: kotlin
-          label: Kotlin
-          source: |-
-            // Create the Contentful client.
-            val client = CDAClient
-                    .builder()
-                    .setToken("<access_token>") // required
-                    .setSpace("<space_id>") // required
-                    .setEnvironment("<environment_id>") // optional, defaults to `master`
-                    .build()
-
-            // Create an okhttp client for networking.
-            val httpClient = OkHttpClient.Builder()
-                    .build()
-
-            // Retrieve one asset to be used.
-            val asset = client!!
-                    .fetch<CDAAsset>(CDAAsset::class.java)
-                    .one("<asset_id>")
-
-            // Add the protocol to url.
-            val url = asset.urlForImageWith(https())
-
-            val call = httpClient
-                    .newCall(
-                            Request.Builder()
-                                    .url(url)
-                                    .build()
-                    )
-
-            // Request the image.
-            val response = call.execute()
-
-            // Read image in `png` format.
-            val bytes = response.body()!!.bytes()
-        - lang: swift
-          label: Swift
-          source: |-
-            import Contentful
-
-            // Retain the client as a property on a type you define so that 
-            // the client's asynchronous network callbacks are executed.
-            let client = Client(spaceId: "<space_id>",
-                                environmentId: "<environment_id>", // Defaults to "master" if omitted
-                                accessToken: "<access_token>")
-
-            // Snippets for the images API assume that you already have an `Asset` in memory.
-            var asset: Asset = ...
-
-            // Type passed into callback will be a UIImage or NSImage depending on the current platform.
-            client.fetchImage(for: asset) { (image: Result<UIImage>) in
-              switch result {
-              case .success(let image):
-                // Use the image.
-              case .error(let error):
-                print(error)
-              }
-            }
-        - lang: javascript
-          label: JavaScript
-          source: |-
-            // contentful.js v4.x.x
-            const contentful = require('contentful')
-
-            const client = contentful.createClient({
-              space: '<space_id>',
-              accessToken: '<content_delivery_api_key>'
-            })
-
-            const asset = client.getAsset('<asset_id>')
-              .then((asset) => console.log(asset.fields.file.url))
-        - lang: php
-          label: PHP
-          source: |-
-            $client = new Contentful\Delivery\Client('<space_id>', '<content_delivery_api_key>');
-
-            $asset = $client->getAsset('<asset_id>');
-
-            $resultUrl = $asset->getFile()->getUrl();
-        - lang: ruby
-          label: Ruby
-          source: |-
-            require 'contentful'
-
-            client = Contentful::Client.new(
-              space: '<space_id>',
-              access_token: '<content_delivery_api_key>',
-              environment: 'master',  # Optional - defaults to 'master'.
-              dynamic_entries: :auto  # Enables Content Type caching.
-            )
-
-            asset = client.asset('<asset_id>')
-        - lang: python
-          label: Python
-          source: |-
-            from contentful import Client
-
-            client = Client(
-              '<space_id>',
-              '<content_delivery_api_key>',
-              environment='master'  # Optional - it defaults to 'master'.
-            )
-
-            asset = client.asset('<asset_id>')
-            asset.url()
-        - lang: .NET
-          label: .NET
-          source: |-
-            // This client should only be created once per application.
-            var httpClient = new HttpClient();
-
-            var client = new ContentfulClient(httpClient, "<content_delivery_api_key>", "<content_preview_api_key>", "<space_id>");
-
-            // Retrieve an asset that represents your image.
-            var asset = client.GetAsset("<asset_id>");
-
-            // This is the base URL for the image.
-            var imageUrl = asset.File.Url;
-            
