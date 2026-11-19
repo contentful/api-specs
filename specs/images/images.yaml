@@ -1,0 +1,147 @@
+openapi: 3.1.0
+info:
+  title: Images API
+  version: 0.0.1
+servers:
+  - url: https://images.ctfassets.net
+    description: Images API server
+security:
+  - bearerAuth: []
+paths:
+  /{space_id}/{asset_id}/{unique_id}/{name}:
+    get:
+      summary: Retrieve an image
+      tags:
+        - Images
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: Alphanumeric id of the space to retrieve.
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: asset_id
+          in: path
+          required: true
+          description: Alphanumeric id of the asset to which the image belongs.
+          schema:
+            type: string
+          example: wtrHxeu3zEoEce2MokCSi
+        - name: unique_id
+          in: path
+          required: true
+          description: Alphanumeric unique id identifying the image.
+          schema:
+            type: string
+          example: cf6f68efdcf625fdc060607df0f3baef
+        - name: name
+          in: path
+          required: true
+          description: The original file name of the image.
+          schema:
+            type: string
+          example: quwowooybuqbl6ntboz3.jpg
+        - name: w
+          in: query
+          required: false
+          description: The desired width of the image in pixels (cannot be zero).
+          schema:
+            type: number
+          example: "500"
+        - name: h
+          in: query
+          required: false
+          description: The desired height of the image in pixels (cannot be zero).
+          schema:
+            type: number
+          example: "250"
+        - name: fm
+          in: query
+          required: false
+          description: The desired image output format. The default is the original image format.
+          schema:
+            type: string
+            enum:
+              - jpg
+              - png
+              - webp
+              - gif
+              - avif
+              - tiff
+          example: jpg
+        - name: fl
+          in: query
+          required: false
+          description: For JPEG images, you can request a progressive JPEG. Should be used in conjunction with the fm parameter set to jpg. For PNG images, you can request a 8-bit PNG. Should be used in conjunction with the fm parameter set to png.
+          schema:
+            type: string
+            enum:
+              - progressive
+              - png8
+          example: progressive
+        - name: fit
+          in: query
+          required: false
+          description: By default, images are resized to fit into the specified dimensions, only if the original asset is larger than the specified limit (width and height). The image will take up the maximum space within the bounding box that was provided, at its original aspect ratio. You can request a different behavior using the fit parameter.
+          schema:
+            type: string
+            enum:
+              - pad
+              - fill
+              - scale
+              - crop
+              - thumb
+        - name: f
+          in: query
+          required: false
+          description: You can choose the focus area for resizing when using fit type pad, fill, crop or thumb. Focus area has no effect on the default or scale fit type. The default is center.
+          schema:
+            type: string
+            enum:
+              - center
+              - top
+              - right
+              - left
+              - bottom
+              - top_right
+              - top_left
+              - bottom_right
+              - bottom_left
+              - face
+              - faces
+        - name: r
+          in: query
+          required: false
+          description: |
+            You can add rounded corners to your image or crop to a circle/ellipse. The default is 0.
+
+            Possible values:
+            - The size of the corner radius in pixels (e.g., "20")
+            - "max" keyword for a full circle/ellipse
+          schema:
+            type: string
+          example: "20"
+        - name: q
+          in: query
+          required: false
+          description: Quality as a percentage, between 1 and 100.
+          schema:
+            type: number
+          example: "50"
+        - name: color
+          in: query
+          required: false
+          description: A color constant.
+          schema:
+            type: string
+          example: rgb:ffffff
+      responses:
+        "200":
+          description: OK - Request successful
+          content: {}
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string

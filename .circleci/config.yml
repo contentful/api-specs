@@ -14,10 +14,18 @@ jobs:
     steps:
       - checkout
       - run:
-          name: Validate specs parse as JSON
+          name: Install PyYAML
+          command: python3 -m pip install --quiet pyyaml
+      - run:
+          name: Validate specs parse as JSON or YAML
           command: |-
+            shopt -s nullglob
             for f in specs/*/*.json; do
               python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f"
+              echo "ok $f"
+            done
+            for f in specs/*/*.yaml specs/*/*.yml; do
+              python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" "$f"
               echo "ok $f"
             done
 

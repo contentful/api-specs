@@ -1,0 +1,1210 @@
+openapi: 3.1.0
+info:
+  title: Content Delivery API
+  version: 0.0.1
+servers:
+  - url: https://cdn.contentful.com
+    description: Content Delivery API server
+security:
+  - bearerAuth: []
+paths:
+  /spaces/{space_id}:
+    get:
+      summary: Get a space
+      tags:
+        - Spaces
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: Alphanumeric id of the space to retrieve.
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: access_token
+          in: query
+          required: true
+          description: A *production* Content Delivery API key.
+          schema:
+            type: string
+          example: fdb4e7a3102747a02ea69ebac5e282b9e44d28fb340f778a4f5e788625a61abe
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/vnd.contentful.delivery.v1+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: Space
+                  id: 71rop70dkqaj
+                name: Documentation examples
+                locales:
+                  - code: en-US
+                    default: true
+                    name: U.S. English
+                    fallbackCode: null
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/content_types:
+    get:
+      summary: Get the content model of a space
+      tags:
+        - Content types
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: ID of the space in form of a string
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment in form of a string
+          schema:
+            type: string
+          example: staging
+        - name: access_token
+          in: query
+          required: true
+          description: A *production* Content Delivery API key.
+          schema:
+            type: string
+          example: fdb4e7a3102747a02ea69ebac5e282b9e44d28fb340f778a4f5e788625a61abe
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/vnd.contentful.delivery.v1+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: Array
+                total: 0
+                skip: 0
+                limit: 100
+                items: []
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/content_types/{content_type_id}:
+    get:
+      summary: Get a content type
+      tags:
+        - Content types
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: ID of the space in form of a string
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment in form of a string
+          schema:
+            type: string
+          example: staging
+        - name: content_type_id
+          in: path
+          required: true
+          description: ID of the content type in form of a string
+          schema:
+            type: string
+          example: 2PqfXUJwE8qSYKuM0U6w8M
+        - name: access_token
+          in: query
+          required: true
+          description: A *production* Content Delivery API key.
+          schema:
+            type: string
+          example: fdb4e7a3102747a02ea69ebac5e282b9e44d28fb340f778a4f5e788625a61abe
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/vnd.contentful.delivery.v1+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                fields:
+                  - id: productName
+                    name: Product name
+                    type: Text
+                    required: true
+                    localized: false
+                  - id: slug
+                    name: Slug
+                    type: Symbol
+                    required: false
+                    localized: false
+                  - id: productDescription
+                    name: Description
+                    type: Text
+                    required: false
+                    localized: false
+                  - id: sizetypecolor
+                    name: Size/Type/Color
+                    type: Symbol
+                    required: false
+                    localized: false
+                  - id: image
+                    name: Image
+                    type: Array
+                    required: false
+                    localized: false
+                    items:
+                      type: Link
+                      linkType: Asset
+                  - id: tags
+                    name: Tags
+                    type: Array
+                    required: false
+                    localized: false
+                    items:
+                      type: Symbol
+                  - id: categories
+                    name: Categories
+                    type: Array
+                    required: false
+                    localized: false
+                    items:
+                      type: Link
+                      validations: ""
+                      linkContentType: 6XwpTaSiiI2Ak2Ww0oi6qa
+                      linkType: Entry
+                  - id: price
+                    name: Price
+                    type: Number
+                    required: false
+                    localized: false
+                    disabled: true
+                  - id: brand
+                    name: Brand
+                    type: Link
+                    required: false
+                    localized: false
+                    linkType: Entry
+                  - id: quantity
+                    name: Quantity
+                    type: Integer
+                    required: false
+                    localized: false
+                  - id: sku
+                    name: SKU
+                    type: Symbol
+                    required: false
+                    localized: false
+                  - id: website
+                    name: Available at
+                    type: Symbol
+                    required: false
+                    localized: false
+                sys:
+                  space:
+                    sys:
+                      type: Link
+                      linkType: Space
+                      id: yadj1kx9rmg0
+                  type: ContentType
+                  id: 2PqfXUJwE8qSYKuM0U6w8M
+                  createdAt: "2025-06-21T05:18:39.000Z"
+                  updatedAt: "2025-06-21T05:18:39.000Z"
+                  revision: 1
+                name: Product
+                displayField: productName
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/entries:
+    get:
+      summary: Get all entries
+      tags:
+        - Entries
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: Alphanumeric id of the space to retrieve.
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment in form of a string
+          schema:
+            type: string
+          example: staging
+        - name: access_token
+          in: query
+          required: true
+          description: A *production* Content Delivery API key.
+          schema:
+            type: string
+          example: fdb4e7a3102747a02ea69ebac5e282b9e44d28fb340f778a4f5e788625a61abe
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/vnd.contentful.delivery.v1+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: Array
+                total: 0
+                skip: 0
+                limit: 100
+                items: []
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/entries/{entry_id}:
+    get:
+      summary: Get an entry
+      tags:
+        - Entries
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: Alphanumeric id of the space to retrieve.
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment in form of a string
+          schema:
+            type: string
+          example: staging
+        - name: entry_id
+          in: path
+          required: true
+          description: Alphanumeric id of the entry to retrieve
+          schema:
+            type: string
+          example: 5KsDBWseXY6QegucYAoacS
+        - name: access_token
+          in: query
+          required: true
+          description: A *production* Content Delivery API key.
+          schema:
+            type: string
+          example: fdb4e7a3102747a02ea69ebac5e282b9e44d28fb340f778a4f5e788625a61abe
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/vnd.contentful.delivery.v1+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                fields:
+                  title:
+                    en-US: Hello, World!
+                  body:
+                    en-US: Bacon is healthy!
+                metadata:
+                  tags:
+                    - sys:
+                        type: Link
+                        linkType: Tag
+                        id: nyCampaign
+                sys:
+                  id: 5KsDBWseXY6QegucYAoacS
+                  type: Entry
+                  version: 1
+                  space:
+                    sys:
+                      type: Link
+                      linkType: Space
+                      id: yadj1kx9rmg0
+                  contentType:
+                    sys:
+                      type: Link
+                      linkType: ContentType
+                      id: hfM9RCJIk0wIm06WkEOQY
+                  createdAt: "2025-12-15T21:51:48.000Z"
+                  updatedAt: "2025-12-15T21:51:48.000Z"
+                  revision: 1
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/assets:
+    get:
+      summary: Get all assets
+      tags:
+        - Assets
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: Alphanumeric id of the space to retrieve.
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment in form of a string.
+          schema:
+            type: string
+          example: staging
+        - name: access_token
+          in: query
+          required: true
+          description: A *production* Content Delivery API key.
+          schema:
+            type: string
+          example: fdb4e7a3102747a02ea69ebac5e282b9e44d28fb340f778a4f5e788625a61abe
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/vnd.contentful.delivery.v1+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: Array
+                total: 0
+                skip: 0
+                limit: 100
+                items: []
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/assets/{asset_id}:
+    get:
+      summary: Get an asset
+      tags:
+        - Assets
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: Alphanumeric id of the space to retrieve.
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment in form of a string.
+          schema:
+            type: string
+          example: staging
+        - name: asset_id
+          in: path
+          required: true
+          description: Alphanumeric id of the asset to retrieve.
+          schema:
+            type: string
+          example: wtrHxeu3zEoEce2MokCSi
+        - name: access_token
+          in: query
+          required: true
+          description: A *production* Content Delivery API key.
+          schema:
+            type: string
+          example: fdb4e7a3102747a02ea69ebac5e282b9e44d28fb340f778a4f5e788625a61abe
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/vnd.contentful.delivery.v1+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                fields:
+                  title: Nyan Cat
+                  file:
+                    contentType: image/png
+                    fileName: Nyan_cat_250px_frame.png
+                    url: //images.ctfassets.net/yadj1kx9rmg0/4gp6taAwW4CmSgumq2ekUm/9da0cd1936871b8d72343e895a00d611/Nyan_cat_250px_frame.png
+                    details:
+                      image:
+                        width: 250
+                        height: 250
+                      size: 12273
+                metadata:
+                  tags:
+                    - sys:
+                        type: Link
+                        linkType: Tag
+                        id: nyCampaign
+                sys:
+                  id: nyancat
+                  type: Asset
+                  space:
+                    sys:
+                      type: Link
+                      linkType: Space
+                      id: yadj1kx9rmg0
+                  createdAt: "2025-08-05T01:51:02.000Z"
+                  updatedAt: "2025-08-05T01:51:02.000Z"
+                  revision: 1
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/asset_keys:
+    post:
+      summary: Create an asset key
+      tags:
+        - Asset keys
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: Alphanumeric id of the space to retrieve.
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment in form of a string.
+          schema:
+            type: string
+          example: staging
+        - name: access_token
+          in: query
+          required: true
+          description: A *production* Content Delivery API key.
+          schema:
+            type: string
+          example: fdb4e7a3102747a02ea69ebac5e282b9e44d28fb340f778a4f5e788625a61abe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+            example:
+              expiresAt: 1613590465
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                policy: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjE6MSJ9.eyJleHAiOjE2MTIyODE0MTEsInN1YiI6Inl6MjJwOGZzeGhpNiIsImF1ZCI6ImFkbiIsImp0aSI6ImQ1NWI2YmM1LTkyMGEtNDRjNi1hNmQ0LTM0YzRhYmIyYjdkNiIsImN0Zjp1bnB1YiI6dHJ1ZX0
+                secret: "-jE6hqytutc_dygbjShVq0PijvDn80SdT0EWD1mNHgc"
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/locales:
+    get:
+      summary: Get all locales of a space
+      tags:
+        - Locales
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: ID of the space in form of a string
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment in form of a string
+          schema:
+            type: string
+          example: staging
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/vnd.contentful.delivery.v1+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: Array
+                total: 0
+                skip: 0
+                limit: 100
+                items: []
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/tags:
+    get:
+      summary: Get all tags
+      tags:
+        - Tags
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: ID of the space in form of a string
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment in form of a string
+          schema:
+            type: string
+          example: staging
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/vnd.contentful.delivery.v1+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: Array
+                total: 1
+                skip: 0
+                limit: 100
+                items:
+                  - name: NY Campaign
+                    sys:
+                      visibility: public
+                      type: Tag
+                      id: nyCampaign
+                      space:
+                        sys:
+                          type: Link
+                          linkType: Space
+                          id: yadj1kx9rmg0
+                      environment:
+                        sys:
+                          type: Link
+                          linkType: Environment
+                          id: staging
+                      version: 1
+                      createdAt: "2025-01-06T01:08:44.000Z"
+                      updatedAt: "2025-01-06T01:08:44.000Z"
+                      revision: 1
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/tags/{tag_id}:
+    get:
+      summary: Get a tag
+      tags:
+        - Tags
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: ID of the space in the form of a string
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment in form of a string
+          schema:
+            type: string
+          example: staging
+        - name: tag_id
+          in: path
+          required: true
+          description: ID of the tag in form of a string
+          schema:
+            type: string
+          example: nyCampaign
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/vnd.contentful.delivery.v1+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                name: NY Campaign
+                sys:
+                  visibility: public
+                  type: Tag
+                  id: nyCampaign
+                  space:
+                    sys:
+                      type: Link
+                      linkType: Space
+                      id: yadj1kx9rmg0
+                  environment:
+                    sys:
+                      type: Link
+                      linkType: Environment
+                      id: staging
+                  version: 1
+                  createdAt: "2025-05-05T00:15:55.000Z"
+                  updatedAt: "2025-05-05T00:15:55.000Z"
+                  revision: 1
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/taxonomy/concepts/{taxonomy_cda_concept_id}:
+    get:
+      summary: Get a concept
+      tags:
+        - Taxonomy
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: ID of the space
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment
+          schema:
+            type: string
+          example: staging
+        - name: taxonomy_cda_concept_id
+          in: path
+          required: true
+          description: ID of the concept
+          schema:
+            type: string
+          example: 3DMf5gdax6J22AfcJ6fvsC
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  id: 3DMf5gdax6J22AfcJ6fvsC
+                  type: TaxonomyConcept
+                  createdAt: "2025-11-25T06:06:12.000Z"
+                  updatedAt: "2025-11-25T06:06:12.000Z"
+                  version: 1
+                uri: null
+                prefLabel:
+                  en-US: sofa
+                altLabels:
+                  en-US: []
+                hiddenLabels:
+                  en-US: []
+                notations: []
+                note:
+                  en-US: ""
+                changeNote:
+                  en-US: ""
+                definition:
+                  en-US: ""
+                editorialNote:
+                  en-US: ""
+                example:
+                  en-US: ""
+                historyNote:
+                  en-US: ""
+                scopeNote:
+                  en-US: ""
+                broader:
+                  - sys:
+                      id: 5YRe68gqRx6QlLyEE00Ue6
+                      type: Link
+                      linkType: TaxonomyConcept
+                related:
+                  - sys:
+                      id: 5YRe68gqRx6QlLyEE00Ue6
+                      type: Link
+                      linkType: TaxonomyConcept
+                conceptSchemes:
+                  - sys:
+                      type: Link
+                      linkType: TaxonomyConceptScheme
+                      id: 2s0F7127ajju1AVToMaCtE
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/taxonomy/concepts/{taxonomy_cda_concept_id}/ancestors:
+    get:
+      summary: Get ancestors of a concept
+      tags:
+        - Taxonomy
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: ID of the space
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment
+          schema:
+            type: string
+          example: staging
+        - name: taxonomy_cda_concept_id
+          in: path
+          required: true
+          description: ID of the concept
+          schema:
+            type: string
+          example: 3DMf5gdax6J22AfcJ6fvsC
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                additionalProperties: {}
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/taxonomy/concepts/{taxonomy_cda_concept_id}/descendants:
+    get:
+      summary: Get descendants of a concept
+      tags:
+        - Taxonomy
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: ID of the space
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment
+          schema:
+            type: string
+          example: staging
+        - name: taxonomy_cda_concept_id
+          in: path
+          required: true
+          description: ID of the concept
+          schema:
+            type: string
+          example: 3DMf5gdax6J22AfcJ6fvsC
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                additionalProperties: {}
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/taxonomy/concepts:
+    get:
+      summary: Get all concepts
+      tags:
+        - Taxonomy
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: ID of the space
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment
+          schema:
+            type: string
+          example: staging
+        - name: limit
+          in: query
+          required: false
+          description: Limits the maximum number of concepts returned (per page).
+          schema:
+            type: string
+          example: limit=10
+        - name: pageNext
+          in: query
+          required: false
+          description: Pagination cursor from which to return the next page of concepts. Alternatively, just call the url at `pages.next` in the previous response.
+          schema:
+            type: string
+          example: pageNext=<cursor>
+        - name: pagePrev
+          in: query
+          required: false
+          description: Pagination cursor from which to return the previous page of concepts. Alternatively, just use the full url from `pages.prev` in the previous response.
+          schema:
+            type: string
+          example: pagePrev=<cursor>
+        - name: conceptScheme
+          in: query
+          required: false
+          description: Return only concepts belonging to the specified concept scheme
+          schema:
+            type: string
+          example: conceptScheme=1Ijjir8N7tiDH7NfX1oAW3
+        - name: order
+          in: query
+          required: false
+          description: "Options: _sys.createdAt_, _sys.updatedAt_, _prefLabel_"
+          schema:
+            type: string
+          example: order=sys.createdAt
+        - name: sys.id[in]
+          in: query
+          required: false
+          description: Return only the concepts matching the given comma-separated list of concept IDs
+          schema:
+            type: string
+          example: sys.id[in]=5aisxSUzyfcnFpuzjmdY8J,1Ijjir8N7tiDH7NfX1oAW3
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: Array
+                limit: 100
+                pages:
+                  prev: <url>
+                  next: <url>
+                items:
+                  - sys:
+                      id: 3DMf5gdax6J22AfcJ6fvsC
+                      type: TaxonomyConcept
+                      createdAt: "2025-09-22T06:43:45.000Z"
+                      updatedAt: "2025-09-22T06:43:45.000Z"
+                      version: 1
+                    uri: null
+                    prefLabel:
+                      en-US: sofa
+                    altLabels:
+                      en-US: []
+                    hiddenLabels:
+                      en-US: []
+                    notations: []
+                    note:
+                      en-US: ""
+                    changeNote:
+                      en-US: ""
+                    definition:
+                      en-US: ""
+                    editorialNote:
+                      en-US: ""
+                    example:
+                      en-US: ""
+                    historyNote:
+                      en-US: ""
+                    scopeNote:
+                      en-US: ""
+                    broader:
+                      - sys:
+                          id: 5YRe68gqRx6QlLyEE00Ue6
+                          type: Link
+                          linkType: TaxonomyConcept
+                    related:
+                      - sys:
+                          id: 5YRe68gqRx6QlLyEE00Ue6
+                          type: Link
+                          linkType: TaxonomyConcept
+                    conceptSchemes:
+                      - sys:
+                          type: Link
+                          linkType: TaxonomyConceptScheme
+                          id: 2s0F7127ajju1AVToMaCtE
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/taxonomy/concept-schemes/{taxonomy_cda_concept_scheme_id}:
+    get:
+      summary: Get a concept scheme
+      tags:
+        - Taxonomy
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: ID of the space
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment
+          schema:
+            type: string
+          example: staging
+        - name: taxonomy_cda_concept_scheme_id
+          in: path
+          required: true
+          description: ID of the concept scheme
+          schema:
+            type: string
+          example: 7CzXPy6XvYYd0D7SomitgI
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  id: 7CzXPy6XvYYd0D7SomitgI
+                  type: TaxonomyConceptScheme
+                  createdAt: "2025-08-04T19:53:50.000Z"
+                  updatedAt: "2025-08-04T19:53:50.000Z"
+                  version: 0
+                uri: null
+                prefLabel:
+                  en-US: furniture
+                definition:
+                  en-US: ""
+                topConcepts:
+                  - sys:
+                      id: 5YRe68gqRx6QlLyEE00Ue6
+                      type: Link
+                      linkType: TaxonomyConcept
+                concepts:
+                  - sys:
+                      id: 5YRe68gqRx6QlLyEE00Ue6
+                      type: Link
+                      linkType: TaxonomyConcept
+                totalConcepts: 1
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/environments/{environment_id}/taxonomy/concept-schemes:
+    get:
+      summary: Get all concept schemes
+      tags:
+        - Taxonomy
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: ID of the space
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: environment_id
+          in: path
+          required: true
+          description: ID of the environment
+          schema:
+            type: string
+          example: staging
+        - name: limit
+          in: query
+          required: false
+          description: Limits the maximum number of concept schemes returned (per page).
+          schema:
+            type: string
+          example: limit=10
+        - name: pageNext
+          in: query
+          required: false
+          description: Pagination cursor from which to return the next page of concept schemes. Alternatively, just call the url at `pages.next` in the previous response.
+          schema:
+            type: string
+          example: pageNext=<cursor>
+        - name: pagePrev
+          in: query
+          required: false
+          description: Pagination cursor from which to return the previous page of concept schemes. Alternatively, just use the full url from `pages.prev` in the previous response.
+          schema:
+            type: string
+          example: pagePrev=<cursor>
+        - name: order
+          in: query
+          required: false
+          description: "Options: _sys.createdAt_, _sys.updatedAt_, _prefLabel_"
+          schema:
+            type: string
+          example: order=sys.createdAt
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/json; charset=utf-8:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: Array
+                limit: 5
+                pages:
+                  prev: <url>
+                  next: <url>
+                items:
+                  - sys:
+                      id: 7CzXPy6XvYYd0D7SomitgI
+                      type: TaxonomyConceptScheme
+                      createdAt: "2025-05-01T18:20:52.000Z"
+                      updatedAt: "2025-05-01T18:20:52.000Z"
+                      version: 0
+                    uri: null
+                    prefLabel:
+                      en-US: furniture
+                    definition:
+                      en-US: ""
+                    topConcepts:
+                      - sys:
+                          id: 5YRe68gqRx6QlLyEE00Ue6
+                          type: Link
+                          linkType: TaxonomyConcept
+                    concepts:
+                      - sys:
+                          id: 5YRe68gqRx6QlLyEE00Ue6
+                          type: Link
+                          linkType: TaxonomyConcept
+                    totalConcepts: 1
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
+  /spaces/{space_id}/sync:
+    get:
+      summary: Get synced content
+      tags:
+        - Synchronization
+      parameters:
+        - name: space_id
+          in: path
+          required: true
+          description: Alphanumeric `id` of the Space to retrieve.
+          schema:
+            type: string
+          example: yadj1kx9rmg0
+        - name: access_token
+          in: path
+          required: true
+          description: A *production* Content Delivery API key.
+          schema:
+            type: string
+          example: fdb4e7a3102747a02ea69ebac5e282b9e44d28fb340f778a4f5e788625a61abe
+        - name: type
+          in: path
+          required: true
+          description: The type of Resource to sync.
+          schema:
+            type: string
+          example: Deletion
+        - name: limit
+          in: path
+          required: true
+          description: The number of updates per response. Max is 100, default is 100
+          schema:
+            type: integer
+          example: "42"
+        - name: access_token
+          in: query
+          required: true
+          description: A *production* Content Delivery API key.
+          schema:
+            type: string
+          example: fdb4e7a3102747a02ea69ebac5e282b9e44d28fb340f778a4f5e788625a61abe
+        - name: type
+          in: query
+          required: false
+          description: The type of Resource to sync.
+          schema:
+            type: string
+          example: Deletion
+        - name: limit
+          in: query
+          required: false
+          description: The number of updates per response. Max is 100, default is 100
+          schema:
+            type: integer
+          example: "42"
+      responses:
+        "200":
+          description: OK - Request successful
+          content:
+            application/vnd.contentful.delivery.v1+json:
+              schema:
+                type: object
+                additionalProperties: {}
+              example:
+                sys:
+                  type: Array
+                total: 0
+                skip: 0
+                limit: 100
+                items: []
+          headers:
+            Content-Type:
+              description: Content-Type
+              schema:
+                type: string
