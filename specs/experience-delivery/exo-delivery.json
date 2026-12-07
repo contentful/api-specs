@@ -6445,12 +6445,7 @@
   },
   "info": {
     "title": "Preview View Synthesis API",
-    "version": "1.0.0",
-    "description": "The View Delivery API returns hydrated Contentful Studio Views (also referred to as Experiences). It is the runtime read API used by client applications to fetch the visual structure, personalization variants, and content of a published experience.",
-    "contact": {
-      "name": "Contentful",
-      "url": "https://www.contentful.com"
-    }
+    "version": "1.0.0"
   },
   "components": {
     "schemas": {
@@ -6934,7 +6929,8 @@
               "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema4"
             }
           }
-        ]
+        ],
+        "x-fern-type-name": "DataAssemblyValue"
       },
       "get__spaces__spaceId__environments__environmentId__experiences__id__0_200___schema14": {
         "anyOf": [
@@ -7806,7 +7802,8 @@
               "$ref": "#/components/schemas/get__spaces__spaceId__environments__environmentId__timeline_fragments__id__3_200___schema4"
             }
           }
-        ]
+        ],
+        "x-fern-type-name": "DataAssemblyValue"
       },
       "HydratedView": {
         "type": "object",
