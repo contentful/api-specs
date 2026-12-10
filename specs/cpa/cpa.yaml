@@ -7,6 +7,11 @@ servers:
     description: Preview API server
 security:
   - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
 paths:
   /spaces/{space_id}:
     get:

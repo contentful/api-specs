@@ -7415,14 +7415,14 @@ paths:
         - Taxonomy
       parameters:
         - name: concept_id
-          in: query
+          in: path
           required: true
           description: The ID of the concept.
           schema:
             type: string
           example: 3kZdDUXy9n0l2Xi2cq8TPc
         - name: organization_id
-          in: query
+          in: path
           required: true
           description: The ID of the organization.
           schema:
@@ -8563,13 +8563,6 @@ paths:
       tags:
         - Taxonomy
       parameters:
-        - name: concept_scheme_id
-          in: path
-          required: true
-          description: The ID of the concept scheme.
-          schema:
-            type: string
-          example: 2s0F7127ajju1AVToMaCtE
         - name: organization_id
           in: path
           required: true
@@ -19371,12 +19364,6 @@ paths:
           in: path
           required: true
           description: app_definition_id identifier
-          schema:
-            type: string
-        - name: organization_id
-          in: path
-          required: true
-          description: organization_id identifier
           schema:
             type: string
         - name: sys.organization.sys.id[in]

@@ -7,6 +7,11 @@ servers:
     description: Images API server
 security:
   - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
 paths:
   /{space_id}/{asset_id}/{unique_id}/{name}:
     get:

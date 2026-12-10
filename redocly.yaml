@@ -1,0 +1,9 @@
+extends:
+  - recommended
+
+rules:
+  # Fail the build on spec errors that break SDK generation and published docs.
+  no-unresolved-refs: error
+  security-defined: error
+  path-parameters-defined: error
+  struct: error
