@@ -17,14 +17,13 @@ OpenAPI spec storage repo. No application code. Read this first, then follow the
 
 ## Sharp edges
 
-- `specs/**/*.json` are generated; do not hand-edit them. The YAML specs (`cda`, `cma`, `cpa`, `images`, `scim`, `user-management`) were copied unedited from contentful-docs (`fern/apis/<api>/<api>.yaml`).
-- The CircleCI `build` job only checks that each spec parses as JSON or YAML; it does not validate OpenAPI semantics.
+- `specs/**/*.json` are generated; do not hand-edit them. The YAML specs (`cda`, `cma`, `cpa`, `images`, `scim`, `user-management`) were copied from contentful-docs (`fern/apis/<api>/<api>.yaml`) and have since been fixed to pass OpenAPI lint.
+- The CircleCI `build` job lints every spec with Redocly CLI using `redocly.yaml`. Errors fail the build; warnings do not.
 
 ## Build and quality
 
-There is nothing to build or test locally. Sanity check that every spec parses:
+There is nothing to build. Lint the specs the same way CI does:
 
 ```bash
-for f in specs/*/*.json; do python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f" && echo "ok $f"; done
-for f in specs/*/*.yaml; do python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" "$f" && echo "ok $f"; done  # needs PyYAML
+npx @redocly/cli@1.34.5 lint --format=summary specs/*/*.json specs/*/*.yaml
 ```
