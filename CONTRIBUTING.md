@@ -22,7 +22,8 @@ Defined in `.circleci/config.yml` (workflow `test-cover-deploy`):
 | Job | When | Notes |
 |-----|------|-------|
 | `cf-validations/validation` | every push | org-standard repo validations, including catalog metadata validation |
-| `build` | every push | lints every spec with Redocly CLI; fails on unresolved refs, undefined security schemes, and other OpenAPI errors |
+| `build` | every push | checks every `specs/*/*.json` parses as JSON and every `specs/*/*.yaml` parses as YAML |
+| `Lint OpenAPI specs` (GitHub Actions) | every PR and push to `main` | lints every spec with Redocly CLI; fails on unresolved refs, undefined security schemes, and other OpenAPI errors |
 
 A separate GitHub "Governance Controls" check verifies that AGENTS.md, ARCHITECTURE.md, CONTRIBUTING.md and an ADR exist.
 

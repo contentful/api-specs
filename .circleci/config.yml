@@ -14,10 +14,20 @@ jobs:
     steps:
       - checkout
       - run:
-          name: Lint OpenAPI specs
+          name: Install PyYAML
+          command: python3 -m pip install --quiet pyyaml
+      - run:
+          name: Validate specs parse as JSON or YAML
           command: |-
             shopt -s nullglob
-            npx --yes @redocly/cli@1.34.5 lint --format=summary specs/*/*.json specs/*/*.yaml specs/*/*.yml
+            for f in specs/*/*.json; do
+              python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f"
+              echo "ok $f"
+            done
+            for f in specs/*/*.yaml specs/*/*.yml; do
+              python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" "$f"
+              echo "ok $f"
+            done
 
 workflows:
   test-cover-deploy:
