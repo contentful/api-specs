@@ -17,7 +17,7 @@ OpenAPI spec storage repo. No application code. Read this first, then follow the
 
 ## Sharp edges
 
-- `specs/**/*.json` are generated; do not hand-edit them. The YAML specs (`cda`, `cma`, `cpa`, `images`, `scim`, `user-management`) were copied unedited from contentful-docs (`fern/apis/<api>/<api>.yaml`).
+- `specs/**/*.json` are generated; do not hand-edit them. The YAML specs (`cda`, `cma`, `cpa`, `images`) were copied unedited from contentful-docs (`fern/apis/<api>/<api>.yaml`).
 - The CircleCI `build` job only checks that each spec parses as JSON or YAML; it does not validate OpenAPI semantics.
 
 ## Build and quality

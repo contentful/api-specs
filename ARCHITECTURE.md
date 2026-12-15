@@ -31,8 +31,6 @@ specs/
   cma/cma.yaml                    Content Management API (copied from contentful-docs)
   cpa/cpa.yaml                    Content Preview API (copied from contentful-docs)
   images/images.yaml              Images API (copied from contentful-docs)
-  scim/scim.yaml                  SCIM API (copied from contentful-docs)
-  user-management/user-management.yaml  User Management API (copied from contentful-docs)
 docs/
   ADRs/                           architecture decision records
 .circleci/config.yml              CI: validations, spec JSON/YAML check
