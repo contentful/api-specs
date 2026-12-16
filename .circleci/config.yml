@@ -40,7 +40,4 @@ workflows:
           after-checkout:
             - vault/get-secrets:
                 template-preset: "backstage-validation"
-      - build:
-          context:
-            - vault
-            - docker-hub-auth
+      - build
