@@ -6,7 +6,7 @@ This repository stores OpenAPI specs. There is no application code to build or t
 
 ## Setup
 
-No runtime or package manager is required to edit specs. There is no `package.json`, `.nvmrc`, linter config, or test suite in the repository today.
+No runtime or package manager is required to edit specs. There is no `package.json` or test suite. Specs are linted with Redocly CLI, configured in `redocly.yaml`.
 
 ## Making Changes
 
@@ -23,12 +23,13 @@ Defined in `.circleci/config.yml` (workflow `test-cover-deploy`):
 |-----|------|-------|
 | `cf-validations/validation` | every push | org-standard repo validations, including catalog metadata validation |
 | `build` | every push | checks every `specs/*/*.json` parses as JSON and every `specs/*/*.yaml` parses as YAML |
+| `Lint OpenAPI specs` (GitHub Actions) | every PR and push to `main` | lints every spec with Redocly CLI; fails on unresolved refs, undefined security schemes, and other OpenAPI errors |
 
 A separate GitHub "Governance Controls" check verifies that AGENTS.md, ARCHITECTURE.md, CONTRIBUTING.md and an ADR exist.
 
 ## Code Style
 
-No ESLint, Prettier, or tsconfig files exist. Keep JSON specs formatted as the generating pipeline emits them (2-space indented) so diffs stay reviewable.
+No ESLint, Prettier, or tsconfig files exist. Run the Redocly lint command from `AGENTS.md` before opening a PR. Keep JSON specs formatted as the generating pipeline emits them (2-space indented) so diffs stay reviewable.
 
 ## File-Level Guidance
 

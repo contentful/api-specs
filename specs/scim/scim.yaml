@@ -7,8 +7,20 @@ servers:
     description: SCIM API server
 security:
   - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
 paths:
   /organizations/{org_id}/Users/{user_id}:
+    parameters:
+      - name: org_id
+        in: path
+        required: true
+        description: ID of the organization
+        schema:
+          type: string
     get:
       summary: Get a user
       tags:
@@ -196,6 +208,13 @@ paths:
               schema:
                 type: string
   /organizations/{org_id}/Users:
+    parameters:
+      - name: org_id
+        in: path
+        required: true
+        description: ID of the organization
+        schema:
+          type: string
     get:
       summary: Get all users
       tags:
@@ -288,6 +307,13 @@ paths:
               schema:
                 type: string
   /organizations/{org_id}/Groups/{group_id}:
+    parameters:
+      - name: org_id
+        in: path
+        required: true
+        description: ID of the organization
+        schema:
+          type: string
     get:
       summary: Get a group
       tags:
@@ -397,6 +423,13 @@ paths:
               schema:
                 type: string
   /organizations/{org_id}/Groups:
+    parameters:
+      - name: org_id
+        in: path
+        required: true
+        description: ID of the organization
+        schema:
+          type: string
     get:
       summary: Get all groups
       tags:

@@ -55,7 +55,7 @@ Current contents of `specs/experience-delivery/`:
 3. A human reviews and merges to `main`.
 4. CircleCI validates the repo.
 
-Nothing in this repository executes or validates the specs themselves; validation happens in the generating pipeline and is summarised in each PR description.
+The `Lint OpenAPI specs` GitHub Actions workflow lints every spec with Redocly CLI (`redocly.yaml`). The build fails on unresolved `$ref`s, undefined security schemes, undeclared path parameters, and other structural OpenAPI errors.
 
 ## Domain Concepts
 

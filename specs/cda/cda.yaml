@@ -7,6 +7,11 @@ servers:
     description: Content Delivery API server
 security:
   - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
 paths:
   /spaces/{space_id}:
     get:
@@ -1146,27 +1151,6 @@ paths:
           schema:
             type: string
           example: yadj1kx9rmg0
-        - name: access_token
-          in: path
-          required: true
-          description: A *production* Content Delivery API key.
-          schema:
-            type: string
-          example: fdb4e7a3102747a02ea69ebac5e282b9e44d28fb340f778a4f5e788625a61abe
-        - name: type
-          in: path
-          required: true
-          description: The type of Resource to sync.
-          schema:
-            type: string
-          example: Deletion
-        - name: limit
-          in: path
-          required: true
-          description: The number of updates per response. Max is 100, default is 100
-          schema:
-            type: integer
-          example: "42"
         - name: access_token
           in: query
           required: true
